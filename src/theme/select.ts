@@ -28,7 +28,7 @@ export default tv({
     ],
     overlay: "ui-glass-rim",
     value: [
-      "relative z-[1] min-w-0 flex-1 truncate text-left",
+      "relative z-[1] min-w-0 flex-1 truncate text-start",
       "data-[placeholder]:text-ui-ink/65",
     ],
     icon: [

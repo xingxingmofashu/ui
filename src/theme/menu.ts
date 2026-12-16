@@ -36,7 +36,7 @@ export default tv({
     ],
     itemLabel: "min-w-0 flex-1 truncate",
     shortcut: [
-      "ml-auto shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.12em]",
+      "ms-auto shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.12em]",
       "text-ui-ink/85",
     ],
     group: "flex min-w-0 flex-col gap-0.5",

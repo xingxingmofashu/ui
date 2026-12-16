@@ -21,7 +21,7 @@ export default tv({
     content: "relative z-10 overflow-hidden rounded-[inherit]",
     trigger: [
       "group/trigger relative flex w-full min-w-0 cursor-pointer select-none items-center justify-between gap-3",
-      "border-b border-transparent text-left text-ui-ink outline-none",
+      "border-b border-transparent text-start text-ui-ink outline-none",
       "min-h-[var(--ui-collapsible-trigger-height)]",
       "px-[var(--ui-collapsible-trigger-px)] py-[var(--ui-collapsible-trigger-py)]",
       "transition-[background-color,border-color,color] duration-200 ease-out",
