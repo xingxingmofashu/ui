@@ -214,6 +214,7 @@ const examples = [
   "form/basic",
   "input/basic",
   "menu/basic",
+  "number-field/basic",
   "popover/basic",
   "progress/basic",
   "radio-group/basic",
