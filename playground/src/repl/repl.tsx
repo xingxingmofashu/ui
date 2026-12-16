@@ -164,9 +164,10 @@ const ReplEditor = React.lazy(async () => {
 function EditorSkeleton() {
   return (
     <div
-      aria-label="Loading editor"
+      role="status"
       className="flex h-full flex-col gap-3 p-4 font-mono text-[12px] text-pg-muted"
     >
+      <span className="sr-only">Loading editor</span>
       <div className="h-3 w-1/3 animate-pulse rounded-full bg-pg-line/70" />
       <div className="h-3 w-2/3 animate-pulse rounded-full bg-pg-line/50" />
       <div className="h-3 w-1/2 animate-pulse rounded-full bg-pg-line/40" />
