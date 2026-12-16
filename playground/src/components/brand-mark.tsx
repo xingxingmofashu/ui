@@ -3,26 +3,67 @@ export function BrandMark({ className }: { className?: string }) {
     <svg
       aria-hidden="true"
       focusable="false"
-      viewBox="0 0 64 64"
+      viewBox="0 0 512 512"
       className={className}
     >
-      <rect width="64" height="64" rx="16" fill="#0a0a0a" />
+      <defs>
+        <clipPath id="playground-brand-icon-clip">
+          <rect width="512" height="512" rx="118" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#playground-brand-icon-clip)">
+        <rect width="512" height="512" fill="#6C4DFF" />
+        <circle cx="160" cy="150" r="220" fill="#19C3FF" />
+        <circle cx="380" cy="390" r="210" fill="#FF5C8A" />
+      </g>
       <rect
-        x="9"
-        y="9"
-        width="46"
-        height="46"
-        rx="12"
-        fill="#f2f2f2"
+        x="2"
+        y="2"
+        width="508"
+        height="508"
+        rx="116"
+        fill="none"
         stroke="#ffffff"
-        strokeOpacity="0.9"
-        strokeWidth="1.5"
+        strokeOpacity="0.2"
+        strokeWidth="4"
+      />
+      <rect
+        x="122"
+        y="122"
+        width="268"
+        height="268"
+        rx="72"
+        fill="#ffffff"
+        fillOpacity="0.3"
+      />
+      <rect
+        x="122"
+        y="122"
+        width="268"
+        height="268"
+        rx="72"
+        fill="none"
+        stroke="#ffffff"
+        strokeOpacity="0.95"
+        strokeWidth="8"
       />
       <path
-        d="M32 17 C33.7 25 38.9 30.3 47 32 C38.9 33.7 33.7 39 32 47 C30.3 39 25.1 33.7 17 32 C25.1 30.3 30.3 25 32 17 Z"
-        fill="#0a0a0a"
+        d="M154 336 C222 316 292 310 358 256"
+        fill="none"
+        stroke="#ffffff"
+        strokeOpacity="0.55"
+        strokeWidth="16"
+        strokeLinecap="round"
       />
-      <circle cx="32" cy="32" r="1.6" fill="#f2f2f2" />
+      <ellipse
+        cx="190"
+        cy="188"
+        rx="46"
+        ry="22"
+        transform="rotate(-34 190 188)"
+        fill="#ffffff"
+        fillOpacity="0.55"
+      />
     </svg>
   );
 }
