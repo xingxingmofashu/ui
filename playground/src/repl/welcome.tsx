@@ -12,11 +12,9 @@ import {
   ToggleGroup,
 } from "@xingxingmofashu/ui";
 
-const baseUrl = import.meta.env.BASE_URL;
-
 function backgroundSrcSet(extension: "avif" | "webp") {
   return [1280, 1920, 2560]
-    .map((width) => `${baseUrl}w53k9q-${width}.${extension} ${width}w`)
+    .map((width) => `w53k9q-${width}.${extension} ${width}w`)
     .join(", ");
 }
 
@@ -48,7 +46,7 @@ export default function App() {
             sizes="100vw"
           />
           <img
-            src={`${baseUrl}w53k9q.jpg`}
+            src="w53k9q.jpg"
             alt=""
             decoding="async"
             fetchPriority="high"
