@@ -194,6 +194,17 @@ describe("Combobox", () => {
       );
     });
 
+    it("renders no clear or trigger buttons when omitted", () => {
+      render(
+        <Combobox label="Fruit" items={fruits} defaultValue="apple" />,
+      );
+
+      expect(
+        screen.getByRole("combobox", { name: "Fruit" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
     it("forwards refs to the root element", () => {
       const ref = createRef<HTMLDivElement>();
 

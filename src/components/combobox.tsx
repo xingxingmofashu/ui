@@ -69,10 +69,10 @@ type ComboboxProps<
     placeholder?: string;
     /** Content rendered inside the empty status when no option matches the query. */
     empty?: React.ReactNode;
-    /** Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Required. */
-    clear: React.ReactElement;
-    /** Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Required. */
-    trigger: React.ReactElement;
+    /** Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Omit to hide the button. */
+    clear?: React.ReactElement;
+    /** Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Omit to hide the button. */
+    trigger?: React.ReactElement;
     /** Element rendered as the chips container when `multiple` is true. Chips and the input are passed as its children. */
     chips?: React.ReactElement;
     /** Accessible name for each chip remove button. Required when `multiple` is true. */
@@ -326,19 +326,23 @@ function Combobox<
             renderInput(placeholder)
           )}
 
-          <UICombobox.Clear
-            render={clear}
-            data-slot="clear"
-            className={cn(styles.clear(), ui?.clear)}
-          >
-            {null}
-          </UICombobox.Clear>
+          {clear ? (
+            <UICombobox.Clear
+              render={clear}
+              data-slot="clear"
+              className={cn(styles.clear(), ui?.clear)}
+            >
+              {null}
+            </UICombobox.Clear>
+          ) : null}
 
-          <UICombobox.Trigger
-            render={trigger}
-            data-slot="trigger"
-            className={cn(styles.trigger(), ui?.trigger)}
-          />
+          {trigger ? (
+            <UICombobox.Trigger
+              render={trigger}
+              data-slot="trigger"
+              className={cn(styles.trigger(), ui?.trigger)}
+            />
+          ) : null}
         </UICombobox.InputGroup>
 
         {description ? (

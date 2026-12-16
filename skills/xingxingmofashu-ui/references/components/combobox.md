@@ -121,7 +121,7 @@ export default function ComboboxBasicDemo() {
 }
 ```
 
-`clear` and `trigger` accept your own button elements; Base UI merges its clear and trigger behavior into them and the wrapper merges the slot styles. `chips` accepts a custom element for the chips container in `multiple` mode. Always provide an accessible name on these elements.
+`clear` and `trigger` accept your own button elements; Base UI merges its clear and trigger behavior into them and the wrapper merges the slot styles. Omit either prop to render no button. `chips` accepts a custom element for the chips container in `multiple` mode. When provided, always give these elements an accessible name.
 
 ## API reference
 
@@ -134,8 +134,8 @@ export default function ComboboxBasicDemo() {
 | `description` | `ReactNode` | — | Supporting text under the control, linked with `aria-describedby`. |
 | `placeholder` | `string` | — | Text shown in the input when no value is selected. |
 | `empty` | `ReactNode` | — | Optional message shown when no option matches the current query. |
-| `clear` | `ReactElement` | — | Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Required. |
-| `trigger` | `ReactElement` | — | Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Required. |
+| `clear` | `ReactElement` | — | Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Omit to hide the button. |
+| `trigger` | `ReactElement` | — | Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Omit to hide the button. |
 | `multiple` | `boolean` | `false` | Allows selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays. |
 | `chips` | `ReactElement` | — | Element rendered as the chips container when `multiple` is true. Chips and the input are passed as its children. |
 | `chipRemove` | `(item: ComboboxItemProps<Value>) => string` | — | Accessible name for each chip remove button. Required when `multiple` is true. |
@@ -216,7 +216,7 @@ export default function ComboboxBasicDemo() {
 
 `Combobox` renders a label linked to the input when `label` is provided, and links `description` with `aria-describedby`. Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label. The input has the `combobox` role, exposes its expanded state, controls the listbox, and announces `aria-autocomplete="list"`.
 
-`clear` and `trigger` render through Base UI's `render` prop, so pass button elements that forward props and refs and include an accessible name such as `aria-label`. Base UI keeps clear and trigger behavior, disabled state, and pointer handling; the wrapper merges the slot classes. Mark decorative icons `aria-hidden`. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
+When provided, `clear` and `trigger` render through Base UI's `render` prop, so pass button elements that forward props and refs and include an accessible name such as `aria-label`; omitted buttons are not rendered. Base UI keeps clear and trigger behavior, disabled state, and pointer handling; the wrapper merges the slot classes. Mark decorative icons `aria-hidden`. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
 
 On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states.
 
@@ -224,7 +224,7 @@ In `multiple` mode, selected options render as chips inside the input group. Pas
 
 ## Gotchas
 
-- `clear` and `trigger` are required elements; include an accessible name and mark decorative icons `aria-hidden`.
+- `clear` and `trigger` are optional custom elements; include an accessible name and mark decorative icons `aria-hidden`, or omit a prop to hide that button.
 - `items` labels must be plain strings because they are matched by typing and shown in the input.
 - `value`, `defaultValue`, and `onValueChange` use each option's primitive `value`, not the full item object.
 - Provide `empty` when you want custom copy shown for no matches.
