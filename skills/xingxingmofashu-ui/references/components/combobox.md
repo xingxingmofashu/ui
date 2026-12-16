@@ -33,8 +33,6 @@ Set `multiple` to allow selecting several options. `value`, `defaultValue`, and 
 
 import { useState } from "react";
 
-import { ChevronDown, X } from "lucide-react";
-
 import { Combobox } from "@xingxingmofashu/ui";
 
 const languages = [
@@ -53,22 +51,6 @@ export default function ComboboxMultipleDemo() {
       items={languages}
       value={value}
       onValueChange={setValue}
-      clear={
-        <button type="button" aria-label="Clear">
-          <X />
-        </button>
-      }
-      trigger={
-        <button type="button" aria-label="Open list">
-          <ChevronDown />
-        </button>
-      }
-      chips={<div aria-label="Selected languages" />}
-      chipRemove={(item) => (
-        <button type="button" aria-label={`Remove ${item.label}`}>
-          <X />
-        </button>
-      )}
     />
   );
 }
@@ -80,8 +62,6 @@ export default function ComboboxMultipleDemo() {
 "use client";
 
 import { useState } from "react";
-
-import { ChevronDown, X } from "lucide-react";
 
 import { Combobox } from "@xingxingmofashu/ui";
 
@@ -105,16 +85,6 @@ export default function ComboboxBasicDemo() {
         items={fruits}
         value={value}
         onValueChange={setValue}
-        clear={
-          <button type="button" aria-label="Clear">
-            <X />
-          </button>
-        }
-        trigger={
-          <button type="button" aria-label="Open list">
-            <ChevronDown />
-          </button>
-        }
       />
 
       <p aria-live="polite" className="text-sm text-ui-ink/70">
@@ -126,6 +96,64 @@ export default function ComboboxBasicDemo() {
 ```
 
 `clear` and `trigger` accept your own button elements; Base UI merges its clear and trigger behavior into them and the wrapper merges the slot styles. Omit either prop to render the default Base UI button with the built-in icon. `chips` accepts a custom element for the chips container in `multiple` mode; omit it to render the default Base UI container. `chipRemove` accepts a function returning a custom remove button for each chip; omit it to render the default Base UI button. When provided, always give these elements an accessible name.
+
+## Custom elements
+
+Pass custom React elements to `clear`, `trigger`, `chips`, and a `chipRemove` renderer for full control over those parts while Base UI keeps the behavior. Omit them to render the default Base UI elements with built-in icons and default accessible names.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+
+import { ChevronDown, X } from "lucide-react";
+
+import { Combobox } from "@xingxingmofashu/ui";
+
+const frameworks = [
+  { value: "react", label: "React" },
+  { value: "vue", label: "Vue" },
+  { value: "svelte", label: "Svelte" },
+  { value: "solid", label: "Solid" },
+];
+
+export default function ComboboxCustomDemo() {
+  const [value, setValue] = useState<string[]>(["react"]);
+
+  return (
+    <Combobox
+      multiple
+      label="Frameworks"
+      description="Custom clear, trigger, chips, and chip remove elements."
+      placeholder="Search frameworks..."
+      items={frameworks}
+      value={value}
+      onValueChange={setValue}
+      clear={
+        <button type="button" aria-label="Clear">
+          <X />
+        </button>
+      }
+      trigger={
+        <button type="button" aria-label="Open list">
+          <ChevronDown />
+        </button>
+      }
+      chips={
+        <div
+          aria-label="Selected frameworks"
+          className="rounded-lg bg-ui-ink/5 px-1.5"
+        />
+      }
+      chipRemove={(item) => (
+        <button type="button" aria-label={`Remove ${item.label}`}>
+          <X />
+        </button>
+      )}
+    />
+  );
+}
+```
 
 ## API reference
 
@@ -220,15 +248,16 @@ export default function ComboboxBasicDemo() {
 
 `Combobox` renders a label linked to the input when `label` is provided, and links `description` with `aria-describedby`. Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label. The input has the `combobox` role, exposes its expanded state, controls the listbox, and announces `aria-autocomplete="list"`.
 
-When provided, `clear` and `trigger` render through Base UI's `render` prop, so pass button elements that forward props and refs and include an accessible name such as `aria-label`; when omitted, the default Base UI buttons render with built-in icons. Base UI keeps clear and trigger behavior, disabled state, and pointer handling; the wrapper merges the slot classes. Mark decorative icons `aria-hidden`. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
+When provided, `clear` and `trigger` render through Base UI's `render` prop, so pass button elements that forward props and refs and include an accessible name such as `aria-label`; when omitted, the default Base UI buttons render with built-in icons and default accessible names. Base UI keeps clear and trigger behavior, disabled state, and pointer handling; the wrapper merges the slot classes. Mark decorative icons `aria-hidden`. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
 
 On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states.
 
-In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label. Each remove button uses the custom element returned by `chipRemove`, or the default Base UI button with the built-in icon when omitted. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
+In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label. Each remove button uses the custom element returned by `chipRemove`, or the default Base UI button with the built-in icon and a generated `Remove <label>` name when omitted. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
 
 ## Gotchas
 
 - `clear` and `trigger` are optional custom elements; include an accessible name and mark decorative icons `aria-hidden`, or omit a prop to render the default Base UI button.
+- Default omitted controls use English accessible names (`Clear selection`, `Open popup`, `Remove <label>`); pass custom elements for localized names.
 - `items` labels must be plain strings because they are matched by typing and shown in the input.
 - `value`, `defaultValue`, and `onValueChange` use each option's primitive `value`, not the full item object.
 - Provide `empty` when you want custom copy shown for no matches.

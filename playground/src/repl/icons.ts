@@ -8,7 +8,6 @@ import {
   Bell,
   Bold,
   CheckCircle2,
-  ChevronDown,
   Copy,
   CreditCard,
   Download,
@@ -53,7 +52,6 @@ import {
   UserMinus,
   UserRound,
   UsersRound,
-  X,
   XCircle,
   Zap,
   ZoomIn,
@@ -61,7 +59,6 @@ import {
 } from "lucide-react";
 
 const icons = {
-  ChevronDown,
   AlertTriangle,
   AlignCenter,
   AlignLeft,
@@ -115,7 +112,6 @@ const icons = {
   UserMinus,
   UserRound,
   UsersRound,
-  X,
   XCircle,
   Zap,
   ZoomIn,

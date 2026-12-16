@@ -23,6 +23,12 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 
 <Example name="combobox/multiple" />
 
+### Custom elements
+
+向 `clear`、`trigger`、`chips` 传入自定义 React 元素，或通过 `chipRemove` 为每个 chip 返回自定义移除按钮元素，即可在保留 Base UI 行为的同时完全控制这些部件。省略时渲染带内置图标与默认可访问名称的 Base UI 元素。
+
+<Example name="combobox/custom" />
+
 ### Items
 
 `items` 接受包含原始 `value`、纯文本 `label` 与可选 `disabled` 的选项。条目也可以是带自身 `items` 的分组；输入时会按标签同时筛选分组与平铺选项。
@@ -57,11 +63,11 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 
 提供 `label` 时，`Combobox` 会渲染与输入框关联的标签，并通过 `aria-describedby` 关联 `description`。没有可见标签时，请传入 `aria-label` 或 `aria-labelledby`；占位文本不是标签。也可以用 `Field` 包裹并省略 `label`。输入框具有 `combobox` 角色，暴露展开状态、控制列表框并声明 `aria-autocomplete="list"`。
 
-传入时，`clear` 与 `trigger` 通过 Base UI 的 `render` prop 渲染，请传入转发 props 与 ref 的 button 元素，并提供 `aria-label` 等可访问名称；省略时渲染带内置图标的默认 Base UI 按钮。Base UI 保留清除与触发行为、禁用状态与指针处理；包装器会合并槽位类名。装饰性图标请标注 `aria-hidden`。清除按钮只在与清除相关的选择或输入存在时渲染。触发器不在 Tab 顺序中，因为输入框拥有键盘焦点；它用于指针操作提示，输入框负责输入与导航。
+传入时，`clear` 与 `trigger` 通过 Base UI 的 `render` prop 渲染，请传入转发 props 与 ref 的 button 元素，并提供 `aria-label` 等可访问名称；省略时渲染带内置图标与默认可访问名称的 Base UI 按钮。Base UI 保留清除与触发行为、禁用状态与指针处理；包装器会合并槽位类名。装饰性图标请标注 `aria-hidden`。清除按钮只在与清除相关的选择或输入存在时渲染。触发器不在 Tab 顺序中，因为输入框拥有键盘焦点；它用于指针操作提示，输入框负责输入与导航。
 
 在聚焦的输入框中，`ArrowDown` 与 `ArrowUp` 在选项间移动高亮，`Enter` 选择高亮选项，`Escape` 关闭浮层，输入文字会筛选选项。浮层暴露 `listbox` 与 `option` 项，选中项会被标记，禁用项暴露 `aria-disabled`。每个选项的可访问名称来自其标签。设置 `name` 后，选中值会通过隐藏表单字段提交；`required` 参与表单校验，禁用或只读字段会暴露原生状态。标签与表单模式见[可访问性指南](/docs/zh/guides/accessibility)。
 
-在 `multiple` 模式下，选中的选项会在输入框组内渲染为 chips。传入自定义 `chips` 元素可自定义容器；显示 chips 时请设置其 `aria-label`。每个 chip 的名称来自其选项标签。每个移除按钮使用 `chipRemove` 返回的自定义元素，省略时使用带内置图标的默认 Base UI 按钮。`ArrowLeft` 与 `ArrowRight` 在 chips 间移动，`Backspace` 或 `Delete` 移除当前聚焦的 chip，从聚焦的 chip 输入字符会回到输入框。每个选中值都会以 `name` 提交。
+在 `multiple` 模式下，选中的选项会在输入框组内渲染为 chips。传入自定义 `chips` 元素可自定义容器；显示 chips 时请设置其 `aria-label`。每个 chip 的名称来自其选项标签。每个移除按钮使用 `chipRemove` 返回的自定义元素，省略时使用带内置图标与自动生成 `Remove <label>` 名称的默认 Base UI 按钮。`ArrowLeft` 与 `ArrowRight` 在 chips 间移动，`Backspace` 或 `Delete` 移除当前聚焦的 chip，从聚焦的 chip 输入字符会回到输入框。每个选中值都会以 `name` 提交。
 
 ## API 参考
 

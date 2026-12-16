@@ -1,7 +1,5 @@
 "use client";
 
-import { ChevronDown, X } from "lucide-react";
-
 import { Combobox } from "@xingxingmofashu/ui";
 
 const fruits = [
@@ -13,16 +11,6 @@ const fruits = [
 export default function ComboboxEmptyDemo() {
   return (
     <Combobox
-      clear={
-        <button type="button" aria-label="Clear">
-          <X />
-        </button>
-      }
-      trigger={
-        <button type="button" aria-label="Open list">
-          <ChevronDown />
-        </button>
-      }
       label="Fruit"
       description="Try searching for a fruit that is not in the list."
       placeholder="Search fruit..."

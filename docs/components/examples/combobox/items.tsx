@@ -1,7 +1,5 @@
 "use client";
 
-import { ChevronDown, X } from "lucide-react";
-
 import { Combobox } from "@xingxingmofashu/ui";
 
 const produce = [
@@ -27,16 +25,6 @@ const produce = [
 export default function ComboboxItemsDemo() {
   return (
     <Combobox
-      clear={
-        <button type="button" aria-label="Clear">
-          <X />
-        </button>
-      }
-      trigger={
-        <button type="button" aria-label="Open list">
-          <ChevronDown />
-        </button>
-      }
       label="Produce"
       description="Options are grouped and can be filtered by typing."
       placeholder="Search produce..."

@@ -305,6 +305,7 @@ function Combobox<
 
                           <UICombobox.ChipRemove
                             render={remove}
+                            aria-label={remove ? undefined : `Remove ${item.label}`}
                             data-slot="chip-remove"
                             className={cn(
                               styles.chipRemove(),
@@ -336,6 +337,7 @@ function Combobox<
             </UICombobox.Clear>
           ) : (
             <UICombobox.Clear
+              aria-label="Clear selection"
               data-slot="clear"
               className={cn(styles.clear(), ui?.clear)}
             >
@@ -351,6 +353,7 @@ function Combobox<
             />
           ) : (
             <UICombobox.Trigger
+              aria-label="Open popup"
               data-slot="trigger"
               className={cn(styles.trigger(), ui?.trigger)}
             >

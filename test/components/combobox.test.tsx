@@ -204,8 +204,10 @@ describe("Combobox", () => {
       const trigger = container.querySelector('[data-slot="trigger"]');
 
       expect(clear).toBeInstanceOf(HTMLButtonElement);
+      expect(clear).toHaveAttribute("aria-label", "Clear selection");
       expect(clear?.querySelector("svg")).not.toBeNull();
       expect(trigger).toBeInstanceOf(HTMLButtonElement);
+      expect(trigger).toHaveAttribute("aria-label", "Open popup");
       expect(trigger?.querySelector("svg")).not.toBeNull();
     });
 
@@ -555,6 +557,7 @@ describe("Combobox", () => {
       const remove = container.querySelector('[data-slot="chip-remove"]');
 
       expect(remove).toBeInstanceOf(HTMLButtonElement);
+      expect(remove).toHaveAttribute("aria-label", "Remove TypeScript");
       expect(remove?.querySelector("svg")).not.toBeNull();
     });
 

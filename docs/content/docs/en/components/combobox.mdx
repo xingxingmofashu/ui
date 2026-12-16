@@ -23,6 +23,12 @@ Set `multiple` to allow selecting several options. `value`, `defaultValue`, and 
 
 <Example name="combobox/multiple" />
 
+### Custom elements
+
+Pass custom React elements to `clear`, `trigger`, `chips`, and a `chipRemove` renderer for full control over those parts while Base UI keeps the behavior. Omit them to render the default Base UI elements with built-in icons and default accessible names.
+
+<Example name="combobox/custom" />
+
 ### Items
 
 `items` accepts options with a primitive `value`, a plain-text `label`, and an optional `disabled` flag. Entries may also be labelled groups with their own `items`; typing filters both grouped and flat options by label.
@@ -57,11 +63,11 @@ Set `disabled` to disable the input, both buttons, and the popup. A disabled `Fi
 
 `Combobox` renders a label linked to the input when `label` is provided, and links `description` with `aria-describedby`. Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label. You can also wrap the field in `Field` and omit `label`. The input has the `combobox` role, exposes its expanded state, controls the listbox, and announces `aria-autocomplete="list"`.
 
-When provided, `clear` and `trigger` render through Base UI's `render` prop, so pass button elements that forward props and refs and include an accessible name such as `aria-label`; when omitted, the default Base UI buttons render with built-in icons. Base UI keeps clear and trigger behavior, disabled state, and pointer handling; the wrapper merges the slot classes. Mark decorative icons `aria-hidden`. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
+When provided, `clear` and `trigger` render through Base UI's `render` prop, so pass button elements that forward props and refs and include an accessible name such as `aria-label`; when omitted, the default Base UI buttons render with built-in icons and default accessible names. Base UI keeps clear and trigger behavior, disabled state, and pointer handling; the wrapper merges the slot classes. Mark decorative icons `aria-hidden`. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
 
 On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Each option's accessible name comes from its label. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states.
 
-In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label. Each remove button uses the custom element returned by `chipRemove`, or the default Base UI button with the built-in icon when omitted. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](/docs/en/guides/accessibility) for labeling and form patterns.
+In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label. Each remove button uses the custom element returned by `chipRemove`, or the default Base UI button with the built-in icon and a generated `Remove <label>` name when omitted. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](/docs/en/guides/accessibility) for labeling and form patterns.
 
 ## API reference
 
