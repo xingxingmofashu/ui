@@ -30,6 +30,10 @@ export default defineConfig({
       name: "webkit",
       use: { ...devices["Desktop Safari"], deviceScaleFactor: 1 },
     },
+    {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"], deviceScaleFactor: 1 },
+    },
   ],
   expect: {
     timeout: 30_000,

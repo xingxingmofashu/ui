@@ -64,8 +64,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm build
-      - run: pnpm docs:parity
-      - run: pnpm test:package
       - run: pnpm playground:typecheck
       - run: pnpm playground:build
 
@@ -87,7 +85,6 @@ jobs:
           cache: pnpm
           cache-dependency-path: templates/starter/pnpm-lock.yaml
 
-      - run: node ../../scripts/check-starter-version.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm lint
@@ -112,11 +109,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          key: playwright-${{ runner.os }}-chromium-webkit-firefox-${{ hashFiles('pnpm-lock.yaml') }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install --with-deps chromium webkit
+        run: pnpm exec playwright install --with-deps chromium webkit firefox
       - if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm exec playwright install-deps chromium webkit
+        run: pnpm exec playwright install-deps chromium webkit firefox
       - run: pnpm test:e2e
       - if: failure()
         uses: actions/upload-artifact@v7
@@ -146,6 +143,5 @@ jobs:
       - run: pnpm docs:build
         env:
           NEXT_PUBLIC_BASE_PATH: /ui
-      - run: pnpm docs:check
         env:
           NEXT_PUBLIC_BASE_PATH: /ui

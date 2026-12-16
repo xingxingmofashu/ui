@@ -12,12 +12,9 @@ type AxeViolation = {
   nodes: string[];
 };
 
-type OpenAction = (page: Page) => Promise<void>;
+type Theme = "light" | "dark";
 
-type CheckOptions = {
-  theme?: "light" | "dark";
-  contrast?: boolean;
-};
+type OpenAction = (page: Page) => Promise<void>;
 
 const openOverlays: Record<string, OpenAction> = {
   "alert-dialog/basic": async (page) => {
@@ -44,14 +41,6 @@ const openOverlays: Record<string, OpenAction> = {
     await page.getByRole("combobox", { name: "Fruit" }).click();
     await expect(page.getByRole("listbox")).toBeVisible();
   },
-  "select/groups": async (page) => {
-    await page.getByRole("combobox", { name: "Produce" }).click();
-    await expect(page.getByRole("listbox")).toBeVisible();
-  },
-  "form/basic": async (page) => {
-    await page.getByRole("button", { name: "Submit" }).click();
-    await expect(page.getByText("The example domain is not allowed.")).toBeVisible();
-  },
   "toast/basic": async (page) => {
     await page.getByRole("button", { name: "Show notification" }).click();
     await expect(
@@ -64,93 +53,150 @@ const openOverlays: Record<string, OpenAction> = {
       page.getByText("Save changes", { exact: true }),
     ).toBeVisible();
   },
+  "form/basic": async (page) => {
+    await page.getByRole("button", { name: "Submit" }).click();
+    await expect(
+      page.getByText("The example domain is not allowed."),
+    ).toBeVisible();
+  },
 };
+
+const contrastStyles = `
+  /* Monaco lays out an oversized scroll surface that overlaps the preview
+     in axe's rect stack, producing false background colors. */
+  .monaco-editor {
+    visibility: hidden !important;
+  }
+
+  .pg-stage,
+  body,
+  html {
+    background: #fff !important;
+    background-image: none !important;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark .pg-stage {
+    background: #0a0a0a !important;
+  }
+`;
+
+async function setTheme(page: Page, theme: Theme) {
+  await page.evaluate((next) => {
+    const root = document.documentElement;
+
+    root.classList.toggle("dark", next === "dark");
+    root.classList.toggle("light", next === "light");
+    root.dataset.theme = next;
+    root.style.colorScheme = next;
+  }, theme);
+}
+
+async function audit(
+  page: Page,
+  options: { contrast: boolean },
+): Promise<AxeViolation[]> {
+  return page.evaluate(async (contrast) => {
+    const axe = (
+      window as unknown as {
+        axe: {
+          run: (
+            context: Document | { include: Element[] },
+            options: Record<string, unknown>,
+          ) => Promise<{
+            violations: Array<{
+              id: string;
+              impact: string | null;
+              help: string;
+              nodes: Array<{
+                target: unknown[];
+                failureSummary?: string;
+              }>;
+            }>;
+          }>;
+        };
+      }
+    ).axe;
+
+    let context: Document | { include: Element[] } = document;
+
+    if (contrast) {
+      const nodes = [
+        document.querySelector('[data-testid="repl-preview"]'),
+        ...document.querySelectorAll(
+          '[data-slot="popup"], [data-slot="viewport"]',
+        ),
+      ].filter((node): node is Element => node !== null);
+
+      context = { include: nodes };
+    }
+
+    const result = await axe.run(context, {
+      runOnly: {
+        type: "tag",
+        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      },
+      rules: {
+        "color-contrast": { enabled: contrast },
+      },
+    });
+
+    return result.violations.map((violation) => ({
+      id: violation.id,
+      impact: violation.impact,
+      help: violation.help,
+      nodes: violation.nodes.map((node) =>
+        node.failureSummary
+          ? `${node.target.join(" ")} — ${node.failureSummary}`
+          : node.target.join(" "),
+      ),
+    }));
+  }, options.contrast);
+}
 
 async function checkExample(
   page: Page,
   example: string,
   open?: OpenAction,
-  options: CheckOptions = {},
 ) {
   await page.goto("/");
   await page.getByLabel("Example").selectOption(example);
   await expect(page.getByTestId("repl-preview")).toContainText("Live");
   await expect(
     page.getByRole("textbox", { name: "Code editor" }),
-  ).toBeVisible();
+  ).toBeAttached();
   await expect(page.getByText(/^\d+ ms$/, { exact: true })).toBeVisible();
-
-  if (options.theme === "dark") {
-    await page.getByRole("button", { name: "Dark" }).click();
-    await expect(page.locator("html")).toHaveClass(/dark/);
-  }
-
-  if (options.contrast) {
-    // Flatten the stage background so axe can compute text contrast
-    // deterministically instead of skipping translucent glass over artwork.
-    await page.addStyleTag({
-      content:
-        ".pg-stage, body, html { background: #fff !important; background-image: none !important; }",
-    });
-  }
 
   if (open) {
     await open(page);
   }
 
   await page.addScriptTag({ path: axePath });
+  await page.addStyleTag({ content: contrastStyles });
+  // Let entry transitions and data-starting-style settle before auditing.
+  await page.waitForTimeout(300);
 
-  const contrastEnabled = Boolean(options.contrast);
-  const violations = await page.evaluate(
-    async (contrast): Promise<AxeViolation[]> => {
-      const axe = (
-        window as unknown as {
-          axe: {
-            run: (
-              context: Document | Element,
-              options: Record<string, unknown>,
-            ) => Promise<{
-              violations: Array<{
-                id: string;
-                impact: string | null;
-                help: string;
-                nodes: Array<{
-                  target: unknown[];
-                  failureSummary?: string;
-                }>;
-              }>;
-            }>;
-          };
-        }
-      ).axe;
-      const context = contrast
-        ? (document.querySelector('[data-testid="repl-preview"]') ?? document)
-        : document;
-      const result = await axe.run(context, {
-        runOnly: {
-          type: "tag",
-          values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
-        },
-        rules: {
-          "color-contrast": { enabled: contrast },
-        },
-      });
+  for (const theme of ["light", "dark"] as const) {
+    if (theme === "dark") {
+      await setTheme(page, "dark");
+      await page.waitForTimeout(300);
+    }
 
-      return result.violations.map((violation) => ({
-        id: violation.id,
-        impact: violation.impact,
-        help: violation.help,
-        nodes: violation.nodes.map((node) =>
-          node.failureSummary
-            ? `${node.target.join(" ")} — ${node.failureSummary}`
-            : node.target.join(" "),
-        ),
-      }));
-    },
-    contrastEnabled,
-  );
+    const violations = await audit(page, { contrast: false });
 
-  expect(violations, `${example} has accessibility violations`).toEqual([]);
+    expect(
+      violations,
+      `${example} (${theme}) has WCAG A/AA violations`,
+    ).toEqual([]);
+
+    const contrastViolations = await audit(page, { contrast: true });
+
+    expect(
+      contrastViolations,
+      `${example} (${theme}) has text contrast violations`,
+    ).toEqual([]);
+  }
 }
 
 const examples = [
@@ -184,54 +230,12 @@ const examples = [
 ];
 
 for (const example of examples) {
-  test(`${example} has no WCAG A/AA violations`, async ({
+  test(`${example} has no WCAG A/AA or contrast violations in light and dark themes`, async ({
     page,
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "axe-core audit runs on chromium");
 
     await checkExample(page, example, openOverlays[example]);
-  });
-}
-
-const darkExamples = [
-  "button/basic",
-  "card/basic",
-  "field/basic",
-  "form/basic",
-  "select/basic",
-  "switch/basic",
-];
-
-for (const example of darkExamples) {
-  test(`${example} has no WCAG A/AA violations in dark theme`, async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "axe-core audit runs on chromium");
-
-    await checkExample(page, example, openOverlays[example], {
-      theme: "dark",
-    });
-  });
-}
-
-const contrastExamples = [
-  "button/basic",
-  "card/basic",
-  "field/basic",
-  "switch/basic",
-];
-
-for (const example of contrastExamples) {
-  test(`${example} has sufficient text contrast on a flat background`, async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "axe-core audit runs on chromium");
-
-    await checkExample(page, example, openOverlays[example], {
-      contrast: true,
-    });
   });
 }

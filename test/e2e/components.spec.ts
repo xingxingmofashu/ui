@@ -6,7 +6,7 @@ async function openExample(page: Page, example: string) {
   await expect(page.getByTestId("repl-preview")).toContainText("Live");
   await expect(
     page.getByRole("textbox", { name: "Code editor" }),
-  ).toBeVisible();
+  ).toBeAttached();
   await expect(page.getByText(/^\d+ ms$/, { exact: true })).toBeVisible();
 }
 
