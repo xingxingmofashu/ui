@@ -12,12 +12,13 @@ import {
   ToggleGroup,
 } from "@xingxingmofashu/ui";
 
-const photo = {
-  backgroundColor: "#0a0a0a",
-  backgroundImage: 'url("w53k9q.jpg")',
-  backgroundPosition: "center",
-  backgroundSize: "cover",
-};
+const baseUrl = import.meta.env.BASE_URL;
+
+function backgroundSrcSet(extension: "avif" | "webp") {
+  return [1280, 1920, 2560]
+    .map((width) => `${baseUrl}w53k9q-${width}.${extension} ${width}w`)
+    .join(", ");
+}
 
 export default function App() {
   const [name, setName] = useState("Liquid Glass");
@@ -33,9 +34,28 @@ export default function App() {
       <div
         aria-hidden="true"
         data-testid="repl-welcome-background"
-        className="absolute inset-0"
-        style={photo}
-      />
+        className="absolute inset-0 overflow-hidden bg-[#0a0a0a]"
+      >
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={backgroundSrcSet("avif")}
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet={backgroundSrcSet("webp")}
+            sizes="100vw"
+          />
+          <img
+            src={`${baseUrl}w53k9q.jpg`}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            className="size-full object-cover object-center"
+          />
+        </picture>
+      </div>
 
       <div className="relative flex min-h-[34rem] flex-col gap-6 p-5 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
