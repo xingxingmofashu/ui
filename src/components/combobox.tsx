@@ -11,6 +11,7 @@ import { type ComponentConfig } from "../internal/tv";
 import theme from "../theme/combobox";
 
 import { CheckIcon } from "./icons/check";
+import { ChevronDownIcon } from "./icons/chevron-down";
 import { CloseIcon } from "./icons/close";
 
 type Combobox = ComponentConfig<typeof theme>;
@@ -69,9 +70,9 @@ type ComboboxProps<
     placeholder?: string;
     /** Content rendered inside the empty status when no option matches the query. */
     empty?: React.ReactNode;
-    /** Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Omit to hide the button. */
+    /** Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Omit to render the default Base UI button. */
     clear?: React.ReactElement;
-    /** Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Omit to hide the button. */
+    /** Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Omit to render the default Base UI button. */
     trigger?: React.ReactElement;
     /** Element rendered as the chips container when `multiple` is true. Chips and the input are passed as its children. */
     chips?: React.ReactElement;
@@ -334,7 +335,14 @@ function Combobox<
             >
               {null}
             </UICombobox.Clear>
-          ) : null}
+          ) : (
+            <UICombobox.Clear
+              data-slot="clear"
+              className={cn(styles.clear(), ui?.clear)}
+            >
+              <CloseIcon />
+            </UICombobox.Clear>
+          )}
 
           {trigger ? (
             <UICombobox.Trigger
@@ -342,7 +350,14 @@ function Combobox<
               data-slot="trigger"
               className={cn(styles.trigger(), ui?.trigger)}
             />
-          ) : null}
+          ) : (
+            <UICombobox.Trigger
+              data-slot="trigger"
+              className={cn(styles.trigger(), ui?.trigger)}
+            >
+              <ChevronDownIcon />
+            </UICombobox.Trigger>
+          )}
         </UICombobox.InputGroup>
 
         {description ? (

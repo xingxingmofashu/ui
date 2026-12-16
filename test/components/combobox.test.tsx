@@ -194,15 +194,17 @@ describe("Combobox", () => {
       );
     });
 
-    it("renders no clear or trigger buttons when omitted", () => {
-      render(
+    it("renders default clear and trigger buttons when omitted", () => {
+      const { container } = render(
         <Combobox label="Fruit" items={fruits} defaultValue="apple" />,
       );
+      const clear = container.querySelector('[data-slot="clear"]');
+      const trigger = container.querySelector('[data-slot="trigger"]');
 
-      expect(
-        screen.getByRole("combobox", { name: "Fruit" }),
-      ).toBeInTheDocument();
-      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+      expect(clear).toBeInstanceOf(HTMLButtonElement);
+      expect(clear?.querySelector("svg")).not.toBeNull();
+      expect(trigger).toBeInstanceOf(HTMLButtonElement);
+      expect(trigger?.querySelector("svg")).not.toBeNull();
     });
 
     it("forwards refs to the root element", () => {
@@ -640,7 +642,7 @@ describe("Combobox", () => {
     });
 
     it("renders multiple mode with placeholder until a chip exists", () => {
-      render(
+      const { container } = render(
         <Combobox
           multiple
           label="Languages"
@@ -655,6 +657,7 @@ describe("Combobox", () => {
       expect(
         screen.getByRole("combobox", { name: "Languages" }),
       ).toHaveAttribute("placeholder", "Search languages...");
+      expect(container.querySelector('[data-slot="chips"]')).not.toBeNull();
     });
 
     it("falls back to the value string for unknown selected values", () => {
