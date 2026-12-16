@@ -17,7 +17,7 @@ export default function ToggleGroupSelectionDemo() {
             { value: "dim", "aria-label": "Dim", icon: <Lamp /> },
           ]}
         />
-        <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/60">
+        <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/70">
           single
         </span>
       </div>
@@ -37,7 +37,7 @@ export default function ToggleGroupSelectionDemo() {
             },
           ]}
         />
-        <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/60">
+        <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/70">
           multiple
         </span>
       </div>

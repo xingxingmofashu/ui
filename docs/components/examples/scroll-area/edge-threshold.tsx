@@ -22,7 +22,7 @@ export default function ScrollAreaEdgeThresholdDemo() {
         </ul>
       </ScrollArea>
 
-      <p className="text-xs leading-5 text-ui-ink/60">
+      <p className="text-xs leading-5 text-ui-ink/70">
         The ring appears once the viewport scrolls 16px past the top edge.
       </p>
     </div>

@@ -29,7 +29,7 @@ function ToastAction() {
   return (
     <div className="flex flex-col items-center gap-3">
       <Button leadingIcon={<Archive />} onClick={archive}>Archive message</Button>
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {status}
       </p>
     </div>

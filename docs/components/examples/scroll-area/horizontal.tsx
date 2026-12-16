@@ -42,7 +42,7 @@ export default function ScrollAreaHorizontalDemo() {
               <p className="font-mono text-xs text-ui-ink">
                 v{release.version}
               </p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-ui-ink/50">
+              <p className="text-[10px] uppercase tracking-[0.14em] text-ui-ink/70">
                 {release.date}
               </p>
             </div>

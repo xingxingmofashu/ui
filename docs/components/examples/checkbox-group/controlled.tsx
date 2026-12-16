@@ -22,7 +22,7 @@ export default function CheckboxGroupControlledDemo() {
         value={selected}
         onValueChange={setSelected}
       />
-      <p className="text-sm text-ui-ink/60" aria-live="polite">
+      <p className="text-sm text-ui-ink/70" aria-live="polite">
         {selected.length === 0
           ? "No channels selected."
           : `Selected: ${selected.join(", ")}`}

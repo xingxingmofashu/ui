@@ -22,7 +22,7 @@ export default function ToggleGroupControlledDemo() {
         ]}
       />
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <span className="text-sm text-ui-ink/60">
+        <span className="text-sm text-ui-ink/70">
           Selected: {value.length ? value.join(", ") : "none"}
         </span>
         <Button

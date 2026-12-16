@@ -6,7 +6,7 @@ export default function AccordionPersistentDemo() {
   return (
     <div className="flex w-full max-w-3xl flex-col gap-6 sm:flex-row">
       <div className="flex flex-1 flex-col gap-2">
-        <span className="text-sm text-ui-ink/60">keepMounted</span>
+        <span className="text-sm text-ui-ink/70">keepMounted</span>
         <Accordion
           keepMounted
           defaultValue={["draft"]}
@@ -31,7 +31,7 @@ export default function AccordionPersistentDemo() {
       </div>
 
       <div className="flex flex-1 flex-col gap-2">
-        <span className="text-sm text-ui-ink/60">hiddenUntilFound</span>
+        <span className="text-sm text-ui-ink/70">hiddenUntilFound</span>
         <Accordion
           hiddenUntilFound
           defaultValue={[]}

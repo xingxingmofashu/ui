@@ -47,7 +47,7 @@ export default function ScrollAreaBasicDemo() {
             key={`${item.time}-${item.title}`}
             className="rounded-2xl border border-ui-glass-border bg-ui-glass-surface p-3"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ui-ink/50">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ui-ink/70">
               {item.time}
             </p>
             <h3 className="mt-1 text-sm font-medium text-ui-ink">

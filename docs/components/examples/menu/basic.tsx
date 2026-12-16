@@ -61,7 +61,7 @@ export default function MenuBasicDemo() {
           },
         ]}
       />
-      <p className="text-sm text-ui-ink/60" aria-live="polite">
+      <p className="text-sm text-ui-ink/70" aria-live="polite">
         {lastAction}
       </p>
     </div>

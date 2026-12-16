@@ -25,7 +25,7 @@ export default function MenuControlledDemo() {
           {open ? "Close menu" : "Open menu"}
         </Button>
       </div>
-      <p className="text-sm text-ui-ink/60" aria-live="polite">
+      <p className="text-sm text-ui-ink/70" aria-live="polite">
         The menu is {open ? "open" : "closed"}.
       </p>
     </div>

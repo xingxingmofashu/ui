@@ -25,7 +25,7 @@ export default function TooltipControlledDemo() {
           {open ? "Hide tooltip" : "Show tooltip"}
         </Button>
       </div>
-      <p className="text-sm text-ui-ink/60" aria-live="polite">
+      <p className="text-sm text-ui-ink/70" aria-live="polite">
         The tooltip is {open ? "open" : "closed"}.
       </p>
     </div>

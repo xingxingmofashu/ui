@@ -18,7 +18,7 @@ export default function CollapsibleOnOpenChangeDemo() {
         Tracking updates can take up to 24 hours to appear.
       </Collapsible>
 
-      <p className="text-sm text-ui-ink/60">
+      <p className="text-sm text-ui-ink/70">
         The panel is {open ? "open" : "closed"}.
       </p>
     </div>

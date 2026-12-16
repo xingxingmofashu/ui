@@ -27,7 +27,7 @@ export default function SelectControlledDemo() {
       />
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setPlan(null)}>Clear selection</Button>
-        <p className="text-sm text-ui-ink/60" aria-live="polite">
+        <p className="text-sm text-ui-ink/70" aria-live="polite">
           Selected plan: {plan ?? "none"}
         </p>
       </div>

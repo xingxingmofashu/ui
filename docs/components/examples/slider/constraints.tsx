@@ -18,7 +18,7 @@ export default function SliderConstraintsDemo() {
           minStepsBetweenValues={5}
           format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
         />
-        <p className="text-xs leading-5 text-ui-ink/60">
+        <p className="text-xs leading-5 text-ui-ink/70">
           Step 10 with five steps between values keeps a minimum gap of 50.
         </p>
       </div>
@@ -33,7 +33,7 @@ export default function SliderConstraintsDemo() {
           thumbAlignment="edge"
           thumbCollisionBehavior="swap"
         />
-        <p className="text-xs leading-5 text-ui-ink/60">
+        <p className="text-xs leading-5 text-ui-ink/70">
           Thumbs align to the control edges and swap places when they meet.
         </p>
       </div>

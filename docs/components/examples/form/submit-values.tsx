@@ -28,7 +28,7 @@ export default function FormSubmitValuesDemo() {
       <Button type="submit">Submit</Button>
 
       {submitted ? (
-        <p className="text-sm text-ui-ink/60">
+        <p className="text-sm text-ui-ink/70">
           Submitted {submitted.name} at {submitted.email}.
         </p>
       ) : null}

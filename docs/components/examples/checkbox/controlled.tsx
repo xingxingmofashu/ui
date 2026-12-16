@@ -17,7 +17,7 @@ export default function CheckboxControlledDemo() {
         onCheckedChange={setEnabled}
       />
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {enabled ? "Two-factor authentication is on." : "Two-factor authentication is off."}
       </p>
     </div>

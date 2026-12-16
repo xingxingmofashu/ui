@@ -1,40 +1,79 @@
 import type { ComponentType } from "react";
 
-type Example = {
-  Demo: ComponentType;
-  source: string;
-};
+type ExampleName = string;
 
-// Turbopack 16.4 ignores `import: "default"` for eager globs, so read the
-// default export from each module namespace instead.
-const demos = import.meta.glob<{ default: ComponentType }>("./*/*.tsx", {
-  eager: true,
-});
+const demoLoaders = import.meta.glob<{ default: ComponentType }>("./*/*.tsx");
 
-const sources = import.meta.glob<{ default: string }>("./*/*.tsx", {
-  eager: true,
+const sourceLoaders = import.meta.glob<{ default: string }>("./*/*.tsx", {
   query: "?raw",
 });
 
-function toName(path: string) {
-  return path.replace(/^\.\//, "").replace(/\.tsx$/, "");
+const demoCache = new Map<string, Promise<ComponentType>>();
+const sourceCache = new Map<string, Promise<string>>();
+
+function toPath(name: string) {
+  return `./${name}.tsx`;
 }
 
-export const examples: Record<string, Example> = Object.fromEntries(
-  Object.entries(demos).map(([path, demo]) => {
-    const Demo = demo.default;
-    const source = sources[path]?.default;
+function loaderFor<T>(
+  loaders: Record<string, () => Promise<T>>,
+  name: string,
+): () => Promise<T> {
+  const loader = loaders[toPath(name)];
 
-    if (!Demo) {
-      throw new Error(`Example "${path}" must default-export a component`);
+  if (!loader) {
+    throw new Error(
+      `Unknown example "${name}". Expected docs/components/examples/${name}.tsx.`,
+    );
+  }
+
+  return loader;
+}
+
+function cached<T>(cache: Map<string, Promise<T>>, name: string, load: () => Promise<T>) {
+  const existing = cache.get(name);
+
+  if (existing) {
+    return existing;
+  }
+
+  const promise = load().catch((error: unknown) => {
+    cache.delete(name);
+    throw error;
+  });
+
+  cache.set(name, promise);
+
+  return promise;
+}
+
+/** Loads one live example demo on demand. */
+function loadExampleDemo(name: ExampleName) {
+  return cached(demoCache, name, async () => {
+    const demo = (await loaderFor(demoLoaders, name)()).default;
+
+    if (!demo) {
+      throw new Error(
+        `Example "${toPath(name)}" must default-export a component.`,
+      );
     }
 
-    if (source === undefined) {
-      throw new Error(`Missing raw source for example "${path}"`);
+    return demo;
+  });
+}
+
+/** Loads one example's raw source on demand. */
+function loadExampleSource(name: ExampleName) {
+  return cached(sourceCache, name, async () => {
+    const source = (await loaderFor(sourceLoaders, name)()).default;
+
+    if (typeof source !== "string") {
+      throw new Error(`Missing raw source for example "${toPath(name)}".`);
     }
 
-    return [toName(path), { Demo, source }];
-  }),
-);
+    return source;
+  });
+}
 
-export type ExampleName = string;
+export { loadExampleDemo, loadExampleSource };
+export type { ExampleName };

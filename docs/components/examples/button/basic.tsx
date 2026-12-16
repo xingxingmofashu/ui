@@ -26,7 +26,7 @@ export default function ButtonBasicDemo() {
           Reset
         </Button>
       </div>
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         Clicked {count} {count === 1 ? "time" : "times"}
       </p>
     </div>

@@ -22,7 +22,7 @@ export default function RadioGroupControlledDemo() {
         onValueChange={setValue}
         items={options}
       />
-      <p className="text-sm text-ui-ink/60">
+      <p className="text-sm text-ui-ink/70">
         Selected: {selected?.label ?? "None"}
       </p>
     </div>

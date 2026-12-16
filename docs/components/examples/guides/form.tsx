@@ -86,7 +86,7 @@ export default function GuideFormDemo() {
           name="volume"
           defaultValue={40}
         />
-        <p className="text-xs leading-5 text-ui-ink/60">
+        <p className="text-xs leading-5 text-ui-ink/70">
           The slider submits its current value through a hidden range input.
         </p>
       </div>
@@ -99,7 +99,7 @@ export default function GuideFormDemo() {
         >
           Save preferences
         </Button>
-        <p aria-live="polite" className="text-sm text-ui-ink/60">
+        <p aria-live="polite" className="text-sm text-ui-ink/70">
           {status}
         </p>
       </div>

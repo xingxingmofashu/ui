@@ -18,7 +18,7 @@ export default function TabsBasicDemo() {
           content: (
             <div className="space-y-1">
               <p className="font-medium text-ui-ink">Profile</p>
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 Update your name, photo, and contact details.
               </p>
             </div>
@@ -31,7 +31,7 @@ export default function TabsBasicDemo() {
           content: (
             <div className="space-y-1">
               <p className="font-medium text-ui-ink">Billing</p>
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 Review invoices, payment methods, and billing history.
               </p>
             </div>
@@ -44,7 +44,7 @@ export default function TabsBasicDemo() {
           content: (
             <div className="space-y-1">
               <p className="font-medium text-ui-ink">Team</p>
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 Invite teammates and choose what each person can access.
               </p>
             </div>

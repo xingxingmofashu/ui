@@ -9,7 +9,7 @@ export default function CollapsibleDisabledDemo() {
         Disabled collapsibles ignore pointer and keyboard interaction.
       </Collapsible>
 
-      <p className="text-sm text-ui-ink/60">
+      <p className="text-sm text-ui-ink/70">
         The trigger stays in the layout but is skipped by the Tab key.
       </p>
     </div>

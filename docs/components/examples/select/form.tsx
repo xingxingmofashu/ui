@@ -35,7 +35,7 @@ export default function SelectFormDemo() {
         items={plans}
       />
       <Button type="submit" className="self-start">Submit</Button>
-      <p className="text-sm text-ui-ink/60" aria-live="polite">
+      <p className="text-sm text-ui-ink/70" aria-live="polite">
         {submitted}
       </p>
     </form>

@@ -58,7 +58,7 @@ export default function DialogActionsDemo() {
         </ul>
       </Dialog>
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {status}
       </p>
     </div>

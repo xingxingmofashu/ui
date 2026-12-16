@@ -44,7 +44,7 @@ function ToastPromise() {
       >
         {publishing ? "Publishing..." : "Publish release"}
       </Button>
-      <p className="text-sm text-ui-ink/60">
+      <p className="text-sm text-ui-ink/70">
         {publishing
           ? "Waiting for the promise to settle."
           : "The toast updates when the promise resolves."}

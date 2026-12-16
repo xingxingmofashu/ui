@@ -41,7 +41,7 @@ export default function AccordionControlledDemo() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-sm text-ui-ink/60">
+        <span className="text-sm text-ui-ink/70">
           Open panels: {value.length ? value.join(", ") : "none"}
         </span>
         <Button

@@ -21,7 +21,7 @@ export default function InputBasicDemo() {
         />
       </Field>
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {email ? `Ready to send to ${email}.` : "Enter an email address."}
       </p>
     </div>

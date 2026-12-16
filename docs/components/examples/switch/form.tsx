@@ -35,7 +35,7 @@ export default function SwitchFormDemo() {
         >
           Submit
         </Button>
-        <p aria-live="polite" className="text-sm text-ui-ink/60">
+        <p aria-live="polite" className="text-sm text-ui-ink/70">
           {submitted === null
             ? "Not submitted yet"
             : submitted === "off"

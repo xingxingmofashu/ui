@@ -20,7 +20,7 @@ export default function ToggleGroupBasicDemo() {
           { value: "list", label: "List", icon: <List /> },
         ]}
       />
-      <p className="text-sm text-ui-ink/60">
+      <p className="text-sm text-ui-ink/70">
         Current view:{" "}
         {selected === "grid" ? "Grid" : selected === "list" ? "List" : "None"}
       </p>

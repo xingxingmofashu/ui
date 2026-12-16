@@ -20,9 +20,9 @@ export default function TabsActivationDemo() {
         aria-label="Workspace"
         activateOnFocus
         value={value}
-        onValueChange={(value) => {
-          if (value !== null) {
-            setValue(value);
+        onValueChange={(nextValue) => {
+          if (nextValue !== null) {
+            setValue(nextValue);
           }
         }}
         items={tabs.map((tab) => ({
@@ -30,7 +30,7 @@ export default function TabsActivationDemo() {
           content: `Showing the ${tab.label.toLowerCase()} panel.`,
         }))}
       />
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         Active tab: {active?.label ?? "None"}. Focus the list and press an arrow
         key to switch without pressing Enter.
       </p>

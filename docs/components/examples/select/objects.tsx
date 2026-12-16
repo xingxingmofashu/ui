@@ -53,7 +53,7 @@ export default function SelectObjectValuesDemo() {
           value ? (
             <span className="flex min-w-0 flex-col items-start">
               <span>{value.name}</span>
-              <span className="text-xs text-ui-ink/55">
+              <span className="text-xs text-ui-ink/70">
                 {value.duration} · {value.price}
               </span>
             </span>

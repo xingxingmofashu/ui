@@ -54,7 +54,7 @@ export default function FormBasicDemo() {
         Submit
       </Button>
 
-      {status ? <p className="text-sm text-ui-ink/60">{status}</p> : null}
+      {status ? <p className="text-sm text-ui-ink/70">{status}</p> : null}
     </Form>
   );
 }

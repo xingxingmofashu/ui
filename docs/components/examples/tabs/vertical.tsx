@@ -16,7 +16,7 @@ export default function TabsVerticalDemo() {
           content: (
             <div className="space-y-1">
               <p className="font-medium text-ui-ink">General</p>
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 Project name, description, and visibility.
               </p>
             </div>
@@ -28,7 +28,7 @@ export default function TabsVerticalDemo() {
           content: (
             <div className="space-y-1">
               <p className="font-medium text-ui-ink">Members</p>
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 Manage who can view and edit this project.
               </p>
             </div>
@@ -40,7 +40,7 @@ export default function TabsVerticalDemo() {
           content: (
             <div className="space-y-1">
               <p className="font-medium text-ui-ink">Advanced</p>
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 Delete the project or transfer its ownership.
               </p>
             </div>

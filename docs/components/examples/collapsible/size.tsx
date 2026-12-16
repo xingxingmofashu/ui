@@ -12,7 +12,7 @@ export default function CollapsibleSizeDemo() {
           <Collapsible size={size} trigger={`${size.toUpperCase()} panel`}>
             Trigger height, padding, text, and the indicator scale together.
           </Collapsible>
-          <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/60">
+          <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/70">
             {size}
           </span>
         </div>

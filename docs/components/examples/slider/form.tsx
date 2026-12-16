@@ -31,7 +31,7 @@ export default function SliderFormDemo() {
         />
         <p
           id="slider-form-description"
-          className="text-xs leading-5 text-ui-ink/60"
+          className="text-xs leading-5 text-ui-ink/70"
         >
           The current value is submitted through a hidden range input.
         </p>
@@ -44,7 +44,7 @@ export default function SliderFormDemo() {
         >
           Submit
         </Button>
-        <p aria-live="polite" className="text-sm text-ui-ink/60">
+        <p aria-live="polite" className="text-sm text-ui-ink/70">
           {submitted === null ? "Not submitted yet" : `Submitted: ${submitted}`}
         </p>
       </div>

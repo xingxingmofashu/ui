@@ -17,7 +17,7 @@ export default function ToggleControlledDemo() {
         onPressedChange={setPressed}
       />
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {pressed ? "Pinned to favorites." : "Not pinned."}
       </p>
 

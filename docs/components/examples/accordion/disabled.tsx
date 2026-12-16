@@ -21,7 +21,7 @@ export default function AccordionDisabledDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-sm text-ui-ink/60">Disabled item</span>
+        <span className="text-sm text-ui-ink/70">Disabled item</span>
         <Accordion
           defaultValue={["surface"]}
           items={[
@@ -35,7 +35,7 @@ export default function AccordionDisabledDemo() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <span className="text-sm text-ui-ink/60">Disabled accordion</span>
+        <span className="text-sm text-ui-ink/70">Disabled accordion</span>
         <Accordion disabled items={items} />
       </div>
     </div>

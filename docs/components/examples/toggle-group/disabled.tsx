@@ -21,7 +21,7 @@ export default function ToggleGroupDisabledDemo() {
           defaultValue={["grid"]}
           items={items}
         />
-        <span className="text-sm text-ui-ink/60">One item disabled</span>
+        <span className="text-sm text-ui-ink/70">One item disabled</span>
       </div>
 
       <div className="flex flex-col items-center gap-2">
@@ -31,7 +31,7 @@ export default function ToggleGroupDisabledDemo() {
           defaultValue={["grid"]}
           items={enabledItems}
         />
-        <span className="text-sm text-ui-ink/60">Whole group disabled</span>
+        <span className="text-sm text-ui-ink/70">Whole group disabled</span>
       </div>
     </div>
   );

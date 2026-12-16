@@ -18,7 +18,7 @@ export default function TabsKeepMountedDemo() {
                 aria-label="Draft title"
                 placeholder="Type here, switch tabs, then come back"
               />
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 This panel unmounts when another tab becomes active, so the field
                 is cleared.
               </p>
@@ -35,7 +35,7 @@ export default function TabsKeepMountedDemo() {
                 aria-label="Internal notes"
                 placeholder="Type here, switch tabs, then come back"
               />
-              <p className="text-sm text-ui-ink/60">
+              <p className="text-sm text-ui-ink/70">
                 This panel stays mounted, so the field keeps its value.
               </p>
             </div>

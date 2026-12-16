@@ -21,13 +21,13 @@ export default function ScrollAreaBothDemo() {
             key={item.id}
             className="flex size-20 flex-col justify-between rounded-xl border border-ui-glass-border bg-ui-glass-surface p-2"
           >
-            <span className="font-mono text-[10px] text-ui-ink/45">
+            <span className="font-mono text-[10px] text-ui-ink/70">
               #{String(item.id).padStart(2, "0")}
             </span>
             <span className="text-xs font-medium text-ui-ink">
               {item.label}
             </span>
-            <span className="text-[10px] text-ui-ink/50">{item.owner}</span>
+            <span className="text-[10px] text-ui-ink/70">{item.owner}</span>
           </div>
         ))}
       </div>

@@ -42,7 +42,7 @@ export default function PopoverControlledDemo() {
         <p>12 features and fixes are included.</p>
       </Popover>
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {status}
       </p>
     </div>

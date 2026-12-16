@@ -12,7 +12,7 @@ export default function TabsDisabledDemo() {
   return (
     <div className="flex w-full max-w-lg flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <span className="text-sm text-ui-ink/60">Disabled group</span>
+        <span className="text-sm text-ui-ink/70">Disabled group</span>
         <Tabs
           aria-label="Disabled settings"
           disabled
@@ -22,7 +22,7 @@ export default function TabsDisabledDemo() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <span className="text-sm text-ui-ink/60">One disabled tab</span>
+        <span className="text-sm text-ui-ink/70">One disabled tab</span>
         <Tabs
           aria-label="Partially disabled settings"
           defaultValue="overview"

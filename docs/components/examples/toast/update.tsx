@@ -68,7 +68,7 @@ function ToastUpdate() {
         </Button>
         <Button size="sm" onClick={dismiss}>Dismiss</Button>
       </div>
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {status}
       </p>
     </div>

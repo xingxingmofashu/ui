@@ -19,9 +19,9 @@ export default function TabsControlledDemo() {
       <Tabs
         aria-label="Workspace"
         value={value}
-        onValueChange={(value) => {
-          if (value !== null) {
-            setValue(value);
+        onValueChange={(nextValue) => {
+          if (nextValue !== null) {
+            setValue(nextValue);
           }
         }}
         items={tabs.map((tab) => ({
@@ -29,7 +29,7 @@ export default function TabsControlledDemo() {
           content: `Showing the ${tab.label.toLowerCase()} panel.`,
         }))}
       />
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         Active tab: {active?.label ?? "None"}
       </p>
     </div>

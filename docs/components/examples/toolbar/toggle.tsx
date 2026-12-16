@@ -49,7 +49,7 @@ export default function ToolbarToggleDemo() {
         ]}
       />
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         Active: {active.length > 0 ? active.join(", ") : "none"}
       </p>
     </div>

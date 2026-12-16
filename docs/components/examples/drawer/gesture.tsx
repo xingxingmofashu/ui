@@ -57,7 +57,7 @@ export default function DrawerGestureDemo() {
         <div className="flex items-start gap-3">
           <MoveDown
             aria-hidden="true"
-            className="mt-0.5 size-5 shrink-0 text-ui-ink/50"
+            className="mt-0.5 size-5 shrink-0 text-ui-ink/70"
           />
           <p className="text-sm text-ui-ink/70">
             Swipe dismissal is designed for touch screens. On desktop, use the
@@ -66,7 +66,7 @@ export default function DrawerGestureDemo() {
         </div>
       </Drawer>
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         {status}
       </p>
     </div>

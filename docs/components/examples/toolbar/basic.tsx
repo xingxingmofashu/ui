@@ -37,7 +37,7 @@ export default function ToolbarBasicDemo() {
         ]}
       />
 
-      <p aria-live="polite" className="text-sm text-ui-ink/60">
+      <p aria-live="polite" className="text-sm text-ui-ink/70">
         Last action: {lastAction}
       </p>
     </div>

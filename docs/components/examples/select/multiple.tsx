@@ -31,7 +31,7 @@ export default function SelectMultipleDemo() {
         onValueChange={setLanguages}
         renderValue={(value) =>
           value.length === 0 ? (
-            <span className="text-ui-ink/40">Select languages</span>
+            <span className="text-ui-ink/70">Select languages</span>
           ) : (
             `${value.length} selected: ${value.join(", ")}`
           )

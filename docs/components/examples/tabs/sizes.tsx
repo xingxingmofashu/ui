@@ -9,7 +9,7 @@ export default function TabsSizesDemo() {
     <div className="flex w-full max-w-lg flex-col gap-6">
       {sizes.map((size) => (
         <div key={size} className="flex flex-col gap-2">
-          <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/60">
+          <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ui-ink/70">
             {size}
           </span>
           <Tabs

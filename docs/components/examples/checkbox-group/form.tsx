@@ -30,7 +30,7 @@ export default function CheckboxGroupFormDemo() {
         defaultValue={["comments", "billing"]}
       />
       <Button type="submit">Submit</Button>
-      <p className="text-sm text-ui-ink/60" aria-live="polite">
+      <p className="text-sm text-ui-ink/70" aria-live="polite">
         Submitted: {submitted === null ? "nothing yet" : submitted.join(", ")}
       </p>
     </form>

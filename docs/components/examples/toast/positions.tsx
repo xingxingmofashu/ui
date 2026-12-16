@@ -44,7 +44,7 @@ function PositionControls({
     <div className="flex flex-col items-center gap-5">
       <div className="flex flex-wrap items-start justify-center gap-5">
         <div className="flex flex-col items-center gap-2">
-          <span className="text-xs text-ui-ink/60">Edge</span>
+          <span className="text-xs text-ui-ink/70">Edge</span>
           <ToggleGroup
             aria-label="Vertical placement"
             size="sm"
@@ -61,7 +61,7 @@ function PositionControls({
         </div>
 
         <div className="flex flex-col items-center gap-2">
-          <span className="text-xs text-ui-ink/60">Alignment</span>
+          <span className="text-xs text-ui-ink/70">Alignment</span>
           <ToggleGroup
             aria-label="Horizontal alignment"
             size="sm"
@@ -90,7 +90,7 @@ function PositionControls({
         {`Show at ${position}`}
       </Button>
 
-      <p className="text-sm text-ui-ink/60">Current position: {position}</p>
+      <p className="text-sm text-ui-ink/70">Current position: {position}</p>
     </div>
   );
 }
