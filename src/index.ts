@@ -13,6 +13,12 @@ export {
   type CheckboxGroupProps,
 } from "./components/checkbox-group";
 export { Collapsible, type CollapsibleProps } from "./components/collapsible";
+export {
+  Combobox,
+  type ComboboxItemGroupProps,
+  type ComboboxItemProps,
+  type ComboboxProps,
+} from "./components/combobox";
 export { Dialog, type DialogProps } from "./components/dialog";
 export { Drawer, type DrawerProps } from "./components/drawer";
 export { Field, type FieldProps } from "./components/field";

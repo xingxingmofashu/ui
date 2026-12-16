@@ -9,7 +9,7 @@ export default function NumberFieldReadOnlyDemo() {
       description="Read-only values stay focusable and copyable."
       className="w-full max-w-xs"
     >
-      <NumberField readOnly defaultValue={6} min={0} max={10} />
+      <NumberField decrementLabel="Decrease" incrementLabel="Increase" readOnly defaultValue={6} min={0} max={10} />
     </Field>
   );
 }

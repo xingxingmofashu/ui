@@ -207,6 +207,7 @@ const examples = [
   "checkbox/basic",
   "checkbox-group/basic",
   "collapsible/basic",
+  "combobox/basic",
   "dialog/basic",
   "drawer/basic",
   "field/basic",

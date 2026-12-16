@@ -140,6 +140,7 @@ Files live under `references/`; component pages live under
 ### Form
 
 - [Form](references/components/form.md) — Shared validation, errors, and submit state.
+- [Combobox](references/components/combobox.md) — Searchable glass select with filtered, grouped options and keyboard navigation.
 - [Checkbox](references/components/checkbox.md) — Independent boolean choice, including mixed state.
 - [Checkbox Group](references/components/checkbox-group.md) — Labelled set of independent choices.
 - [Field](references/components/field.md) — Label, description, and error for one control.

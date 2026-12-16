@@ -9,7 +9,7 @@ export default function NumberFieldFormatDemo() {
       description="Formatted as US dollars in whole units."
       className="w-full max-w-xs"
     >
-      <NumberField
+      <NumberField decrementLabel="Decrease" incrementLabel="Increase"
         defaultValue={1200}
         min={0}
         step={100}

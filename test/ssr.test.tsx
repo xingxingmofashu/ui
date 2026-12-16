@@ -8,6 +8,7 @@ import {
   Card,
   Checkbox,
   CheckboxGroup,
+  Combobox,
   Collapsible,
   Dialog,
   Drawer,
@@ -64,6 +65,18 @@ const cases: Array<[name: string, render: () => React.ReactElement]> = [
     ),
   ],
   [
+    "Combobox",
+    () => (
+      <Combobox
+        clearLabel="Clear"
+        triggerLabel="Open list"
+        label="Fruit"
+        items={[{ value: "apple", label: "Apple" }]}
+        defaultValue="apple"
+      />
+    ),
+  ],
+  [
     "Collapsible",
     () => <Collapsible trigger="Details">Body</Collapsible>,
   ],
@@ -114,7 +127,7 @@ const cases: Array<[name: string, render: () => React.ReactElement]> = [
       />
     ),
   ],
-  ["NumberField", () => <NumberField aria-label="Quantity" defaultValue={1} />],
+  ["NumberField", () => <NumberField aria-label="Quantity" defaultValue={1} decrementLabel="Decrease" incrementLabel="Increase" />],
   ["OTPField", () => <OTPField length={4} />],
   [
     "Popover",

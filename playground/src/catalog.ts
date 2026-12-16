@@ -16,6 +16,7 @@ const componentGroups: Partial<Record<string, ComponentGroup>> = {
   checkbox: "Form",
   "checkbox-group": "Form",
   collapsible: "Element",
+  combobox: "Form",
   dialog: "Overlay",
   drawer: "Overlay",
   field: "Form",

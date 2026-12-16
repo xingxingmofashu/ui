@@ -38,6 +38,8 @@ export default function NumberFieldBasicDemo() {
     <div className="flex w-full max-w-xs flex-col gap-3">
       <Field label="Seats" description="Choose between 1 and 12 seats.">
         <NumberField
+          decrementLabel="Decrease"
+          incrementLabel="Increase"
           value={value}
           onValueChange={setValue}
           min={1}
@@ -76,8 +78,8 @@ export default function NumberFieldBasicDemo() {
 | `disabled` | `boolean` | `false` | Disables the input and both buttons. |
 | `readOnly` | `boolean` | `false` | Prevents changes while keeping the input focusable. |
 | `required` | `boolean` | `false` | Requires a value before form submission. |
-| `decrementLabel` | `string` | `"Decrease"` | Accessible name for the decrement button. |
-| `incrementLabel` | `string` | `"Increase"` | Accessible name for the increment button. |
+| `decrementLabel` | `string` | — | Accessible name for the decrement button. Required. |
+| `incrementLabel` | `string` | — | Accessible name for the increment button. Required. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Controls height, radius, padding, button size, and text. |
 | `render` | `ReactElement \| ((props, state) => ReactElement)` | — | Replaces the root element. |
 | `className` | `ClassValue` | — | Tailwind classes merged into the root element. |
@@ -109,7 +111,7 @@ export default function NumberFieldBasicDemo() {
 
 Wrap `NumberField` in `Field` to give it a visible label, description, and validation message; `Field` wires `aria-describedby` and `aria-invalid` for you. Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label. The input is a text input with a numeric `inputmode` and `aria-roledescription="Number field"`.
 
-The decrement and increment controls are native `button` elements with `type="button"`. Their accessible names default to `Decrease` and `Increase`; customize them with `decrementLabel` and `incrementLabel`. The icons are decorative and hidden from assistive technology. Buttons become disabled at the `min` and `max` bounds, and disabled or read-only fields expose native states on the input.
+The decrement and increment controls are native `button` elements with `type="button"`. Pass required `decrementLabel` and `incrementLabel` props to give them accessible names in the active language. The icons are decorative and hidden from assistive technology. Buttons become disabled at the `min` and `max` bounds, and disabled or read-only fields expose native states on the input.
 
 In the input, `ArrowUp` and `ArrowDown` increment and decrement by `step`, `Home` and `End` jump to `min` and `max` when those bounds are set, Alt applies `smallStep`, and Shift applies `largeStep`. Typing accepts numeric characters for the active locale, and Tab moves focus to the buttons. Set `name` to submit the numeric value through a hidden form field. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
 
@@ -118,7 +120,7 @@ In the input, `ArrowUp` and `ArrowDown` increment and decrement by `step`, `Home
 - Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label.
 - `onValueChange` emits the raw number or `null`, even when `format` displays currency or other localized text.
 - Set `name` on `NumberField` to submit the value through a form.
-- Customize the stepper button names with `decrementLabel` and `incrementLabel` when localizing.
+- `decrementLabel` and `incrementLabel` are required so the stepper buttons stay named in every language.
 - `className` targets the root; use `ui.input` for the native input.
 
 ## Related components

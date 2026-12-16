@@ -10,7 +10,7 @@ export default function NumberFieldBasicDemo() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
       <Field label="Seats" description="Choose between 1 and 12 seats.">
-        <NumberField
+        <NumberField decrementLabel="Decrease" incrementLabel="Increase"
           value={value}
           onValueChange={setValue}
           min={1}
