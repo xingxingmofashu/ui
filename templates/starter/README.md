@@ -34,7 +34,7 @@ pnpm preview
 - `src/use-theme.ts` — persisted light/dark state.
 - `src/index.css` — Tailwind, the package stylesheet, and the glass preset
   stylesheet.
-- `index.html` — metadata and the no-flash theme script.
+- `index.html` — metadata and the no-flash theme and glass preset scripts.
 
 ## Customize
 
