@@ -9,7 +9,7 @@ export default defineBuildConfig({
       declaration: true,
       format: "esm",
       ext: "mjs",
-      addRelativeDeclarationExtensions: false,
+      addRelativeDeclarationExtensions: true,
       esbuild: {
         jsx: "automatic",
         jsxImportSource: "react",
