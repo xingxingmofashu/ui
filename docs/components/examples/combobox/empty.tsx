@@ -10,7 +10,9 @@ const fruits = [
 
 export default function ComboboxEmptyDemo() {
   return (
-    <Combobox clear="Clear" trigger="Open list"
+    <Combobox
+      clear="Clear"
+      trigger="Open list"
       label="Fruit"
       description="Try searching for a fruit that is not in the list."
       placeholder="Search fruit..."

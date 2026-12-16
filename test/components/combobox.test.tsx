@@ -326,18 +326,24 @@ describe("Combobox", () => {
       expect(screen.getByText("No matching fruit.")).toBeInTheDocument();
     });
 
-    it("does not render an empty status without empty content", () => {
+    it("keeps the empty status mounted without children while options match", async () => {
+      const user = userEvent.setup();
+
       render(
         <Combobox
           label="Fruit"
           items={fruits}
           clear="Clear"
           trigger="Open list"
-          empty={null}
         />,
       );
 
-      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+      await user.click(screen.getByRole("combobox", { name: "Fruit" }));
+
+      const status = screen.getByRole("status");
+
+      expect(status).toBeEmptyDOMElement();
+      expect(screen.getAllByRole("option")).toHaveLength(3);
     });
 
     it("renders grouped items and filters them", async () => {

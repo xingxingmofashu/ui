@@ -391,14 +391,12 @@ function Combobox<
               />
             </span>
 
-            {empty !== undefined && empty !== null ? (
-              <UICombobox.Empty
-                data-slot="empty"
-                className={cn(styles.empty(), ui?.empty)}
-              >
-                {empty}
-              </UICombobox.Empty>
-            ) : null}
+            <UICombobox.Empty
+              data-slot="empty"
+              className={cn(styles.empty(), ui?.empty)}
+            >
+              {empty}
+            </UICombobox.Empty>
 
             <UICombobox.List
               data-slot="list"

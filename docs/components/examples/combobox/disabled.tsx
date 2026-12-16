@@ -10,7 +10,9 @@ const fruits = [
 
 export default function ComboboxDisabledDemo() {
   return (
-    <Combobox clear="Clear" trigger="Open list"
+    <Combobox
+      clear="Clear"
+      trigger="Open list"
       label="Fruit"
       description="The selection cannot be changed."
       placeholder="Pick a fruit"
