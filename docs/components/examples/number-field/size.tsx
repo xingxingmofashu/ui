@@ -9,7 +9,7 @@ export default function NumberFieldSizeDemo() {
     <div className="flex w-full max-w-sm flex-col gap-4">
       {sizes.map((size) => (
         <Field key={size} size={size} label={`Size ${size}`}>
-          <NumberField decrementLabel="Decrease" incrementLabel="Increase" size={size} defaultValue={3} />
+          <NumberField size={size} defaultValue={3} />
         </Field>
       ))}
     </div>

@@ -10,7 +10,7 @@ export default function NumberFieldDisabledDemo() {
       disabled
       className="w-full max-w-xs"
     >
-      <NumberField decrementLabel="Decrease" incrementLabel="Increase" defaultValue={4} min={0} max={10} />
+      <NumberField defaultValue={4} min={0} max={10} />
     </Field>
   );
 }

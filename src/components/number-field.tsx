@@ -31,10 +31,6 @@ interface NumberFieldProps
   "aria-labelledby"?: string;
   /** Additional description IDs applied to the field input. */
   "aria-describedby"?: string;
-  /** Accessible name for the decrement button. */
-  decrementLabel?: string;
-  /** Accessible name for the increment button. */
-  incrementLabel?: string;
   /** Tailwind classes merged into the root element. */
   className?: ClassValue;
   /** Inline styles merged into the same element as `className`. */
@@ -47,8 +43,6 @@ function NumberField({
   className,
   ui,
   size,
-  decrementLabel = "Decrease",
-  incrementLabel = "Increase",
   disabled,
   style,
   "aria-label": ariaLabel,
@@ -85,7 +79,6 @@ function NumberField({
         </span>
 
         <UINumberField.Decrement
-          aria-label={decrementLabel}
           data-slot="decrement"
           className={cn(styles.decrement(), ui?.decrement)}
         >
@@ -101,7 +94,6 @@ function NumberField({
         />
 
         <UINumberField.Increment
-          aria-label={incrementLabel}
           data-slot="increment"
           className={cn(styles.increment(), ui?.increment)}
         >

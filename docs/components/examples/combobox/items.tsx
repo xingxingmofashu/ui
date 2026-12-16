@@ -24,7 +24,7 @@ const produce = [
 
 export default function ComboboxItemsDemo() {
   return (
-    <Combobox clearLabel="Clear" triggerLabel="Open list"
+    <Combobox clear="Clear" trigger="Open list"
       label="Produce"
       description="Options are grouped and can be filtered by typing."
       placeholder="Search produce..."

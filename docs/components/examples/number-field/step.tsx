@@ -9,7 +9,7 @@ export default function NumberFieldStepDemo() {
       description="Step by 5; hold Shift for 25 or Alt for 0.5."
       className="w-full max-w-xs"
     >
-      <NumberField decrementLabel="Decrease" incrementLabel="Increase"
+      <NumberField
         defaultValue={10}
         min={0}
         max={100}

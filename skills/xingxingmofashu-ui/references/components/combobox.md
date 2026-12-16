@@ -24,6 +24,44 @@ import { Combobox } from "@xingxingmofashu/ui/components/combobox";
 
 ## Basic usage
 
+## Multiple selection
+
+Set `multiple` to allow selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays, and selected options render as removable chips inside the input group. Pass `chips` for the chips container's accessible name, and the required `chipRemove` callback for each chip's remove button.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+
+import { Combobox } from "@xingxingmofashu/ui";
+
+const languages = [
+  { value: "typescript", label: "TypeScript" },
+  { value: "javascript", label: "JavaScript" },
+  { value: "python", label: "Python" },
+];
+
+export default function ComboboxMultipleDemo() {
+  const [value, setValue] = useState<string[]>(["typescript"]);
+
+  return (
+    <Combobox
+      multiple
+      label="Languages"
+      items={languages}
+      value={value}
+      onValueChange={setValue}
+      clear="Clear"
+      trigger="Open list"
+      chips="Selected languages"
+      chipRemove={(item) => `Remove ${item.label}`}
+    />
+  );
+}
+```
+
+## Basic usage
+
 ```tsx
 "use client";
 
@@ -51,8 +89,8 @@ export default function ComboboxBasicDemo() {
         items={fruits}
         value={value}
         onValueChange={setValue}
-        clearLabel="Clear"
-        triggerLabel="Open list"
+        clear="Clear"
+        trigger="Open list"
       />
 
       <p aria-live="polite" className="text-sm text-ui-ink/70">
@@ -73,12 +111,15 @@ export default function ComboboxBasicDemo() {
 | `label` | `ReactNode` | — | Visible label associated with the input. |
 | `description` | `ReactNode` | — | Supporting text under the control, linked with `aria-describedby`. |
 | `placeholder` | `string` | — | Text shown in the input when no value is selected. |
-| `emptyMessage` | `ReactNode` | — | Optional message shown when no option matches the current query. |
-| `clearLabel` | `string` | — | Accessible name for the clear button. Required. |
-| `triggerLabel` | `string` | — | Accessible name for the trigger button. Required. |
-| `value` | `Value \| null` | — | Controlled selected value. |
-| `defaultValue` | `Value \| null` | — | Initial selected value when uncontrolled. |
-| `onValueChange` | `(value: Value \| null, details) => void` | — | Called when the selected value changes. |
+| `empty` | `ReactNode` | — | Optional message shown when no option matches the current query. |
+| `clear` | `string` | — | Accessible name for the clear button. Required. |
+| `trigger` | `string` | — | Accessible name for the trigger button. Required. |
+| `multiple` | `boolean` | `false` | Allows selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays. |
+| `chips` | `string` | — | Accessible name for the chips container when at least one option is selected. |
+| `chipRemove` | `(item: ComboboxItemProps<Value>) => string` | — | Accessible name for each chip remove button. Required when `multiple` is true. |
+| `value` | `Value \| readonly Value[] \| null` | — | Controlled selected value. Use `readonly Value[]` when `multiple` is true. |
+| `defaultValue` | `Value \| readonly Value[] \| null` | — | Initial selected value when uncontrolled. Use `readonly Value[]` when `multiple` is true. |
+| `onValueChange` | `(value: Value \| Value[] \| null, details) => void` | — | Called when the selected value changes. Receives `Value[]` when `multiple` is true. |
 | `inputValue` | `string \| number \| readonly string[]` | — | Controlled text in the input. |
 | `defaultInputValue` | `string \| number \| readonly string[]` | — | Initial input text when uncontrolled. |
 | `onInputValueChange` | `(value: string, details) => void` | — | Called when the input text changes. |
@@ -103,7 +144,7 @@ export default function ComboboxBasicDemo() {
 | `collisionPadding` | `Padding` | `5px per side` | Space kept between the popup and the collision boundary. |
 | `className` | `ClassValue` | — | Tailwind classes merged into the root element. |
 | `style` | `CSSProperties` | — | Inline styles merged into the same element as `className`. |
-| `ui` | `{ root?: ClassValue; label?: ClassValue; control?: ClassValue; glass?: ClassValue; overlay?: ClassValue; input?: ClassValue; clear?: ClassValue; trigger?: ClassValue; description?: ClassValue; positioner?: ClassValue; popup?: ClassValue; popupGlass?: ClassValue; popupOverlay?: ClassValue; empty?: ClassValue; list?: ClassValue; group?: ClassValue; groupLabel?: ClassValue; item?: ClassValue; itemIndicator?: ClassValue; itemText?: ClassValue }` | — | Tailwind classes for internal slots, keyed by `data-slot`. |
+| `ui` | `{ root?: ClassValue; label?: ClassValue; control?: ClassValue; glass?: ClassValue; overlay?: ClassValue; input?: ClassValue; clear?: ClassValue; trigger?: ClassValue; description?: ClassValue; chips?: ClassValue; chip?: ClassValue; chipLabel?: ClassValue; chipRemove?: ClassValue; positioner?: ClassValue; popup?: ClassValue; popupGlass?: ClassValue; popupOverlay?: ClassValue; empty?: ClassValue; list?: ClassValue; group?: ClassValue; groupLabel?: ClassValue; item?: ClassValue; itemIndicator?: ClassValue; itemText?: ClassValue }` | — | Tailwind classes for internal slots, keyed by `data-slot`. |
 
 **ComboboxItemProps**
 
@@ -141,7 +182,7 @@ export default function ComboboxBasicDemo() {
 | `data-starting-style` | Present when the popup begins animating in. |
 | `data-ending-style` | Present when the popup is animating out. |
 | `data-empty` | Present on the list and empty status when no option matches. |
-| `data-slot` | Marks internal parts (`root`, `label`, `control`, `glass`, `overlay`, `input`, `clear`, `trigger`, `description`, `positioner`, `popup`, `popup-glass`, `popup-overlay`, `empty`, `list`, `group`, `group-label`, `item`, `item-indicator`, `item-text`) for styling. |
+| `data-slot` | Marks internal parts (`root`, `label`, `control`, `glass`, `overlay`, `input`, `clear`, `trigger`, `description`, `chips`, `chip`, `chip-label`, `chip-remove`, `positioner`, `popup`, `popup-glass`, `popup-overlay`, `empty`, `list`, `group`, `group-label`, `item`, `item-indicator`, `item-text`) for styling. |
 
 ## Styling
 
@@ -153,16 +194,19 @@ export default function ComboboxBasicDemo() {
 
 `Combobox` renders a label linked to the input when `label` is provided, and links `description` with `aria-describedby`. Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label. The input has the `combobox` role, exposes its expanded state, controls the listbox, and announces `aria-autocomplete="list"`.
 
-The clear and trigger controls are native buttons with `type="button"` and accessible names from the required `clearLabel` and `triggerLabel` props. Their icons are decorative and hidden from assistive technology. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
+The clear and trigger controls are native buttons with `type="button"` and accessible names from the required `clear` and `trigger` props. Their icons are decorative and hidden from assistive technology. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
 
-On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
+On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states.
+
+In `multiple` mode, selected options render as chips inside the input group. The chips container uses `chips` for its accessible name, each chip is named by its option label, and each remove button uses the required `chipRemove` callback. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
 
 ## Gotchas
 
-- `clearLabel` and `triggerLabel` are required so the icon buttons stay named in every language.
+- `clear` and `trigger` are required so the icon buttons stay named in every language.
 - `items` labels must be plain strings because they are matched by typing and shown in the input.
 - `value`, `defaultValue`, and `onValueChange` use each option's primitive `value`, not the full item object.
-- Provide `emptyMessage` when you want custom copy shown for no matches.
+- Provide `empty` when you want custom copy shown for no matches.
+- In `multiple` mode, `value` and `defaultValue` are arrays and `chipRemove` is required to name each remove button.
 - `className` targets the root; use `ui.input` for the native input.
 
 ## Related components

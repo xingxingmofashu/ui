@@ -17,7 +17,7 @@ export default function ComboboxBasicDemo() {
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
-      <Combobox clearLabel="Clear" triggerLabel="Open list"
+      <Combobox clear="Clear" trigger="Open list"
         label="Fruit"
         description="Search and choose the fruit for the next delivery."
         placeholder="Search fruit..."

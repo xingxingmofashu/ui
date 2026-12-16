@@ -81,7 +81,7 @@ bundler.
 | --- | --- |
 | Anchored trigger | `Menu`, `Popover`, and `Tooltip` take `trigger={<Button ... />}`. The trigger must forward props and refs. |
 | Controlled overlay | `Dialog`, `AlertDialog`, and `Drawer` take `open` plus `onOpenChange`; render your own trigger button. |
-| Array-driven content | `Accordion`, `CheckboxGroup`, `Menu`, `RadioGroup`, `Select`, `Tabs`, `ToggleGroup`, and `Toolbar` take `items={[...]}`. |
+| Array-driven content | `Accordion`, `CheckboxGroup`, `Combobox`, `Menu`, `RadioGroup`, `Select`, `Tabs`, `ToggleGroup`, and `Toolbar` take `items={[...]}`. |
 | Grouped actions | `Toolbar` groups action buttons, toggles, links, and separators with one keyboard stop. |
 | Toast | Wrap the app in `ToastProvider`, render `<Toast />`, and call `useToast()` inside. |
 | Form layout | `Form` owns submission and errors; `Field` labels one control; `Fieldset` groups fields under a legend. |
@@ -96,7 +96,7 @@ Files live under `references/`; component pages live under
 | --- | --- |
 | Install, configure the stylesheet, or fix missing styles | `installation`, `troubleshooting` |
 | Theme the glass, switch light/dark, or use glass presets | `theming` |
-| Build a form or settings page | `form`, `field`, `fieldset`, `input`, `select`, `checkbox-group`, `radio-group`, `slider`, `switch`, `patterns` |
+| Build a form or settings page | `form`, `field`, `fieldset`, `input`, `number-field`, `otp-field`, `combobox`, `select`, `checkbox-group`, `radio-group`, `slider`, `switch`, `patterns` |
 | Add an overlay | `dialog`, `alert-dialog`, `drawer`, `popover`, `menu`, `toast`, `tooltip`, `patterns` |
 | Choose between components | the decision table below |
 | Debug a runtime or styling issue | `troubleshooting` |
@@ -112,7 +112,8 @@ Files live under `references/`; component pages live under
 | Enter text | `Field` + `Input` |
 | Enter a one-time code | `Field` + `OTPField` |
 | Choose one option | `Select`, `RadioGroup` |
-| Choose multiple options | `Select` (`multiple`), `CheckboxGroup` |
+| Search and choose an option | `Combobox` |
+| Choose multiple options | `Select` (`multiple`), `Combobox` (`multiple`), `CheckboxGroup` |
 | Toggle independent booleans | `Checkbox`, `CheckboxGroup` |
 | Toggle an immediate setting | `Switch` |
 | Pick a number or range | `NumberField`, `Slider` |

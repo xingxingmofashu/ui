@@ -14,7 +14,7 @@ export default function ComboboxSizeDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       {sizes.map((size) => (
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           key={size}
           size={size}
           label={`Size ${size}`}

@@ -14,6 +14,7 @@ export default tv({
       "gap-[var(--ui-combobox-gap)] px-[var(--ui-combobox-padding)]",
       "bg-transparent text-inherit",
       "[--ui-combobox-action-size:calc(var(--ui-combobox-height)_-_8px)]",
+      "group-data-[multiple]/combobox:h-auto group-data-[multiple]/combobox:min-h-[var(--ui-combobox-height)] group-data-[multiple]/combobox:flex-wrap group-data-[multiple]/combobox:gap-1.5 group-data-[multiple]/combobox:px-2 group-data-[multiple]/combobox:py-1.5",
       "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ui-glass-focus",
       "group-data-[disabled]/combobox:cursor-not-allowed group-data-[disabled]/combobox:opacity-60",
     ],
@@ -33,6 +34,7 @@ export default tv({
       "text-ui-ink outline-none focus:outline-none",
       "placeholder:text-ui-ink/65",
       "disabled:cursor-not-allowed",
+      "group-data-[multiple]/combobox:h-6 group-data-[multiple]/combobox:min-w-16 group-data-[multiple]/combobox:basis-16",
     ],
     clear: [
       "relative z-[1] inline-flex size-[var(--ui-combobox-action-size)] shrink-0 cursor-pointer items-center justify-center",
@@ -55,6 +57,21 @@ export default tv({
     ],
     description:
       "text-ui-ink opacity-70 group-data-[disabled]/combobox:opacity-50",
+    chips: "flex min-h-6 min-w-0 flex-1 flex-wrap items-center gap-1.5",
+    chip: [
+      "ui-glass-chip group/chip inline-flex min-h-6 max-w-full cursor-default select-none items-center gap-1",
+      "overflow-hidden rounded-full py-0 pl-2 pr-1 text-xs leading-none text-ui-ink outline-none",
+      "focus-within:bg-ui-ink/10 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ui-glass-focus",
+      "data-[highlighted]:bg-ui-ink/10 data-[disabled]:opacity-45",
+    ],
+    chipLabel: "min-w-0 truncate",
+    chipRemove: [
+      "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-ui-ink/70",
+      "transition-colors duration-150 ease-out hover:bg-ui-ink/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ui-glass-focus",
+      "disabled:pointer-events-none disabled:opacity-40 data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+      "motion-reduce:transition-none",
+      "[&_svg]:block [&_svg]:size-3 [&_svg]:shrink-0",
+    ],
     positioner: "z-50 outline-none",
     popup: [
       "relative isolate min-w-[var(--anchor-width)] max-w-[min(24rem,var(--available-width))]",

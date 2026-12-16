@@ -68,8 +68,8 @@ const cases: Array<[name: string, render: () => React.ReactElement]> = [
     "Combobox",
     () => (
       <Combobox
-        clearLabel="Clear"
-        triggerLabel="Open list"
+        clear="Clear"
+        trigger="Open list"
         label="Fruit"
         items={[{ value: "apple", label: "Apple" }]}
         defaultValue="apple"
@@ -127,7 +127,7 @@ const cases: Array<[name: string, render: () => React.ReactElement]> = [
       />
     ),
   ],
-  ["NumberField", () => <NumberField aria-label="Quantity" defaultValue={1} decrementLabel="Decrease" incrementLabel="Increase" />],
+  ["NumberField", () => <NumberField aria-label="Quantity" defaultValue={1} />],
   ["OTPField", () => <OTPField length={4} />],
   [
     "Popover",

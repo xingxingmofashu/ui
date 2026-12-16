@@ -50,12 +50,36 @@ function getSlot(element: Element, slot: string) {
   return node;
 }
 
+function ControlledMultipleCombobox() {
+  const [value, setValue] = useState<string[]>(["typescript"]);
+
+  return (
+    <>
+      <Combobox
+        multiple
+        label="Languages"
+        items={[
+          { value: "typescript", label: "TypeScript" },
+          { value: "python", label: "Python" },
+          { value: "rust", label: "Rust" },
+        ]}
+        clear="Clear"
+        trigger="Open list"
+        chipRemove={(item) => `Remove ${item.label}`}
+        value={value}
+        onValueChange={setValue}
+      />
+      <output data-testid="value">{value.join(",")}</output>
+    </>
+  );
+}
+
 function ControlledCombobox() {
   const [value, setValue] = useState<string | null>("apple");
 
   return (
     <>
-      <Combobox clearLabel="Clear" triggerLabel="Open list"
+      <Combobox clear="Clear" trigger="Open list"
         label="Fruit"
         description="Choose the fruit for the next delivery."
         items={fruits}
@@ -72,7 +96,7 @@ describe("Combobox", () => {
   describe("accessible names", () => {
     it("associates a label and description", () => {
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           description="Choose the fruit for the next delivery."
           items={fruits}
@@ -92,7 +116,7 @@ describe("Combobox", () => {
       render(
         <>
           <span id="fruit-help">Start typing to filter.</span>
-          <Combobox clearLabel="Clear" triggerLabel="Open list"
+          <Combobox clear="Clear" trigger="Open list"
             aria-label="Fruit"
             aria-describedby="fruit-help"
             items={fruits}
@@ -109,7 +133,7 @@ describe("Combobox", () => {
       render(
         <>
           <span id="fruit-label">Fruit</span>
-          <Combobox clearLabel="Clear" triggerLabel="Open list" aria-labelledby="fruit-label" items={fruits} />
+          <Combobox clear="Clear" trigger="Open list" aria-labelledby="fruit-label" items={fruits} />
         </>,
       );
 
@@ -124,8 +148,8 @@ describe("Combobox", () => {
           label="Fruit"
           items={fruits}
           defaultValue="apple"
-          clearLabel="Clear fruit"
-          triggerLabel="Show fruit options"
+          clear="Clear fruit"
+          trigger="Show fruit options"
         />,
       );
 
@@ -141,7 +165,7 @@ describe("Combobox", () => {
   describe("structure", () => {
     it("renders the root, label, control, glass, overlay, input, and buttons", () => {
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           description="Pick one."
           items={fruits}
@@ -173,7 +197,7 @@ describe("Combobox", () => {
     it("forwards refs to the root element", () => {
       const ref = createRef<HTMLDivElement>();
 
-      render(<Combobox clearLabel="Clear" triggerLabel="Open list" ref={ref} label="Fruit" items={fruits} />);
+      render(<Combobox clear="Clear" trigger="Open list" ref={ref} label="Fruit" items={fruits} />);
 
       expect(ref.current).toHaveAttribute("data-slot", "root");
     });
@@ -182,7 +206,7 @@ describe("Combobox", () => {
   describe("value management", () => {
     it("shows the default selected label in the input", () => {
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list" label="Fruit" items={fruits} defaultValue="banana" />,
+        <Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} defaultValue="banana" />,
       );
 
       expect(
@@ -213,7 +237,7 @@ describe("Combobox", () => {
       const onValueChange = vi.fn();
 
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           items={fruits}
           onValueChange={onValueChange}
@@ -242,7 +266,7 @@ describe("Combobox", () => {
       const onValueChange = vi.fn();
 
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           items={fruits}
           defaultValue="apple"
@@ -264,7 +288,7 @@ describe("Combobox", () => {
     it("filters options as the user types", async () => {
       const user = userEvent.setup();
 
-      render(<Combobox clearLabel="Clear" triggerLabel="Open list" label="Fruit" items={fruits} />);
+      render(<Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} />);
 
       const input = screen.getByRole("combobox", { name: "Fruit" });
 
@@ -286,10 +310,10 @@ describe("Combobox", () => {
       const user = userEvent.setup();
 
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           items={fruits}
-          emptyMessage="No matching fruit."
+          empty="No matching fruit."
         />,
       );
 
@@ -302,10 +326,24 @@ describe("Combobox", () => {
       expect(screen.getByText("No matching fruit.")).toBeInTheDocument();
     });
 
+    it("does not render an empty status without empty content", () => {
+      render(
+        <Combobox
+          label="Fruit"
+          items={fruits}
+          clear="Clear"
+          trigger="Open list"
+          empty={null}
+        />,
+      );
+
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    });
+
     it("renders grouped items and filters them", async () => {
       const user = userEvent.setup();
 
-      render(<Combobox clearLabel="Clear" triggerLabel="Open list" label="Produce" items={grouped} />);
+      render(<Combobox clear="Clear" trigger="Open list" label="Produce" items={grouped} />);
 
       const input = screen.getByRole("combobox", { name: "Produce" });
 
@@ -326,7 +364,7 @@ describe("Combobox", () => {
       const onValueChange = vi.fn();
 
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           items={fruits}
           onValueChange={onValueChange}
@@ -349,7 +387,7 @@ describe("Combobox", () => {
     it("submits the selected value through a named form field", () => {
       render(
         <form data-testid="form">
-          <Combobox clearLabel="Clear" triggerLabel="Open list"
+          <Combobox clear="Clear" trigger="Open list"
             label="Fruit"
             items={fruits}
             defaultValue="banana"
@@ -367,7 +405,7 @@ describe("Combobox", () => {
       const user = userEvent.setup();
 
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           items={[
             ...fruits,
@@ -389,10 +427,241 @@ describe("Combobox", () => {
     });
   });
 
+
+  describe("multiple selection", () => {
+    const languages = [
+      { value: "typescript", label: "TypeScript" },
+      { value: "python", label: "Python" },
+      { value: "rust", label: "Rust" },
+    ];
+
+    it("renders selected chips and removes a chip with its button", async () => {
+      const user = userEvent.setup();
+      const onValueChange = vi.fn();
+      const { container } = render(
+        <Combobox
+          multiple
+          label="Languages"
+          items={languages}
+          clear="Clear"
+          trigger="Open list"
+          chips="Selected languages"
+          chipRemove={(item) => `Remove ${item.label}`}
+          placeholder="Search languages..."
+          defaultValue={["typescript"]}
+          onValueChange={onValueChange}
+        />,
+      );
+
+      const input = screen.getByRole("combobox", { name: "Languages" });
+      const chips = container.querySelector('[data-slot="chips"]');
+      const chip = container.querySelector('[data-slot="chip"]');
+
+      expect(chips).toHaveAttribute("aria-label", "Selected languages");
+      expect(chip).toHaveAttribute("aria-label", "TypeScript");
+      expect(chip?.textContent).toContain("TypeScript");
+      expect(input).not.toHaveAttribute("placeholder");
+
+      await user.click(
+        screen.getByRole("button", { name: "Remove TypeScript" }),
+      );
+
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        [],
+        expect.any(Object),
+      );
+      expect(container.querySelector('[data-slot="chip"]')).toBeNull();
+      expect(input).toBeInTheDocument();
+    });
+
+    it("adds chips for multiple selections", async () => {
+      const user = userEvent.setup();
+      const onValueChange = vi.fn();
+      const { container } = render(
+        <Combobox
+          multiple
+          label="Languages"
+          items={languages}
+          clear="Clear"
+          trigger="Open list"
+          chipRemove={(item) => `Remove ${item.label}`}
+          onValueChange={onValueChange}
+        />,
+      );
+
+      await user.click(screen.getByRole("combobox", { name: "Languages" }));
+      await user.click(screen.getByRole("option", { name: "TypeScript" }));
+
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        ["typescript"],
+        expect.any(Object),
+      );
+
+      await user.click(screen.getByRole("option", { name: "Python" }));
+
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        ["typescript", "python"],
+        expect.any(Object),
+      );
+      const chips = Array.from(
+        container.querySelectorAll('[data-slot="chip"]'),
+      );
+
+      expect(chips.map((chip) => chip.textContent)).toEqual([
+        "TypeScript",
+        "Python",
+      ]);
+      expect(
+        screen.getByRole("button", { name: "Remove Python" }),
+      ).toBeInTheDocument();
+    });
+
+    it("supports controlled multiple values", async () => {
+      const user = userEvent.setup();
+
+      render(<ControlledMultipleCombobox />);
+
+      expect(screen.getByTestId("value")).toHaveTextContent("typescript");
+
+      await user.click(screen.getByRole("combobox", { name: "Languages" }));
+      await user.click(screen.getByRole("option", { name: "Rust" }));
+
+      expect(screen.getByTestId("value")).toHaveTextContent(
+        "typescript,rust",
+      );
+      expect(
+        screen.getByRole("button", { name: "Remove Rust" }),
+      ).toBeInTheDocument();
+    });
+
+    it("clears all chips and query with the clear button", async () => {
+      const user = userEvent.setup();
+      const onValueChange = vi.fn();
+
+      render(
+        <Combobox
+          multiple
+          label="Languages"
+          items={languages}
+          clear="Clear"
+          trigger="Open list"
+          chipRemove={(item) => `Remove ${item.label}`}
+          defaultValue={["typescript", "python"]}
+          onValueChange={onValueChange}
+        />,
+      );
+
+      await user.click(screen.getByRole("button", { name: "Clear" }));
+
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        [],
+        expect.objectContaining({ reason: "clear-press" }),
+      );
+    });
+
+    it("filters options while chips remain visible", async () => {
+      const user = userEvent.setup();
+      const { container } = render(
+        <Combobox
+          multiple
+          label="Languages"
+          items={languages}
+          clear="Clear"
+          trigger="Open list"
+          chipRemove={(item) => `Remove ${item.label}`}
+          defaultValue={["typescript"]}
+        />,
+      );
+
+      const input = screen.getByRole("combobox", { name: "Languages" });
+
+      await user.click(input);
+      await user.type(input, "ru");
+
+      expect(
+        screen.getByRole("option", { name: "Rust" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("option", { name: "Python" }),
+      ).not.toBeInTheDocument();
+      expect(container.querySelector('[data-slot="chip"]')).toHaveAttribute(
+        "aria-label",
+        "TypeScript",
+      );
+    });
+
+    it("supports mixed flat options and labelled groups", async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Combobox
+          label="Produce"
+          clear="Clear"
+          trigger="Open list"
+          items={[
+            { value: "apple", label: "Apple" },
+            {
+              label: "Vegetables",
+              items: [
+                { value: "carrot", label: "Carrot" },
+                { value: "kale", label: "Kale" },
+              ],
+            },
+          ]}
+        />,
+      );
+
+      await user.click(screen.getByRole("combobox", { name: "Produce" }));
+
+      expect(
+        screen.getByRole("option", { name: "Apple" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Vegetables")).toBeInTheDocument();
+      expect(
+        screen.getByRole("option", { name: "Carrot" }),
+      ).toBeInTheDocument();
+    });
+
+    it("renders multiple mode with placeholder until a chip exists", () => {
+      render(
+        <Combobox
+          multiple
+          label="Languages"
+          items={languages}
+          clear="Clear"
+          trigger="Open list"
+          chipRemove={(item) => `Remove ${item.label}`}
+          placeholder="Search languages..."
+        />,
+      );
+
+      expect(
+        screen.getByRole("combobox", { name: "Languages" }),
+      ).toHaveAttribute("placeholder", "Search languages...");
+    });
+
+    it("falls back to the value string for unknown selected values", () => {
+      render(
+        <Combobox
+          multiple
+          label="Languages"
+          items={languages}
+          clear="Clear"
+          trigger="Open list"
+          chipRemove={(item) => `Remove ${item.label}`}
+          value={["unknown"]}
+          onValueChange={() => {}}
+        />,
+      );
+
+      expect(screen.getByText("unknown")).toBeInTheDocument();
+    });
+  });
+
   describe("disabled and read-only states", () => {
     it("disables the input and buttons", () => {
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list" label="Fruit" items={fruits} disabled defaultValue="apple" />,
+        <Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} disabled defaultValue="apple" />,
       );
 
       const input = screen.getByRole("combobox", { name: "Fruit" });
@@ -405,7 +674,7 @@ describe("Combobox", () => {
     it("disables through Fieldset", () => {
       render(
         <Fieldset legend="Delivery" disabled>
-          <Combobox clearLabel="Clear" triggerLabel="Open list" label="Fruit" items={fruits} />
+          <Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} />
         </Fieldset>,
       );
 
@@ -419,7 +688,7 @@ describe("Combobox", () => {
       const user = userEvent.setup();
 
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           items={fruits}
           readOnly
@@ -435,7 +704,7 @@ describe("Combobox", () => {
     });
 
     it("supports required", () => {
-      render(<Combobox clearLabel="Clear" triggerLabel="Open list" label="Fruit" items={fruits} required />);
+      render(<Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} required />);
 
       expect(
         screen.getByRole("combobox", { name: "Fruit" }),
@@ -451,7 +720,7 @@ describe("Combobox", () => {
       ["lg", "text-sm", "[--ui-combobox-height:40px]"],
       ["xl", "text-base", "[--ui-combobox-height:44px]"],
     ] as const)("applies the %s size", (size, textClass, heightClass) => {
-      render(<Combobox clearLabel="Clear" triggerLabel="Open list" label="Fruit" items={fruits} size={size} />);
+      render(<Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} size={size} />);
 
       const input = screen.getByRole("combobox", { name: "Fruit" });
       const root = getRoot(input);
@@ -474,7 +743,7 @@ describe("Combobox", () => {
       };
 
       render(
-        <Combobox clearLabel="Clear" triggerLabel="Open list"
+        <Combobox clear="Clear" trigger="Open list"
           label="Fruit"
           description="Pick one."
           items={fruits}
@@ -505,6 +774,10 @@ describe("Combobox", () => {
       );
 
       expect(slots.sort()).toEqual([
+        "chip",
+        "chipLabel",
+        "chipRemove",
+        "chips",
         "clear",
         "control",
         "description",

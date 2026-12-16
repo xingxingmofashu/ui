@@ -49,7 +49,7 @@ description: "一个 React 数字输入框，采用 Liquid Glass 步进控件与
 
 使用 `Field` 包裹 `NumberField`，即可获得可见标签、说明与校验信息；`Field` 会自动关联 `aria-describedby` 与 `aria-invalid`。没有可见标签时，请传入 `aria-label` 或 `aria-labelledby`；占位文本不是标签。输入框是带数字 `inputmode` 与 `aria-roledescription="Number field"` 的文本输入框。
 
-减少与增加按钮是原生 `button` 元素，带有 `type="button"`。请通过必填的 `decrementLabel` 与 `incrementLabel` 为它们提供对应语言的可访问名称。图标是装饰性的，会从辅助技术中隐藏。按钮在达到 `min` 与 `max` 边界时禁用，禁用或只读字段会在输入框上暴露原生状态。
+减少与增加按钮是原生 `button` 元素，带有 `type="button"`。Base UI 默认为它们标注 `Decrease` 与 `Increase`，保持它们不进入 Tab 顺序，并通过 `aria-controls` 关联输入框。图标是装饰性的，会从辅助技术中隐藏。按钮在达到 `min` 与 `max` 边界时禁用，禁用或只读字段会在输入框上暴露原生状态。
 
 在输入框中，`ArrowUp` 与 `ArrowDown` 按 `step` 增减，`Home` 与 `End` 在设置了边界时跳到 `min` 与 `max`，Alt 应用 `smallStep`，Shift 应用 `largeStep`。输入接受当前区域设置的数字字符，Tab 会将焦点移到按钮。设置 `name` 后，数值会通过隐藏表单字段提交。标签与表单模式见[可访问性指南](/docs/zh/guides/accessibility)。
 
@@ -76,8 +76,6 @@ description: "一个 React 数字输入框，采用 Liquid Glass 步进控件与
 | `disabled` | `boolean` | `false` | 禁用输入框与两个按钮。 |
 | `readOnly` | `boolean` | `false` | 阻止修改但保留输入框焦点。 |
 | `required` | `boolean` | `false` | 提交表单前要求填写值。 |
-| `decrementLabel` | `string` | — | 减少按钮的可访问名称。必填。 |
-| `incrementLabel` | `string` | — | 增加按钮的可访问名称。必填。 |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 控制高度、圆角、内边距、按钮尺寸与文字。 |
 | `render` | `ReactElement \| ((props, state) => ReactElement)` | — | 替换根元素。 |
 | `className` | `ClassValue` | — | Tailwind 类名，合并到根元素。 |

@@ -14,11 +14,6 @@ type OTPField = ComponentConfig<typeof theme>;
 interface OTPFieldProps
   extends Omit<UIOTPField.Root.Props, "children" | "className" | "style">,
     VariantProps<typeof theme> {
-  /**
-   * Accessible name for each character slot after the first.
-   * Defaults to `Character {index + 1} of {length}`.
-   */
-  getSlotLabel?: (index: number) => string;
   /** Tailwind classes merged into the root element. */
   className?: ClassValue;
   /** Inline styles merged into the same element as `className`. */
@@ -32,7 +27,6 @@ function OTPField({
   ui,
   size,
   length,
-  getSlotLabel,
   disabled,
   style,
   ...props
@@ -40,9 +34,6 @@ function OTPField({
   const styles = theme({ size });
   const fieldset = useFieldset();
   const fieldsetDisabled = fieldset.disabled || disabled;
-  const slotLabel =
-    getSlotLabel ??
-    ((index: number) => `Character ${index + 1} of ${length}`);
 
   return (
     <UIOTPField.Root
@@ -72,7 +63,6 @@ function OTPField({
           </span>
 
           <UIOTPField.Input
-            aria-label={index === 0 ? undefined : slotLabel(index)}
             data-slot="input"
             className={cn(styles.input(), ui?.input)}
           />

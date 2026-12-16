@@ -49,7 +49,7 @@ Set `disabled` on `Field` or on `NumberField` to disable the input and both butt
 
 Wrap `NumberField` in `Field` to give it a visible label, description, and validation message; `Field` wires `aria-describedby` and `aria-invalid` for you. Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label. The input is a text input with a numeric `inputmode` and `aria-roledescription="Number field"`.
 
-The decrement and increment controls are native `button` elements with `type="button"`. Pass required `decrementLabel` and `incrementLabel` props to give them accessible names in the active language. The icons are decorative and hidden from assistive technology. Buttons become disabled at the `min` and `max` bounds, and disabled or read-only fields expose native states on the input.
+The decrement and increment controls are native `button` elements with `type="button"`. Base UI labels them `Decrease` and `Increase`, keeps them out of the tab order, and connects them to the input with `aria-controls`. The icons are decorative and hidden from assistive technology. Buttons become disabled at the `min` and `max` bounds, and disabled or read-only fields expose native states on the input.
 
 In the input, `ArrowUp` and `ArrowDown` increment and decrement by `step`, `Home` and `End` jump to `min` and `max` when those bounds are set, Alt applies `smallStep`, and Shift applies `largeStep`. Typing accepts numeric characters for the active locale, and Tab moves focus to the buttons. Set `name` to submit the numeric value through a hidden form field. See the [accessibility guide](/docs/en/guides/accessibility) for labeling and form patterns.
 
@@ -76,8 +76,6 @@ In the input, `ArrowUp` and `ArrowDown` increment and decrement by `step`, `Home
 | `disabled` | `boolean` | `false` | Disables the input and both buttons. |
 | `readOnly` | `boolean` | `false` | Prevents changes while keeping the input focusable. |
 | `required` | `boolean` | `false` | Requires a value before form submission. |
-| `decrementLabel` | `string` | — | Accessible name for the decrement button. Required. |
-| `incrementLabel` | `string` | — | Accessible name for the increment button. Required. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Controls height, radius, padding, button size, and text. |
 | `render` | `ReactElement \| ((props, state) => ReactElement)` | — | Replaces the root element. |
 | `className` | `ClassValue` | — | Tailwind classes merged into the root element. |

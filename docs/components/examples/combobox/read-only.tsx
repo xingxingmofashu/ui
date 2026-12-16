@@ -10,7 +10,7 @@ const fruits = [
 
 export default function ComboboxReadOnlyDemo() {
   return (
-    <Combobox clearLabel="Clear" triggerLabel="Open list"
+    <Combobox clear="Clear" trigger="Open list"
       label="Fruit"
       description="The selection can be read but not changed."
       placeholder="Pick a fruit"

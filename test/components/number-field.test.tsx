@@ -135,19 +135,6 @@ describe("NumberField", () => {
       expect(input).toHaveAttribute("data-slot", "input");
     });
 
-    it("supports custom button labels", () => {
-      render(
-        <NumberField decrementLabel="Subtract one" incrementLabel="Add one" />,
-      );
-
-      expect(
-        screen.getByRole("button", { name: "Subtract one" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("button", { name: "Add one" }),
-      ).toBeInTheDocument();
-    });
-
     it("forwards refs to the root element", () => {
       const ref = createRef<HTMLDivElement>();
 

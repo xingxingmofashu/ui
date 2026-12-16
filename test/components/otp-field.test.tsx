@@ -52,48 +52,22 @@ describe("OTPField", () => {
       const inputs = (screen.getAllByRole("textbox") as HTMLInputElement[]);
 
       expect(inputs).toHaveLength(6);
-      expect(
-        screen.getByRole("textbox", { name: "Verification code" }),
-      ).toBe(inputs[0]);
+      expect(inputs[0]).toHaveAccessibleName("Verification code");
       expect(screen.getByRole("group")).toHaveAccessibleDescription(
         "Enter the 6-digit code we sent to your device.",
       );
     });
 
-    it("labels character slots after the first", () => {
+    it("uses the field label for every slot by default", () => {
       render(
         <Field label="Verification code">
           <OTPField length={4} />
         </Field>,
       );
 
-      expect(
-        screen.getByRole("textbox", { name: "Character 2 of 4" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("textbox", { name: "Character 3 of 4" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("textbox", { name: "Character 4 of 4" }),
-      ).toBeInTheDocument();
-    });
-
-    it("supports custom slot labels", () => {
-      render(
-        <Field label="Código">
-          <OTPField
-            length={3}
-            getSlotLabel={(index) => `Dígito ${index + 1} de 3`}
-          />
-        </Field>,
-      );
-
-      expect(
-        screen.getByRole("textbox", { name: "Dígito 2 de 3" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("textbox", { name: "Dígito 3 de 3" }),
-      ).toBeInTheDocument();
+      for (const input of screen.getAllByRole("textbox") as HTMLInputElement[]) {
+        expect(input).toHaveAccessibleName("Verification code");
+      }
     });
 
     it("links validation errors from Field", () => {
@@ -103,7 +77,7 @@ describe("OTPField", () => {
         </Field>,
       );
 
-      const first = screen.getByRole("textbox", { name: "Verification code" });
+      const first = screen.getAllByRole("textbox")[0];
 
       expect(first).toHaveAttribute("aria-invalid", "true");
       expect(screen.getByRole("group")).toHaveAccessibleDescription(

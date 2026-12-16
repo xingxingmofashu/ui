@@ -74,7 +74,6 @@ export default function OTPFieldBasicDemo() {
 | `disabled` | `boolean` | `false` | Disables every slot. |
 | `readOnly` | `boolean` | `false` | Prevents changes while keeping the code focusable. |
 | `required` | `boolean` | `false` | Requires a complete value before form submission. |
-| `getSlotLabel` | `(index: number) => string` | — | Optional accessible name for each slot after the first. When omitted, slots use the field label. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Controls slot size, radius, gap, and text. |
 | `render` | `ReactElement \| ((props, state) => ReactElement)` | — | Replaces the root element. |
 | `className` | `ClassValue` | — | Tailwind classes merged into the root element. |
@@ -105,7 +104,7 @@ export default function OTPFieldBasicDemo() {
 
 ## Accessibility
 
-Wrap `OTPField` in `Field` to give it a visible label, description, and validation message. The first slot is named by the field label, and remaining slots inherit that label. Pass `getSlotLabel` to give each slot after the first a distinct accessible name. Because the first input ignores `aria-label`, provide a visible label or use `aria-labelledby` on the root rather than labeling the first slot directly; placeholder text is not a label.
+Wrap `OTPField` in `Field` to give it a visible label, description, and validation message. Every slot inherits the accessible name from the field label. Because the first input ignores `aria-label`, provide a visible label or use `aria-labelledby` on the root rather than labeling the first slot directly; placeholder text is not a label.
 
 The root renders `role="group"` and links the field description and error message, and individual inputs expose `aria-invalid` when validation fails. Typing a digit fills the current slot and advances to the next; pasting a full code fills the remaining slots. `ArrowLeft` and `ArrowRight` move between slots (reversed in RTL), `Home` or `ArrowUp` jumps to the first slot, `End` or `ArrowDown` jumps to the last, `Backspace` removes the previous character, and `Delete` clears the current slot. The row is one composite focus stop, so `Tab` moves past the whole group.
 
@@ -117,7 +116,6 @@ Only the first slot receives the `autoComplete` hint (default `one-time-code`) t
 - Without a visible label, use `aria-labelledby` on the root; the first input ignores `aria-label`.
 - `onValueChange` emits the raw string even when `mask` is enabled.
 - Paste a full code on the first slot or any slot to fill the remaining slots.
-- Slots after the first inherit the field label; pass `getSlotLabel` when each slot should have a unique accessible name.
 - `className` targets the root; use `ui.input` for each native input.
 
 ## Related components

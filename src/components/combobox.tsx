@@ -46,9 +46,12 @@ type NormalizedGroup<Value extends ComboboxPrimitiveValue> = {
   items: readonly ComboboxItemProps<Value>[];
 };
 
-type ComboboxProps<Value extends ComboboxPrimitiveValue = any> = Omit<
-  UICombobox.Root.Props<Value, false, ComboboxItemProps<Value>>,
-  "children" | "filteredItems" | "items" | "multiple" | "ref"
+type ComboboxProps<
+  Value extends ComboboxPrimitiveValue = any,
+  Multiple extends boolean | undefined = false,
+> = Omit<
+  UICombobox.Root.Props<Value, Multiple, ComboboxItemProps<Value>>,
+  "children" | "filteredItems" | "items" | "ref"
 > &
   VariantProps<typeof theme> &
   Pick<
@@ -65,12 +68,16 @@ type ComboboxProps<Value extends ComboboxPrimitiveValue = any> = Omit<
     description?: React.ReactNode;
     /** Text shown in the input when no value is selected. */
     placeholder?: string;
-    /** Message shown when no option matches the current query. */
-    emptyMessage?: React.ReactNode;
+    /** Content rendered inside the empty status when no option matches the query. */
+    empty?: React.ReactNode;
     /** Accessible name for the clear button. Required. */
-    clearLabel: string;
+    clear: string;
     /** Accessible name for the trigger button. Required. */
-    triggerLabel: string;
+    trigger: string;
+    /** Accessible name for the chips container when at least one item is selected. */
+    chips?: string;
+    /** Accessible name for each chip remove button. Required when `multiple` is true. */
+    chipRemove?: (item: ComboboxItemProps<Value>) => string;
     /** Accessible name for the input when no visible label is rendered. */
     "aria-label"?: string;
     /** Names the input from another element. */
@@ -83,9 +90,14 @@ type ComboboxProps<Value extends ComboboxPrimitiveValue = any> = Omit<
     style?: React.CSSProperties;
     /** Tailwind classes for internal slots, keyed by `data-slot`. */
     ui?: Combobox["slots"];
-  };
+  } & (Multiple extends true
+    ? { chipRemove: (item: ComboboxItemProps<Value>) => string }
+    : unknown);
 
-function Combobox<Value extends ComboboxPrimitiveValue = any>({
+function Combobox<
+  Value extends ComboboxPrimitiveValue = any,
+  Multiple extends boolean | undefined = false,
+>({
   className,
   ui,
   size,
@@ -93,9 +105,12 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
   label,
   description,
   placeholder,
-  emptyMessage,
-  clearLabel,
-  triggerLabel,
+  empty,
+  clear,
+  trigger,
+  chips,
+  chipRemove,
+  multiple,
   side,
   align,
   sideOffset = 6,
@@ -109,7 +124,7 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
   "aria-describedby": ariaDescribedBy,
   style,
   ...props
-}: ComboboxProps<Value>) {
+}: ComboboxProps<Value, Multiple>) {
   const generatedId = React.useId();
   const inputId = idProp ?? generatedId;
   const styles = theme({ size });
@@ -159,6 +174,21 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
       }),
     [sourceItems],
   );
+  const itemLookup = React.useMemo(() => {
+    const map = new Map<Value, ComboboxItemProps<Value>>();
+
+    for (const entry of items) {
+      if ("items" in entry) {
+        for (const item of entry.items) {
+          map.set(item.value, item);
+        }
+      } else {
+        map.set(entry.value, entry);
+      }
+    }
+
+    return map;
+  }, [items]);
 
   function renderItem(item: ComboboxItemProps<Value>, key: React.Key) {
     return (
@@ -186,10 +216,23 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
     );
   }
 
+  function renderInput(currentPlaceholder: string | undefined) {
+    return (
+      <UICombobox.Input
+        {...inputAriaProps}
+        id={inputId}
+        placeholder={currentPlaceholder}
+        data-slot="input"
+        className={cn(styles.input(), ui?.input)}
+      />
+    );
+  }
+
   return (
     <UICombobox.Root
       {...props}
       id={inputId}
+      multiple={multiple}
       items={collection}
       disabled={fieldsetDisabled}
     >
@@ -197,6 +240,7 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
         ref={ref}
         data-slot="root"
         data-disabled={fieldsetDisabled || undefined}
+        data-multiple={multiple || undefined}
         className={cn(styles.root(), ui?.root, className)}
         style={style}
       >
@@ -227,16 +271,74 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
             />
           </span>
 
-          <UICombobox.Input
-            {...inputAriaProps}
-            id={inputId}
-            placeholder={placeholder}
-            data-slot="input"
-            className={cn(styles.input(), ui?.input)}
-          />
+          {multiple ? (
+            <UICombobox.Value>
+              {(selectedValues: readonly Value[] | null | undefined) => {
+                const selected = Array.isArray(selectedValues)
+                  ? selectedValues
+                  : [];
+                const selectedItems = selected.map(
+                  (value) =>
+                    itemLookup.get(value) ?? {
+                      value,
+                      label: String(value),
+                    },
+                );
+
+                return (
+                  <UICombobox.Chips
+                    data-slot="chips"
+                    aria-label={
+                      selectedItems.length > 0 ? chips : undefined
+                    }
+                    className={cn(styles.chips(), ui?.chips)}
+                  >
+                    {selected.map((value) => {
+                      const item =
+                        itemLookup.get(value) ?? {
+                          value,
+                          label: String(value),
+                        };
+
+                      return (
+                        <UICombobox.Chip
+                          key={`${typeof value}:${String(value)}`}
+                          data-slot="chip"
+                          aria-label={item.label}
+                          className={cn(styles.chip(), ui?.chip)}
+                        >
+                          <span
+                            data-slot="chip-label"
+                            className={cn(styles.chipLabel(), ui?.chipLabel)}
+                          >
+                            {item.label}
+                          </span>
+
+                          <UICombobox.ChipRemove
+                            aria-label={chipRemove?.(item)}
+                            data-slot="chip-remove"
+                            className={cn(
+                              styles.chipRemove(),
+                              ui?.chipRemove,
+                            )}
+                          >
+                            <CloseIcon />
+                          </UICombobox.ChipRemove>
+                        </UICombobox.Chip>
+                      );
+                    })}
+
+                    {renderInput(selected.length > 0 ? undefined : placeholder)}
+                  </UICombobox.Chips>
+                );
+              }}
+            </UICombobox.Value>
+          ) : (
+            renderInput(placeholder)
+          )}
 
           <UICombobox.Clear
-            aria-label={clearLabel}
+            aria-label={clear}
             data-slot="clear"
             className={cn(styles.clear(), ui?.clear)}
           >
@@ -244,7 +346,7 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
           </UICombobox.Clear>
 
           <UICombobox.Trigger
-            aria-label={triggerLabel}
+            aria-label={trigger}
             data-slot="trigger"
             className={cn(styles.trigger(), ui?.trigger)}
           >
@@ -289,12 +391,12 @@ function Combobox<Value extends ComboboxPrimitiveValue = any>({
               />
             </span>
 
-            {emptyMessage !== undefined && emptyMessage !== null ? (
+            {empty !== undefined && empty !== null ? (
               <UICombobox.Empty
                 data-slot="empty"
                 className={cn(styles.empty(), ui?.empty)}
               >
-                {emptyMessage}
+                {empty}
               </UICombobox.Empty>
             ) : null}
 

@@ -15,17 +15,23 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 
 <Example name="combobox/basic" />
 
+### Multiple
+
+设置 `multiple` 可允许选择多个选项。此时 `value`、`defaultValue` 与 `onValueChange` 使用数组，选中的选项会在输入框内渲染为可移除的 chips。通过 `chips` 设置 chips 容器的可访问名称，并通过必填的 `chipRemove` 回调为每个 chip 的移除按钮提供名称。
+
+<Example name="combobox/multiple" />
+
 ### Items
 
 `items` 接受包含原始 `value`、纯文本 `label` 与可选 `disabled` 的选项。条目也可以是带自身 `items` 的分组；输入时会按标签同时筛选分组与平铺选项。
 
 <Example name="combobox/items" />
 
-### EmptyMessage
+### Empty
 
-当没有选项匹配当前输入时，`emptyMessage` 会显示在浮层中。筛选无结果时给用户简短明确的提示。
+当没有选项匹配当前输入时，`empty` 会显示在浮层中。筛选无结果时给用户简短明确的提示。
 
-<Example name="combobox/empty-message" />
+<Example name="combobox/empty" />
 
 ### Size
 
@@ -49,9 +55,11 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 
 提供 `label` 时，`Combobox` 会渲染与输入框关联的标签，并通过 `aria-describedby` 关联 `description`。没有可见标签时，请传入 `aria-label` 或 `aria-labelledby`；占位文本不是标签。也可以用 `Field` 包裹并省略 `label`。输入框具有 `combobox` 角色，暴露展开状态、控制列表框并声明 `aria-autocomplete="list"`。
 
-清除与触发控件是原生 `button`，带有 `type="button"` 及来自必填 `clearLabel` 与 `triggerLabel` 的可访问名称。图标是装饰性的，会从辅助技术中隐藏。清除按钮只在与清除相关的选择或输入存在时渲染。触发器不在 Tab 顺序中，因为输入框拥有键盘焦点；它用于指针操作提示，输入框负责输入与导航。
+清除与触发控件是原生 `button`，带有 `type="button"` 及来自必填 `clear` 与 `trigger` 的可访问名称。图标是装饰性的，会从辅助技术中隐藏。清除按钮只在与清除相关的选择或输入存在时渲染。触发器不在 Tab 顺序中，因为输入框拥有键盘焦点；它用于指针操作提示，输入框负责输入与导航。
 
 在聚焦的输入框中，`ArrowDown` 与 `ArrowUp` 在选项间移动高亮，`Enter` 选择高亮选项，`Escape` 关闭浮层，输入文字会筛选选项。浮层暴露 `listbox` 与 `option` 项，选中项会被标记，禁用项暴露 `aria-disabled`。每个选项的可访问名称来自其标签。设置 `name` 后，选中值会通过隐藏表单字段提交；`required` 参与表单校验，禁用或只读字段会暴露原生状态。标签与表单模式见[可访问性指南](/docs/zh/guides/accessibility)。
+
+在 `multiple` 模式下，选中的选项会在输入框组内渲染为 chips。chips 容器使用 `chips` 作为可访问名称，每个 chip 的名称来自其选项标签，每个移除按钮使用必填的 `chipRemove` 回调。`ArrowLeft` 与 `ArrowRight` 在 chips 间移动，`Backspace` 或 `Delete` 移除当前聚焦的 chip，从聚焦的 chip 输入字符会回到输入框。每个选中值都会以 `name` 提交。
 
 ## API 参考
 
@@ -63,12 +71,15 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 | `label` | `ReactNode` | — | 与输入框关联的可见标签。 |
 | `description` | `ReactNode` | — | 控件下方的说明，通过 `aria-describedby` 关联。 |
 | `placeholder` | `string` | — | 未选中值时输入框显示的文本。 |
-| `emptyMessage` | `ReactNode` | — | 可选的没有选项匹配当前输入时显示的消息。 |
-| `clearLabel` | `string` | — | 清除按钮的可访问名称。必填。 |
-| `triggerLabel` | `string` | — | 触发按钮的可访问名称。必填。 |
-| `value` | `Value \| null` | — | 受控选中值。 |
-| `defaultValue` | `Value \| null` | — | 非受控时的初始选中值。 |
-| `onValueChange` | `(value: Value \| null, details) => void` | — | 选中值变化时调用。 |
+| `empty` | `ReactNode` | — | 可选的没有选项匹配当前输入时显示的消息。 |
+| `clear` | `string` | — | 清除按钮的可访问名称。必填。 |
+| `trigger` | `string` | — | 触发按钮的可访问名称。必填。 |
+| `multiple` | `boolean` | `false` | 允许选择多个选项。此时 `value`、`defaultValue` 与 `onValueChange` 使用数组。 |
+| `chips` | `string` | — | 至少选中一个选项时 chips 容器的可访问名称。 |
+| `chipRemove` | `(item: ComboboxItemProps<Value>) => string` | — | 每个 chip 移除按钮的可访问名称。`multiple` 为 true 时必填。 |
+| `value` | `Value \| readonly Value[] \| null` | — | 受控选中值。`multiple` 为 true 时使用 `readonly Value[]`。 |
+| `defaultValue` | `Value \| readonly Value[] \| null` | — | 非受控时的初始选中值。`multiple` 为 true 时使用 `readonly Value[]`。 |
+| `onValueChange` | `(value: Value \| Value[] \| null, details) => void` | — | 选中值变化时调用。`multiple` 为 true 时接收 `Value[]`。 |
 | `inputValue` | `string \| number \| readonly string[]` | — | 受控输入框文本。 |
 | `defaultInputValue` | `string \| number \| readonly string[]` | — | 非受控时的初始输入文本。 |
 | `onInputValueChange` | `(value: string, details) => void` | — | 输入框文本变化时调用。 |
@@ -93,7 +104,7 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 | `collisionPadding` | `Padding` | `四边各 5px` | 浮层与碰撞边界之间保留的空间。 |
 | `className` | `ClassValue` | — | Tailwind 类名，合并到根元素。 |
 | `style` | `CSSProperties` | — | 内联样式，合并到与 `className` 相同的元素。 |
-| `ui` | `{ root?: ClassValue; label?: ClassValue; control?: ClassValue; glass?: ClassValue; overlay?: ClassValue; input?: ClassValue; clear?: ClassValue; trigger?: ClassValue; description?: ClassValue; positioner?: ClassValue; popup?: ClassValue; popupGlass?: ClassValue; popupOverlay?: ClassValue; empty?: ClassValue; list?: ClassValue; group?: ClassValue; groupLabel?: ClassValue; item?: ClassValue; itemIndicator?: ClassValue; itemText?: ClassValue }` | — | 按 `data-slot` 组织的内部槽位类名。 |
+| `ui` | `{ root?: ClassValue; label?: ClassValue; control?: ClassValue; glass?: ClassValue; overlay?: ClassValue; input?: ClassValue; clear?: ClassValue; trigger?: ClassValue; description?: ClassValue; chips?: ClassValue; chip?: ClassValue; chipLabel?: ClassValue; chipRemove?: ClassValue; positioner?: ClassValue; popup?: ClassValue; popupGlass?: ClassValue; popupOverlay?: ClassValue; empty?: ClassValue; list?: ClassValue; group?: ClassValue; groupLabel?: ClassValue; item?: ClassValue; itemIndicator?: ClassValue; itemText?: ClassValue }` | — | 按 `data-slot` 组织的内部槽位类名。 |
 
 **ComboboxItemProps**
 
@@ -131,7 +142,7 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 | `data-starting-style` | 浮层开始进入动画时存在。 |
 | `data-ending-style` | 浮层退出动画时存在。 |
 | `data-empty` | 没有选项匹配时存在于列表与空状态上。 |
-| `data-slot` | 标记内部部件（`root`、`label`、`control`、`glass`、`overlay`、`input`、`clear`、`trigger`、`description`、`positioner`、`popup`、`popup-glass`、`popup-overlay`、`empty`、`list`、`group`、`group-label`、`item`、`item-indicator`、`item-text`），用于样式选择。 |
+| `data-slot` | 标记内部部件（`root`、`label`、`control`、`glass`、`overlay`、`input`、`clear`、`trigger`、`description`、`chips`、`chip`、`chip-label`、`chip-remove`、`positioner`、`popup`、`popup-glass`、`popup-overlay`、`empty`、`list`、`group`、`group-label`、`item`、`item-indicator`、`item-text`），用于样式选择。 |
 
 ## 主题
 
