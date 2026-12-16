@@ -26,7 +26,7 @@ import { Combobox } from "@xingxingmofashu/ui/components/combobox";
 
 ## Multiple selection
 
-Set `multiple` to allow selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays, and selected options render as removable chips inside the input group. Pass a custom `chips` element, such as a `<div>` with an `aria-label`, to customize the chips container; the required `chipRemove` callback names each chip's remove button.
+Set `multiple` to allow selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays, and selected options render as removable chips inside the input group. Pass a custom `chips` element, such as a `<div>` with an `aria-label`, to customize the chips container. `chipRemove` can return a custom remove button element with an accessible name for each chip; omit it to use the default Base UI button.
 
 ```tsx
 "use client";
@@ -64,7 +64,11 @@ export default function ComboboxMultipleDemo() {
         </button>
       }
       chips={<div aria-label="Selected languages" />}
-      chipRemove={(item) => `Remove ${item.label}`}
+      chipRemove={(item) => (
+        <button type="button" aria-label={`Remove ${item.label}`}>
+          <X />
+        </button>
+      )}
     />
   );
 }
@@ -121,7 +125,7 @@ export default function ComboboxBasicDemo() {
 }
 ```
 
-`clear` and `trigger` accept your own button elements; Base UI merges its clear and trigger behavior into them and the wrapper merges the slot styles. Omit either prop to render the default Base UI button with the built-in icon. `chips` accepts a custom element for the chips container in `multiple` mode; omit it to render the default Base UI container. When provided, always give these elements an accessible name.
+`clear` and `trigger` accept your own button elements; Base UI merges its clear and trigger behavior into them and the wrapper merges the slot styles. Omit either prop to render the default Base UI button with the built-in icon. `chips` accepts a custom element for the chips container in `multiple` mode; omit it to render the default Base UI container. `chipRemove` accepts a function returning a custom remove button for each chip; omit it to render the default Base UI button. When provided, always give these elements an accessible name.
 
 ## API reference
 
@@ -138,7 +142,7 @@ export default function ComboboxBasicDemo() {
 | `trigger` | `ReactElement` | — | Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Omit to render the default Base UI button. |
 | `multiple` | `boolean` | `false` | Allows selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays. |
 | `chips` | `ReactElement` | — | Element rendered as the chips container when `multiple` is true. Chips and the input are passed as its children. Omit to render the default Base UI container. |
-| `chipRemove` | `(item: ComboboxItemProps<Value>) => string` | — | Accessible name for each chip remove button. Required when `multiple` is true. |
+| `chipRemove` | `(item: ComboboxItemProps<Value>) => ReactElement` | — | Function returning a custom remove button element for each chip. Must be a button that forwards props and refs and provides an accessible name. Omit to render the default Base UI button. |
 | `value` | `Value \| readonly Value[] \| null` | — | Controlled selected value. Use `readonly Value[]` when `multiple` is true. |
 | `defaultValue` | `Value \| readonly Value[] \| null` | — | Initial selected value when uncontrolled. Use `readonly Value[]` when `multiple` is true. |
 | `onValueChange` | `(value: Value \| Value[] \| null, details) => void` | — | Called when the selected value changes. Receives `Value[]` when `multiple` is true. |
@@ -220,7 +224,7 @@ When provided, `clear` and `trigger` render through Base UI's `render` prop, so 
 
 On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states.
 
-In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label, and each remove button uses the required `chipRemove` callback. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
+In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label. Each remove button uses the custom element returned by `chipRemove`, or the default Base UI button with the built-in icon when omitted. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
 
 ## Gotchas
 
@@ -228,7 +232,7 @@ In `multiple` mode, selected options render as chips inside the input group. Pas
 - `items` labels must be plain strings because they are matched by typing and shown in the input.
 - `value`, `defaultValue`, and `onValueChange` use each option's primitive `value`, not the full item object.
 - Provide `empty` when you want custom copy shown for no matches.
-- In `multiple` mode, `value` and `defaultValue` are arrays and `chipRemove` is required to name each remove button.
+- In `multiple` mode, `value` and `defaultValue` are arrays; `chipRemove` can return custom remove buttons, and omitting it renders the default Base UI button.
 - `className` targets the root; use `ui.input` for the native input.
 
 ## Related components

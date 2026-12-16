@@ -65,7 +65,9 @@ function ControlledMultipleCombobox() {
         ]}
         clear={<button type="button" aria-label="Clear" />}
         trigger={<button type="button" aria-label="Open list" />}
-        chipRemove={(item) => `Remove ${item.label}`}
+        chipRemove={(item) => (
+            <button type="button" aria-label={`Remove ${item.label}`} />
+          )}
         value={value}
         onValueChange={setValue}
       />
@@ -465,7 +467,9 @@ describe("Combobox", () => {
           clear={<button type="button" aria-label="Clear" />}
           trigger={<button type="button" aria-label="Open list" />}
           chips={<div aria-label="Selected languages" />}
-          chipRemove={(item) => `Remove ${item.label}`}
+          chipRemove={(item) => (
+            <button type="button" aria-label={`Remove ${item.label}`} />
+          )}
           placeholder="Search languages..."
           defaultValue={["typescript"]}
           onValueChange={onValueChange}
@@ -503,7 +507,9 @@ describe("Combobox", () => {
           items={languages}
           clear={<button type="button" aria-label="Clear" />}
           trigger={<button type="button" aria-label="Open list" />}
-          chipRemove={(item) => `Remove ${item.label}`}
+          chipRemove={(item) => (
+            <button type="button" aria-label={`Remove ${item.label}`} />
+          )}
           onValueChange={onValueChange}
         />,
       );
@@ -535,6 +541,23 @@ describe("Combobox", () => {
       ).toBeInTheDocument();
     });
 
+    it("renders the default chip remove button when chipRemove is omitted", () => {
+      const { container } = render(
+        <Combobox
+          multiple
+          label="Languages"
+          items={languages}
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
+          defaultValue={["typescript"]}
+        />,
+      );
+      const remove = container.querySelector('[data-slot="chip-remove"]');
+
+      expect(remove).toBeInstanceOf(HTMLButtonElement);
+      expect(remove?.querySelector("svg")).not.toBeNull();
+    });
+
     it("supports controlled multiple values", async () => {
       const user = userEvent.setup();
 
@@ -564,7 +587,9 @@ describe("Combobox", () => {
           items={languages}
           clear={<button type="button" aria-label="Clear" />}
           trigger={<button type="button" aria-label="Open list" />}
-          chipRemove={(item) => `Remove ${item.label}`}
+          chipRemove={(item) => (
+            <button type="button" aria-label={`Remove ${item.label}`} />
+          )}
           defaultValue={["typescript", "python"]}
           onValueChange={onValueChange}
         />,
@@ -587,7 +612,9 @@ describe("Combobox", () => {
           items={languages}
           clear={<button type="button" aria-label="Clear" />}
           trigger={<button type="button" aria-label="Open list" />}
-          chipRemove={(item) => `Remove ${item.label}`}
+          chipRemove={(item) => (
+            <button type="button" aria-label={`Remove ${item.label}`} />
+          )}
           defaultValue={["typescript"]}
         />,
       );
@@ -649,7 +676,9 @@ describe("Combobox", () => {
           items={languages}
           clear={<button type="button" aria-label="Clear" />}
           trigger={<button type="button" aria-label="Open list" />}
-          chipRemove={(item) => `Remove ${item.label}`}
+          chipRemove={(item) => (
+            <button type="button" aria-label={`Remove ${item.label}`} />
+          )}
           placeholder="Search languages..."
         />,
       );
@@ -668,7 +697,9 @@ describe("Combobox", () => {
           items={languages}
           clear={<button type="button" aria-label="Clear" />}
           trigger={<button type="button" aria-label="Open list" />}
-          chipRemove={(item) => `Remove ${item.label}`}
+          chipRemove={(item) => (
+            <button type="button" aria-label={`Remove ${item.label}`} />
+          )}
           value={["unknown"]}
           onValueChange={() => {}}
         />,

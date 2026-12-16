@@ -9,7 +9,7 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 
 ## 用法
 
-`clear` 与 `trigger` 接受自定义 button 元素；Base UI 会把清除与触发行为合并到元素上，包装器会合并槽位样式。省略任一 prop 时默认渲染带内置图标的 Base UI 按钮。`chips` 接受用于多选 chips 容器的自定义元素；省略时渲染默认 Base UI 容器。传入这些元素时都需要提供可访问名称。
+`clear` 与 `trigger` 接受自定义 button 元素；Base UI 会把清除与触发行为合并到元素上，包装器会合并槽位样式。省略任一 prop 时默认渲染带内置图标的 Base UI 按钮。`chips` 接受用于多选 chips 容器的自定义元素；省略时渲染默认 Base UI 容器。`chipRemove` 接受返回每个 chip 自定义移除按钮的函数；省略时渲染默认 Base UI 按钮。传入这些元素时都需要提供可访问名称。
 
 ### Value
 
@@ -19,7 +19,7 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 
 ### Multiple
 
-设置 `multiple` 可允许选择多个选项。此时 `value`、`defaultValue` 与 `onValueChange` 使用数组，选中的选项会在输入框内渲染为可移除的 chips。传入自定义 `chips` 元素（例如带 `aria-label` 的 `<div>`）可自定义 chips 容器；必填的 `chipRemove` 回调为每个 chip 的移除按钮提供名称。
+设置 `multiple` 可允许选择多个选项。此时 `value`、`defaultValue` 与 `onValueChange` 使用数组，选中的选项会在输入框内渲染为可移除的 chips。传入自定义 `chips` 元素（例如带 `aria-label` 的 `<div>`）可自定义 chips 容器。`chipRemove` 可以返回带可访问名称的自定义移除按钮元素；省略时使用默认 Base UI 按钮。
 
 <Example name="combobox/multiple" />
 
@@ -61,7 +61,7 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 
 在聚焦的输入框中，`ArrowDown` 与 `ArrowUp` 在选项间移动高亮，`Enter` 选择高亮选项，`Escape` 关闭浮层，输入文字会筛选选项。浮层暴露 `listbox` 与 `option` 项，选中项会被标记，禁用项暴露 `aria-disabled`。每个选项的可访问名称来自其标签。设置 `name` 后，选中值会通过隐藏表单字段提交；`required` 参与表单校验，禁用或只读字段会暴露原生状态。标签与表单模式见[可访问性指南](/docs/zh/guides/accessibility)。
 
-在 `multiple` 模式下，选中的选项会在输入框组内渲染为 chips。传入自定义 `chips` 元素可自定义容器；显示 chips 时请设置其 `aria-label`。每个 chip 的名称来自其选项标签，每个移除按钮使用必填的 `chipRemove` 回调。`ArrowLeft` 与 `ArrowRight` 在 chips 间移动，`Backspace` 或 `Delete` 移除当前聚焦的 chip，从聚焦的 chip 输入字符会回到输入框。每个选中值都会以 `name` 提交。
+在 `multiple` 模式下，选中的选项会在输入框组内渲染为 chips。传入自定义 `chips` 元素可自定义容器；显示 chips 时请设置其 `aria-label`。每个 chip 的名称来自其选项标签。每个移除按钮使用 `chipRemove` 返回的自定义元素，省略时使用带内置图标的默认 Base UI 按钮。`ArrowLeft` 与 `ArrowRight` 在 chips 间移动，`Backspace` 或 `Delete` 移除当前聚焦的 chip，从聚焦的 chip 输入字符会回到输入框。每个选中值都会以 `name` 提交。
 
 ## API 参考
 
@@ -78,7 +78,7 @@ description: "一个 React 组合框，采用 Liquid Glass 输入框、可筛选
 | `trigger` | `ReactElement` | — | 作为触发按钮渲染的元素。必须是转发 props 与 ref 并提供可访问名称的 button。省略时渲染默认 Base UI 按钮。 |
 | `multiple` | `boolean` | `false` | 允许选择多个选项。此时 `value`、`defaultValue` 与 `onValueChange` 使用数组。 |
 | `chips` | `ReactElement` | — | `multiple` 为 true 时作为 chips 容器渲染的元素。chips 与输入框会作为其子元素传入。省略时渲染默认 Base UI 容器。 |
-| `chipRemove` | `(item: ComboboxItemProps<Value>) => string` | — | 每个 chip 移除按钮的可访问名称。`multiple` 为 true 时必填。 |
+| `chipRemove` | `(item: ComboboxItemProps<Value>) => ReactElement` | — | 返回每个 chip 自定义移除按钮元素的函数。必须是转发 props 与 ref 并提供可访问名称的 button。省略时渲染默认 Base UI 按钮。 |
 | `value` | `Value \| readonly Value[] \| null` | — | 受控选中值。`multiple` 为 true 时使用 `readonly Value[]`。 |
 | `defaultValue` | `Value \| readonly Value[] \| null` | — | 非受控时的初始选中值。`multiple` 为 true 时使用 `readonly Value[]`。 |
 | `onValueChange` | `(value: Value \| Value[] \| null, details) => void` | — | 选中值变化时调用。`multiple` 为 true 时接收 `Value[]`。 |

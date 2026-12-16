@@ -38,7 +38,11 @@ export default function ComboboxMultipleDemo() {
           </button>
         }
         chips={<div aria-label="Selected languages" />}
-        chipRemove={(item) => `Remove ${item.label}`}
+        chipRemove={(item) => (
+          <button type="button" aria-label={`Remove ${item.label}`}>
+            <X />
+          </button>
+        )}
       />
 
       <p aria-live="polite" className="text-sm text-ui-ink/70">

@@ -76,8 +76,8 @@ type ComboboxProps<
     trigger?: React.ReactElement;
     /** Element rendered as the chips container when `multiple` is true. Chips and the input are passed as its children. */
     chips?: React.ReactElement;
-    /** Accessible name for each chip remove button. Required when `multiple` is true. */
-    chipRemove?: (item: ComboboxItemProps<Value>) => string;
+    /** Returns a custom remove button element for each chip. Must be a button that forwards props and refs and provides an accessible name. Omit to render the default Base UI button. */
+    chipRemove?: (item: ComboboxItemProps<Value>) => React.ReactElement;
     /** Accessible name for the input when no visible label is rendered. */
     "aria-label"?: string;
     /** Names the input from another element. */
@@ -90,9 +90,7 @@ type ComboboxProps<
     style?: React.CSSProperties;
     /** Tailwind classes for internal slots, keyed by `data-slot`. */
     ui?: Combobox["slots"];
-  } & (Multiple extends true
-    ? { chipRemove: (item: ComboboxItemProps<Value>) => string }
-    : unknown);
+  };
 
 function Combobox<
   Value extends ComboboxPrimitiveValue = any,
@@ -289,6 +287,7 @@ function Combobox<
                           value,
                           label: String(value),
                         };
+                      const remove = chipRemove?.(item);
 
                       return (
                         <UICombobox.Chip
@@ -305,14 +304,14 @@ function Combobox<
                           </span>
 
                           <UICombobox.ChipRemove
-                            aria-label={chipRemove?.(item)}
+                            render={remove}
                             data-slot="chip-remove"
                             className={cn(
                               styles.chipRemove(),
                               ui?.chipRemove,
                             )}
                           >
-                            <CloseIcon />
+                            {remove ? null : <CloseIcon />}
                           </UICombobox.ChipRemove>
                         </UICombobox.Chip>
                       );
