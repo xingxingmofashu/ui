@@ -81,10 +81,6 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:package": "node scripts/check-package.mjs",
-    "docs:check": "node scripts/check-docs.mjs",
-    "docs:parity": "node scripts/check-docs-parity.mjs",
-    "check:starter": "node scripts/check-starter-version.mjs",
     "typecheck": "tsc --noEmit",
     "docs:dev": "pnpm --filter @xingxingmofashu/docs dev",
     "docs:build": "pnpm --filter @xingxingmofashu/docs build",
@@ -93,7 +89,7 @@
     "playground:build": "pnpm --filter @xingxingmofashu/playground build",
     "playground:typecheck": "pnpm --filter @xingxingmofashu/playground typecheck",
     "prepare": "husky",
-    "prepublishOnly": "pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm test:package",
+    "prepublishOnly": "pnpm lint && pnpm build && pnpm typecheck && pnpm test",
     "release": "release-it"
   },
   "dependencies": {

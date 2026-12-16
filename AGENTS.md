@@ -17,14 +17,10 @@ workspace.
 - `pnpm lint:fix` — apply oxlint's safe fixes.
 - `pnpm test` — run the Vitest suite.
 - `pnpm test:coverage` — run the Vitest suite with coverage thresholds.
-- `pnpm test:package` — verify the packed tarball types, runtime, and CSS scan.
 - `pnpm typecheck` — typecheck the package.
 - `pnpm docs:dev` — start the docs site on port 3001.
 - `pnpm docs:build` — export the docs site to `docs/out`.
 - `pnpm docs:typecheck` — typecheck the docs package.
-- `pnpm docs:parity` — check docs and skill API tables against theme slots.
-- `pnpm docs:check` — verify the exported `docs/out` artifacts.
-- `pnpm check:starter` — warn when the starter pin or lockfile differs from the package version.
 - `pnpm playground:dev` — start the React REPL on port 3002.
 - `pnpm playground:build` — build the playground.
 - `pnpm playground:typecheck` — typecheck the playground package.
@@ -179,8 +175,9 @@ type AccordionItemProps<Value extends string = string> = /* ... */ & {
   `@tailwindcss/browser`; the playground stylesheet also scans the docs
   examples so the initial render works before that runtime loads.
 - Browser tests: `test/e2e/*.spec.ts` (Playwright). The suite covers
-  representative component interactions and shared glass preset values; it does
-  not use screenshots.
+  representative component interactions, RTL, reduced-preference behavior, and
+  shared glass preset values across Chromium, WebKit, and Firefox; axe audits
+  run on Chromium. It does not use screenshots.
 
 ## Package files
 
