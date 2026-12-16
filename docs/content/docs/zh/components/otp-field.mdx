@@ -1,0 +1,109 @@
+---
+title: "OTP Field"
+description: "一个 React 一次性验证码输入框，采用 Liquid Glass 字符槽位与粘贴支持。"
+---
+
+`OTPField` 为一次性密码、验证码与 PIN 渲染一排彼此独立的字符槽位。通过 `length` 指定槽位数量，并使用 `Field` 包裹以提供可见标签、说明与校验信息。
+
+组件会统一管理所有槽位之间的焦点移动、粘贴、键盘编辑、校验与表单提交，同时每个槽位都保留共享的 Liquid Glass 表面。
+
+## 用法
+
+### Value
+
+使用 `value` 与 `onValueChange` 创建受控输入框，或使用 `defaultValue` 创建非受控输入框。`onValueChange` 接收字符串值与包含变化原因的事件详情；所有槽位填满时会触发 `onValueComplete`。
+
+<Example name="otp-field/basic" />
+
+### Length
+
+`length` 为必填属性，用于设置字符槽位数量。后续输入框会基于第一个输入框的 id 派生自己的 id，因此标签或 Field 始终与整组输入保持关联。
+
+<Example name="otp-field/length" />
+
+### Mask
+
+设置 `mask` 后将输入字符显示为密码圆点。值回调与表单提交仍然获得原始字符串。
+
+<Example name="otp-field/mask" />
+
+### Size
+
+提供 `xs`、`sm`、`md`、`lg`、`xl` 五种尺寸；槽位尺寸、圆角、间距与文字会同步缩放。若希望标签与信息尺寸一致，请为 `Field` 传入相同的 `size`。
+
+<Example name="otp-field/size" />
+
+### Disabled
+
+在 `Field` 或 `OTPField` 上设置 `disabled` 会禁用所有槽位。禁用的 `Fieldset` 也会禁用其中的所有验证码输入框。
+
+<Example name="otp-field/disabled" />
+
+### ReadOnly
+
+`readOnly` 保留验证码的焦点与复制能力，但阻止编辑与删除。
+
+<Example name="otp-field/read-only" />
+
+## 无障碍
+
+使用 `Field` 包裹 `OTPField`，即可获得可见标签、说明与校验信息。第一个槽位由字段标签命名；其余槽位使用 `getSlotLabel`，默认为 `Character {n} of {length}`。由于第一个输入框会忽略 `aria-label`，请提供可见标签，或在 root 上使用 `aria-labelledby`，而不要直接给第一个槽位添加 `aria-label`；占位文本不是标签。
+
+root 渲染 `role="group"` 并关联字段说明与错误信息，校验失败时各输入框会暴露 `aria-invalid`。输入数字会填入当前槽位并前进到下一格；粘贴完整验证码会填入剩余槽位。`ArrowLeft` 与 `ArrowRight` 在槽位间移动（RTL 下方向自动反转），`Home` 或 `ArrowUp` 跳到第一格，`End` 或 `ArrowDown` 跳到最后一格，`Backspace` 删除前一个字符，`Delete` 清空当前槽位。整排输入是一个复合焦点停靠点，`Tab` 会一次越过整个分组。
+
+只有第一个槽位会接收 `autoComplete` 提示（默认 `one-time-code`），以支持系统自动填充。禁用与只读输入框会暴露原生状态。设置 `name` 后，值会通过隐藏表单字段提交；`required` 参与表单校验，`autoSubmit` 会在验证码填满时自动提交所属表单。表单模式见[可访问性指南](/docs/zh/guides/accessibility)。
+
+## API 参考
+
+**OTPField**
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `length` | `number` | — | 字符槽位数量。必填。 |
+| `value` | `string` | — | 受控验证码值。 |
+| `defaultValue` | `string` | `""` | 非受控时的初始值。 |
+| `onValueChange` | `(value: string, details) => void` | — | 验证码值变化时调用。 |
+| `onValueComplete` | `(value: string, details) => void` | — | 所有槽位填满或粘贴完整值时调用。 |
+| `onValueInvalid` | `(value: string, details) => void` | — | 输入或粘贴的字符被校验拒绝时调用。 |
+| `validationType` | `"numeric" \| "alpha" \| "alphanumeric" \| "none"` | `"numeric"` | 槽位接受的字符集。 |
+| `normalizeValue` | `(value: string) => string` | — | 在过滤之后、按 `length` 截断之前规范化值。 |
+| `mask` | `boolean` | `false` | 将输入字符渲染为密码圆点。 |
+| `autoSubmit` | `boolean` | `false` | 验证码填满时提交所属表单。 |
+| `autoComplete` | `string` | `"one-time-code"` | 应用于第一个槽位与隐藏校验输入框的自动填充提示。 |
+| `inputMode` | `HTMLAttributes<HTMLInputElement>["inputMode"]` | 校验默认值 | 槽位输入框的虚拟键盘提示。 |
+| `disabled` | `boolean` | `false` | 禁用所有槽位。 |
+| `readOnly` | `boolean` | `false` | 阻止修改但保留验证码焦点。 |
+| `required` | `boolean` | `false` | 表单提交前要求验证码完整。 |
+| `getSlotLabel` | `(index: number) => string` | `Character {n} of {length}` | 第一个槽位之后各槽位的可访问名称。 |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 控制槽位尺寸、圆角、间距与文字。 |
+| `render` | `ReactElement \| ((props, state) => ReactElement)` | — | 替换根元素。 |
+| `className` | `ClassValue` | — | Tailwind 类名，合并到根元素。 |
+| `style` | `CSSProperties` | — | 内联样式，合并到与 `className` 相同的元素。 |
+| `ui` | `{ root?: ClassValue; slot?: ClassValue; glass?: ClassValue; overlay?: ClassValue; input?: ClassValue }` | — | 按 `data-slot` 组织的内部槽位类名。 |
+
+`id` 设置第一个输入框的 id，`name` 为隐藏表单字段命名，`form` 将字段关联到文档其他位置的 form。`ref` 指向根元素。
+
+| 属性 | 说明 |
+| --- | --- |
+| `data-complete` | 所有槽位填满时存在。 |
+| `data-filled` | 至少一个槽位有值时存在，也会出现在每个已填槽位上。 |
+| `data-focused` | 任一槽位聚焦时存在。 |
+| `data-disabled` | 验证码输入框禁用时存在。 |
+| `data-readonly` | 验证码输入框只读时存在。 |
+| `data-required` | 要求完整验证码时存在。 |
+| `data-valid` | 包裹在 `Field` 中且值有效时存在。 |
+| `data-invalid` | 包裹在 `Field` 中且值无效时存在。 |
+| `data-touched` | 包裹在 `Field` 中并被触碰后存在。 |
+| `data-dirty` | 包裹在 `Field` 中且值变化后存在。 |
+| `data-slot` | 标记内部部件（`root`、`slot`、`glass`、`overlay`、`input`），用于样式选择。 |
+
+## 主题
+
+组件使用共享玻璃材质。可以在父级调整 `--ui-glass-*` token，用 `className` 与 `style` 控制布局，并通过 `ui` 按 `data-slot` 调整内部槽位。主题暴露 `--ui-otp-slot-size`、`--ui-otp-radius` 与 `--ui-otp-gap` 供布局微调。组件级数值位于 `src/theme/otp-field.ts`。Token 分层与预设见[主题指南](/docs/zh/guides/theming)。
+
+## 相关组件
+
+- [Field](/docs/zh/components/field) — 为验证码输入框添加标签、说明与校验信息。
+- [Input](/docs/zh/components/input) — 用于自由单行文本输入。
+- [Number Field](/docs/zh/components/number-field) — 带步进按钮的有界数值输入。
+- [Form](/docs/zh/components/form) — 统一多个字段的校验错误与提交状态。

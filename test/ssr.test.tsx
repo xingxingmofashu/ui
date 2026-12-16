@@ -17,6 +17,7 @@ import {
   Input,
   Menu,
   NumberField,
+  OTPField,
   Popover,
   Progress,
   RadioGroup,
@@ -114,6 +115,7 @@ const cases: Array<[name: string, render: () => React.ReactElement]> = [
     ),
   ],
   ["NumberField", () => <NumberField aria-label="Quantity" defaultValue={1} />],
+  ["OTPField", () => <OTPField length={4} />],
   [
     "Popover",
     () => (

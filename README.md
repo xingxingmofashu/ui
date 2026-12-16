@@ -20,9 +20,9 @@ components with a Liquid Glass visual style, built with
 [Tailwind Variants](https://www.tailwind-variants.org). Glass surfaces, rim
 highlights, and inner shadows are drawn entirely with CSS.
 
-The package ships twenty-eight components: Accordion, Alert Dialog, Button,
+The package ships twenty-nine components: Accordion, Alert Dialog, Button,
 Card, Checkbox, Checkbox Group, Collapsible, Dialog, Drawer, Field, Fieldset,
-Form, Input, Menu, Number Field, Popover, Progress, Radio Group, Scroll Area, Select, Slider,
+Form, Input, Menu, Number Field, OTP Field, Popover, Progress, Radio Group, Scroll Area, Select, Slider,
 Switch, Tabs, Toast, Toggle, Toggle Group, Toolbar, and Tooltip.
 
 > [!NOTE]

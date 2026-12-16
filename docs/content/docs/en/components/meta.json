@@ -18,6 +18,7 @@
     "fieldset",
     "input",
     "number-field",
+    "otp-field",
     "radio-group",
     "select",
     "slider",

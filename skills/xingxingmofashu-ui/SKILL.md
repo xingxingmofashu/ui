@@ -110,6 +110,7 @@ Files live under `references/`; component pages live under
 | Group related actions or toggles | `Toolbar`, `ToggleGroup` |
 | Navigate between views | `Tabs`, `Menu`, `Drawer` |
 | Enter text | `Field` + `Input` |
+| Enter a one-time code | `Field` + `OTPField` |
 | Choose one option | `Select`, `RadioGroup` |
 | Choose multiple options | `Select` (`multiple`), `CheckboxGroup` |
 | Toggle independent booleans | `Checkbox`, `CheckboxGroup` |
@@ -145,6 +146,7 @@ Files live under `references/`; component pages live under
 - [Fieldset](references/components/fieldset.md) — Group related fields under one legend.
 - [Input](references/components/input.md) — Glass text input with optional icons.
 - [Number Field](references/components/number-field.md) — Glass numeric input with stepper buttons and formatting.
+- [OTP Field](references/components/otp-field.md) — Glass one-time code input with character slots, masking, and paste support.
 - [Radio Group](references/components/radio-group.md) — Exactly one choice from a visible list.
 - [Select](references/components/select.md) — Single or multiple choice from a dropdown, with optional groups.
 - [Slider](references/components/slider.md) — Single value or range along a track.

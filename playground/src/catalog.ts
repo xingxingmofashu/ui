@@ -24,6 +24,7 @@ const componentGroups: Partial<Record<string, ComponentGroup>> = {
   input: "Form",
   menu: "Overlay",
   "number-field": "Form",
+  "otp-field": "Form",
   popover: "Overlay",
   progress: "Element",
   "radio-group": "Form",

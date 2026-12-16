@@ -60,6 +60,7 @@ workspace.
 | Input | `src/components/input.tsx` | `src/theme/input.ts` | `test/components/input.test.tsx` |
 | Menu | `src/components/menu.tsx` | `src/theme/menu.ts` | `test/components/menu.test.tsx` |
 | Number Field | `src/components/number-field.tsx` | `src/theme/number-field.ts` | `test/components/number-field.test.tsx` |
+| OTP Field | `src/components/otp-field.tsx` | `src/theme/otp-field.ts` | `test/components/otp-field.test.tsx` |
 | Popover | `src/components/popover.tsx` | `src/theme/popover.ts` | `test/components/popover.test.tsx` |
 | Progress | `src/components/progress.tsx` | `src/theme/progress.ts` | `test/components/progress.test.tsx` |
 | Radio Group | `src/components/radio-group.tsx` | `src/theme/radio-group.ts` | `test/components/radio-group.test.tsx` |

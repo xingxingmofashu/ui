@@ -27,6 +27,7 @@ export {
   type MenuSeparatorProps,
 } from "./components/menu";
 export { NumberField, type NumberFieldProps } from "./components/number-field";
+export { OTPField, type OTPFieldProps } from "./components/otp-field";
 export { Popover, type PopoverProps } from "./components/popover";
 export { Progress, type ProgressProps } from "./components/progress";
 export {
