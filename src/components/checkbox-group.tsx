@@ -17,6 +17,8 @@ import { DashIcon } from "./icons/dash";
 
 type CheckboxGroup = ComponentConfig<typeof theme>;
 
+const itemStyles = theme();
+
 /** One entry in the group, or its parent checkbox. */
 type CheckboxGroupItemProps = Omit<
   UICheckbox.Root.Props,
@@ -198,7 +200,6 @@ function CheckboxGroupItem({
   "aria-labelledby": ariaLabelledBy,
   ...props
 }: CheckboxGroupItemProps) {
-  const styles = theme();
   const { controlProps, descriptionProps, labelProps } = useAria({
     description,
     label,
@@ -217,27 +218,27 @@ function CheckboxGroupItem({
       readOnly={readOnly}
       {...controlProps}
       data-slot="item"
-      className={cn(styles.item(), ui?.item, className)}
+      className={cn(itemStyles.item(), ui?.item, className)}
     >
       <span
         data-slot="box"
-        className={cn(styles.box(), ui?.box)}
+        className={cn(itemStyles.box(), ui?.box)}
       >
         <span
           aria-hidden="true"
           data-slot="fill"
-          className={cn(styles.fill(), ui?.fill)}
+          className={cn(itemStyles.fill(), ui?.fill)}
         />
 
         <span
           aria-hidden="true"
           data-slot="glass"
-          className={cn(styles.glass(), ui?.glass)}
+          className={cn(itemStyles.glass(), ui?.glass)}
         >
           <span
             aria-hidden="true"
             data-slot="overlay"
-            className={cn(styles.overlay(), ui?.overlay)}
+            className={cn(itemStyles.overlay(), ui?.overlay)}
           />
         </span>
 
@@ -245,12 +246,15 @@ function CheckboxGroupItem({
           keepMounted
           aria-hidden="true"
           data-slot="indicator"
-          className={cn(styles.indicator(), ui?.indicator)}
+          className={cn(itemStyles.indicator(), ui?.indicator)}
           render={(indicatorProps, state) => (
             <span {...indicatorProps}>
               <span
                 data-slot="indicator-icon"
-                className={cn(styles.indicatorIcon(), ui?.indicatorIcon)}
+                className={cn(
+                  itemStyles.indicatorIcon(),
+                  ui?.indicatorIcon,
+                )}
               >
                 {state.indeterminate ? <DashIcon /> : <CheckIcon />}
               </span>
@@ -262,13 +266,13 @@ function CheckboxGroupItem({
       {label || description ? (
         <span
           data-slot="wrapper"
-          className={cn(styles.wrapper(), ui?.wrapper)}
+          className={cn(itemStyles.wrapper(), ui?.wrapper)}
         >
           {label ? (
             <span
               {...labelProps}
               data-slot="item-label"
-              className={cn(styles.itemLabel(), ui?.itemLabel)}
+              className={cn(itemStyles.itemLabel(), ui?.itemLabel)}
             >
               {label}
             </span>
@@ -279,7 +283,7 @@ function CheckboxGroupItem({
               {...descriptionProps}
               data-slot="item-description"
               className={cn(
-                styles.itemDescription(),
+                itemStyles.itemDescription(),
                 ui?.itemDescription,
               )}
             >

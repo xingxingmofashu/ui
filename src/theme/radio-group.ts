@@ -13,7 +13,7 @@ export default tv({
       "[filter:var(--ui-drop-shadow-label)]",
     ],
     description: [
-      "text-ui-ink opacity-60 leading-relaxed",
+      "text-ui-ink opacity-70 leading-relaxed",
       "text-[length:var(--ui-radio-group-description-size)]",
     ],
     items: "flex min-w-0 flex-col gap-[var(--ui-radio-group-item-gap)]",
@@ -55,7 +55,7 @@ export default tv({
     ],
     wrapper: "ms-[var(--ui-radio-gap)] min-w-0",
     itemLabel: "block font-medium text-ui-ink leading-[var(--ui-radio-size)]",
-    itemDescription: "block text-ui-ink opacity-60",
+    itemDescription: "block text-ui-ink opacity-70",
   },
   variants: {
     size: {

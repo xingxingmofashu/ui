@@ -37,7 +37,7 @@ description: "一个 React 滚动区域，使用原生滚动，带 Liquid Glass 
 
 ## 无障碍
 
-viewport 只在可滚动时可聚焦，与原生滚动容器行为一致。通过 `aria-label` 或 `aria-labelledby` 为区域命名，并用 `aria-describedby` 提供额外说明。
+viewport 默认渲染为 `role="region"`（可通过 `role` 属性覆盖），且只在可滚动时可聚焦，与原生滚动容器行为一致。通过 `aria-label` 或 `aria-labelledby` 为区域命名，并用 `aria-describedby` 提供额外说明。
 
 指针与键盘滚动保持原生行为，自定义滚动条仅是装饰，对辅助技术隐藏。区域命名见[可访问性指南](/docs/zh/guides/accessibility)。
 
@@ -48,12 +48,13 @@ viewport 只在可滚动时可聚焦，与原生滚动容器行为一致。通�
 | `children` | `ReactNode` | — | 渲染在视口内的可滚动内容。 |
 | `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | 要渲染的滚动条方向。 |
 | `overflowEdgeThreshold` | `number \| Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number }>` | `0` | 将一个边缘标记为溢出前需要越过的像素距离。 |
+| `role` | `AriaRole` | `"region"` | 可滚动视口的无障碍角色。 |
 | `render` | `ReactElement \| ((props, state) => ReactElement)` | — | 替换根元素。 |
 | `className` | `ClassValue` | — | 合并到根节点的 Tailwind 类；在这里设置高度。 |
 | `style` | `CSSProperties` | — | 内联样式，合并到与 `className` 相同的元素。 |
 | `ui` | `{ root?: ClassValue; glass?: ClassValue; overlay?: ClassValue; viewport?: ClassValue; content?: ClassValue; scrollbar?: ClassValue; thumb?: ClassValue; corner?: ClassValue }` | — | 按 `data-slot` 组织的内部槽位类名。 |
 
-`aria-label`、`aria-labelledby`、`aria-describedby`、其他原生属性与 `ref` 会透传到可滚动视口。
+`role`、`aria-label`、`aria-labelledby` 与 `aria-describedby` 作用于可滚动视口；其他原生属性与 `ref` 作用于根节点。
 
 | 属性 | 说明 |
 | --- | --- |

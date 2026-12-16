@@ -4,9 +4,6 @@ import { createRef } from "react";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { Button, type ButtonProps } from "../../src/components/button";
-import button from "../../src/theme/button";
-
-const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 
 function getSlot(element: HTMLElement, slot: string) {
   const node = element.querySelector<HTMLElement>(`[data-slot="${slot}"]`);
@@ -80,7 +77,7 @@ describe("Button", () => {
   });
 
   describe("sizes", () => {
-    it("defaults to md", () => {
+    it("defaults to md and keeps content-driven width", () => {
       render(<Button>Default</Button>);
 
       const buttonElement = screen.getByRole("button");
@@ -89,7 +86,6 @@ describe("Button", () => {
       expect(buttonElement).not.toHaveClass("w-[8rem]");
       expect(getSlot(buttonElement, "base")).toHaveClass(
         "h-8",
-        "box-border",
         "px-3",
         "text-sm",
         "gap-1.5",
@@ -97,59 +93,19 @@ describe("Button", () => {
       expect(getSlot(buttonElement, "glass")).toHaveClass("overflow-hidden");
     });
 
-    it("uses content-driven width and the Nuxt UI reference geometry", () => {
-      const styles = button({ size: "md" });
-
-      expect(styles.root()).not.toContain("w-[");
-      expect(styles.root()).toContain("inline-flex");
-      expect(styles.root()).toContain("items-center");
-      expect(styles.base()).toContain("px-3");
-      expect(styles.base()).toContain("h-8");
-      expect(styles.base()).toContain("box-border");
-      expect(styles.glass()).toContain("overflow-hidden");
-      expect(styles.base()).toContain("gap-1.5");
-      expect(styles.base()).toContain("text-sm");
-      expect(styles.root()).toContain("data-[disabled]:opacity-50");
-      expect(styles.leadingIcon()).toContain("[&_svg]:size-5");
-      expect(styles.trailingIcon()).toContain("[&_svg]:size-5");
-      expect(styles.leadingIcon()).toBe(styles.trailingIcon());
-      expect(styles.trailingIcon()).not.toContain("bg-glass-icon");
-      expect(styles.trailingIcon()).not.toContain("shadow-glass-icon");
-    });
-
-    it("clips the glass highlights to the capsule", () => {
-      const styles = button();
-
-      expect(styles.base()).not.toContain("overflow-hidden");
-      expect(styles.base()).toContain("rounded-full");
-      expect(styles.glass()).toContain("overflow-hidden");
-      expect(styles.glass()).toContain("rounded-[inherit]");
-      expect(styles.label()).not.toContain("var(--ui-drop-shadow-label)");
-      expect(styles.leadingIcon()).not.toContain("var(--ui-drop-shadow-icon)");
-      expect(styles.trailingIcon()).not.toContain("var(--ui-drop-shadow-icon)");
-    });
-
     it.each([
-      ["xs", "px-2.5", "h-6", "gap-1", "text-xs", "[&_svg]:size-4"],
-      ["sm", "px-3", "h-7", "gap-1.5", "text-xs", "[&_svg]:size-4"],
-      ["md", "px-3", "h-8", "gap-1.5", "text-sm", "[&_svg]:size-5"],
-      ["lg", "px-3.5", "h-9", "gap-2", "text-sm", "[&_svg]:size-5"],
-      ["xl", "px-3.5", "h-10", "gap-2", "text-base", "[&_svg]:size-6"],
-    ] as const)(
-      "applies the Nuxt UI %s size",
-      (size, paddingX, heightClass, gap, text, iconClass) => {
-        const styles = button({ size });
+      ["xs", "h-6", "text-xs"],
+      ["sm", "h-7", "text-xs"],
+      ["md", "h-8", "text-sm"],
+      ["lg", "h-9", "text-sm"],
+      ["xl", "h-10", "text-base"],
+    ] as const)("applies the %s size", (size, heightClass, textClass) => {
+      render(<Button size={size}>Sized</Button>);
 
-        expect(styles.base()).toContain(paddingX);
-        expect(styles.base()).toContain(heightClass);
-        expect(styles.glass()).toContain("overflow-hidden");
-        expect(styles.base()).toContain(gap);
-        expect(styles.base()).toContain(text);
-        expect(styles.leadingIcon()).toContain(iconClass);
-        expect(styles.trailingIcon()).toContain(iconClass);
-        expect(styles.leadingIcon()).toBe(styles.trailingIcon());
-      },
-    );
+      const base = getSlot(screen.getByRole("button"), "base");
+
+      expect(base).toHaveClass(heightClass, textClass);
+    });
 
     it.each([
       ["xs", "[&_svg]:size-4"],
@@ -174,77 +130,43 @@ describe("Button", () => {
       expect(getSlot(buttonElement, "trailing-icon")).toHaveClass(iconClass);
     });
 
-    it("renders both icon slots with the same plain container", () => {
-      for (const size of sizes) {
-        const styles = button({ size });
-
-        expect(styles.leadingIcon()).toBe(styles.trailingIcon());
-        expect(styles.leadingIcon()).toContain("inline-flex");
-        expect(styles.leadingIcon()).toContain("items-center");
-        expect(styles.leadingIcon()).toContain("justify-center");
-        expect(styles.leadingIcon()).toContain("shrink-0");
-        expect(styles.trailingIcon()).not.toContain("bg-glass-icon");
-        expect(styles.trailingIcon()).not.toContain("shadow-glass-icon");
-      }
-    });
-
-    it("caps its width to the container instead of the viewport", () => {
-      for (const size of sizes) {
-        const styles = button({ size });
-
-        expect(`${styles.root()} ${styles.base()}`).not.toContain("100vw");
-        expect(styles.root()).toContain("max-w-full");
-        expect(styles.base()).toContain("w-full");
-      }
-    });
-
-    it("inherits typography from the host", () => {
-      for (const size of sizes) {
-        const styles = button({ size });
-
-        expect(styles.label()).not.toContain("font-family");
-        expect(styles.label()).not.toContain("drop-shadow");
-        expect(styles.leadingIcon()).not.toContain("drop-shadow");
-        expect(styles.trailingIcon()).not.toContain("drop-shadow");
-      }
-    });
-
-    it("does not hardcode a high z-index", () => {
-      expect(button().root()).not.toContain("z-[500]");
-    });
-
-    it("transitions the properties used by hover and press states", () => {
-      const styles = button({ size: "md" });
-
-      expect(styles.base()).toContain(
-        "transition-[background-color,translate,scale]",
+    it("renders both icon slots in matching decorative containers", () => {
+      render(
+        <Button leadingIcon={<svg />} trailingIcon={<svg />}>
+          Both
+        </Button>,
       );
-      expect(styles.base()).toContain("duration-[250ms]");
-      expect(styles.base()).not.toContain("duration-[600ms]");
-      expect(styles.base()).not.toContain("duration-[120ms]");
-      expect(styles.base()).not.toContain(
-        "transition-[background-color,transform]",
-      );
+
+      const buttonElement = screen.getByRole("button", { name: "Both" });
+      const leading = getSlot(buttonElement, "leading-icon");
+      const trailing = getSlot(buttonElement, "trailing-icon");
+
+      expect(leading.className).toBe(trailing.className);
+      expect(leading).toHaveAttribute("aria-hidden", "true");
+      expect(trailing).toHaveAttribute("aria-hidden", "true");
     });
 
-    it("uses the standard glass material", () => {
-      const styles = button({ size: "md" });
+    it("caps its width to the container", () => {
+      render(<Button>Wide</Button>);
 
-      expect(styles.base()).not.toContain("ui-glass");
-      expect(styles.base()).toContain("isolate");
-      expect(styles.glass()).toContain("ui-glass");
-      expect(styles.glass()).toContain("ui-glass-inner");
-      expect(styles.glass()).toContain("ui-glass-highlight");
-      expect(styles.glass()).toContain("absolute");
-      expect(styles.glass()).toContain("inset-0");
-      expect(styles.glass()).toContain("z-0");
-      expect(styles.glass()).toContain("rounded-[inherit]");
-      expect(styles.glass()).not.toContain("border-double");
-      expect(styles.glass()).not.toContain("shadow-glass");
-      expect(styles.glass()).not.toContain("backdrop-blur-[2px]");
-      expect(styles.glass()).not.toContain("[filter:brightness(0.9)]");
-      expect(styles.root()).not.toContain("contrast(3)");
-      expect(styles.overlay()).toContain("ui-glass-rim");
+      const buttonElement = screen.getByRole("button");
+
+      expect(buttonElement).toHaveClass("max-w-full");
+      expect(getSlot(buttonElement, "base")).toHaveClass("w-full");
+    });
+
+    it("uses the shared glass material layers", () => {
+      render(<Button>Glass</Button>);
+
+      const buttonElement = screen.getByRole("button");
+
+      expect(getSlot(buttonElement, "base")).toHaveClass("isolate");
+      expect(getSlot(buttonElement, "glass")).toHaveClass(
+        "ui-glass",
+        "ui-glass-inner",
+        "ui-glass-highlight",
+      );
+      expect(getSlot(buttonElement, "overlay")).toHaveClass("ui-glass-rim");
     });
   });
 

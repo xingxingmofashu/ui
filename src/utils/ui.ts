@@ -27,7 +27,14 @@ function mergeUI<Slots = Record<string, ClassValue>>(
     }
 
     for (const key of Object.keys(source) as Array<keyof Slots>) {
-      merged[key] = cn(merged[key], source[key]);
+      const value = source[key];
+
+      if (value === undefined) {
+        continue;
+      }
+
+      merged[key] =
+        merged[key] === undefined ? value : cn(merged[key], value);
     }
   }
 

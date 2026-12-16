@@ -82,7 +82,7 @@ description: "一个 React 表单字段容器，采用 Liquid Glass 标签、说
 
 ## 主题
 
-`Field` 本身没有玻璃表面，而是继承子控件的材质。可以通过共享的 `--ui-drop-shadow-label` token 调整标签投影，通过 `--ui-field-gap`、`--ui-field-label-size` 与 `--ui-field-message-size` 调整间距和字号，并使用 `ui` 按 `data-slot` 覆盖内部槽位。错误信息在浅色主题下使用 `text-red-700`，在暗色主题下使用 `ui-dark:text-red-400`；可通过 `ui.error` 覆盖。自定义 `error` 节点会直接渲染在 `ui.error` 内。组件级数值位于 `src/theme/field.ts`。Token 分层与预设见[主题指南](/docs/zh/guides/theming)。
+`Field` 本身没有玻璃表面，而是继承子控件的材质。可以通过共享的 `--ui-drop-shadow-label` token 调整标签投影，通过 `--ui-field-gap`、`--ui-field-label-size` 与 `--ui-field-message-size` 调整间距和字号，并使用 `ui` 按 `data-slot` 覆盖内部槽位。错误信息使用跟随当前主题的共享 `--ui-danger` token；可通过 `ui.error` 覆盖。自定义 `error` 节点会直接渲染在 `ui.error` 内。组件级数值位于 `src/theme/field.ts`。Token 分层与预设见[主题指南](/docs/zh/guides/theming)。
 
 ## 相关组件
 

@@ -18,7 +18,7 @@ export default tv({
     header: "min-w-0 p-4 sm:px-6",
     title:
       "min-w-0 font-semibold text-ui-ink [filter:var(--ui-drop-shadow-label)]",
-    description: "mt-1 min-w-0 text-sm text-ui-ink opacity-60",
+    description: "mt-1 min-w-0 text-sm text-ui-ink opacity-70",
     body: "min-w-0 p-4 text-ui-ink sm:p-6",
     footer: "min-w-0 p-4 sm:px-6",
   },

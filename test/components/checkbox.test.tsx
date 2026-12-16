@@ -418,7 +418,7 @@ describe("Checkbox", () => {
         "group-data-[indeterminate]:opacity-100",
       );
       expect(styles.wrapper()).toContain("ms-[var(--ui-checkbox-gap)]");
-      expect(styles.description()).toContain("opacity-60");
+      expect(styles.description()).toContain("opacity-70");
     });
 
     it("uses no dark-mode branches", () => {

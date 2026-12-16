@@ -28,6 +28,9 @@ type GlassPresetContextValue = {
 const GlassPresetContext =
   React.createContext<GlassPresetContextValue | null>(null);
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
+
 function readInitialPreset(
   defaultPreset: GlassPreset,
   storageKey: string | undefined,
@@ -142,7 +145,7 @@ function GlassPresetProvider({
     [controlled, onPresetChange, store],
   );
 
-  React.useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!persisted.hydrated) {
       return;
     }

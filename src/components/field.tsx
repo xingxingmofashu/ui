@@ -5,6 +5,10 @@ import { cn, type ClassValue } from "cn";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
+import {
+  GroupControlProvider,
+  useGroupControlFlag,
+} from "../composables/use-group-control";
 import { type ComponentConfig } from "../internal/tv";
 import theme from "../theme/field";
 
@@ -27,6 +31,25 @@ interface FieldProps
   style?: React.CSSProperties;
   /** Tailwind classes for internal slots, keyed by `data-slot`. */
   ui?: Field["slots"];
+}
+
+function FieldLabel({ label, ui }: Pick<FieldProps, "label" | "ui">) {
+  const styles = theme();
+  const grouped = useGroupControlFlag();
+
+  if (!label) {
+    return null;
+  }
+
+  return (
+    <UIField.Label
+      {...(grouped ? { htmlFor: undefined } : {})}
+      data-slot="label"
+      className={cn(styles.label(), ui?.label)}
+    >
+      {label}
+    </UIField.Label>
+  );
 }
 
 function FieldError({
@@ -59,35 +82,30 @@ function Field({
   const styles = theme({ size });
 
   return (
-    <UIField.Root
-      {...props}
-      disabled={disabled}
-      invalid={invalid || (error ? true : undefined)}
-      data-slot="root"
-      className={cn(styles.root(), ui?.root, className)}
-    >
-      {label ? (
-        <UIField.Label
-          data-slot="label"
-          className={cn(styles.label(), ui?.label)}
-        >
-          {label}
-        </UIField.Label>
-      ) : null}
+    <GroupControlProvider>
+      <UIField.Root
+        {...props}
+        disabled={disabled}
+        invalid={invalid || (error ? true : undefined)}
+        data-slot="root"
+        className={cn(styles.root(), ui?.root, className)}
+      >
+        <FieldLabel label={label} ui={ui} />
 
-      {children}
+        {children}
 
-      <FieldError error={error} ui={ui} />
+        <FieldError error={error} ui={ui} />
 
-      {description ? (
-        <UIField.Description
-          data-slot="description"
-          className={cn(styles.description(), ui?.description)}
-        >
-          {description}
-        </UIField.Description>
-      ) : null}
-    </UIField.Root>
+        {description ? (
+          <UIField.Description
+            data-slot="description"
+            className={cn(styles.description(), ui?.description)}
+          >
+            {description}
+          </UIField.Description>
+        ) : null}
+      </UIField.Root>
+    </GroupControlProvider>
   );
 }
 

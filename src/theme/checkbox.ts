@@ -46,7 +46,7 @@ export default tv({
     wrapper: "ms-[var(--ui-checkbox-gap)] min-w-0",
     label:
       "block font-medium text-ui-ink leading-[var(--ui-checkbox-size)]",
-    description: "block text-ui-ink opacity-60",
+    description: "block text-ui-ink opacity-70",
   },
   variants: {
     size: {

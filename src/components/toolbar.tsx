@@ -12,6 +12,8 @@ import { mergeUI } from "../utils/ui";
 
 type Toolbar = ComponentConfig<typeof theme>;
 
+const staticStyles = theme();
+
 type ToolbarItemSlots = Pick<
   Toolbar["slots"],
   "item" | "content" | "icon" | "label"
@@ -313,14 +315,12 @@ function ToolbarGroup({
   ref,
   ...props
 }: ToolbarGroupProps) {
-  const styles = theme();
-
   return (
     <UIToolbar.Group
       {...props}
       ref={ref}
       data-slot="group"
-      className={cn(styles.group(), ui?.group, className)}
+      className={cn(staticStyles.group(), ui?.group, className)}
     >
       {items.map((entry, index) => {
         switch (entry.kind) {
@@ -363,39 +363,41 @@ function ToolbarSeparator({
   ref,
   ...props
 }: ToolbarSeparatorProps) {
-  const styles = theme();
-
   return (
     <UIToolbar.Separator
       {...props}
       ref={ref}
       data-slot="separator"
-      className={cn(styles.separator(), ui?.separator, className)}
+      className={cn(staticStyles.separator(), ui?.separator, className)}
     />
   );
 }
 
 function ToolbarItemContent({ icon, label, ui }: ToolbarItemContentProps) {
-  const styles = theme();
-
   if (!icon && (label === undefined || label === null)) {
     return null;
   }
 
   return (
-    <span data-slot="content" className={cn(styles.content(), ui?.content)}>
+    <span
+      data-slot="content"
+      className={cn(staticStyles.content(), ui?.content)}
+    >
       {icon ? (
         <span
           aria-hidden="true"
           data-slot="icon"
-          className={cn(styles.icon(), ui?.icon)}
+          className={cn(staticStyles.icon(), ui?.icon)}
         >
           {icon}
         </span>
       ) : null}
 
       {label !== undefined && label !== null ? (
-        <span data-slot="label" className={cn(styles.label(), ui?.label)}>
+        <span
+          data-slot="label"
+          className={cn(staticStyles.label(), ui?.label)}
+        >
           {label}
         </span>
       ) : null}

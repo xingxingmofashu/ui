@@ -13,6 +13,8 @@ import { mergeUI } from "../utils/ui";
 
 type ToggleGroup = ComponentConfig<typeof theme>;
 
+const itemStyles = theme();
+
 /** One option managed by the toggle group. */
 type ToggleGroupItemProps<Value extends string> = Omit<
   UIToggle.Props<Value>,
@@ -100,28 +102,32 @@ function ToggleGroupItem<Value extends string>({
   ref,
   ...props
 }: ToggleGroupItemProps<Value>) {
-  const styles = theme();
-
   return (
     <UIToggle
       {...props}
       ref={ref}
       data-slot="item"
-      className={cn(styles.item(), ui?.item, className)}
+      className={cn(itemStyles.item(), ui?.item, className)}
     >
-      <span data-slot="content" className={cn(styles.content(), ui?.content)}>
+      <span
+        data-slot="content"
+        className={cn(itemStyles.content(), ui?.content)}
+      >
         {icon ? (
           <span
             aria-hidden="true"
             data-slot="icon"
-            className={cn(styles.icon(), ui?.icon)}
+            className={cn(itemStyles.icon(), ui?.icon)}
           >
             {icon}
           </span>
         ) : null}
 
         {label ? (
-          <span data-slot="label" className={cn(styles.label(), ui?.label)}>
+          <span
+            data-slot="label"
+            className={cn(itemStyles.label(), ui?.label)}
+          >
             {label}
           </span>
         ) : null}

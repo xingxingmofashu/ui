@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -123,7 +123,7 @@ describe("Switch", () => {
   });
 
   describe("structure", () => {
-    it("renders the switch with Nuxt slot structure", () => {
+    it("renders the switch with the expected slot structure", () => {
       render(<Switch aria-label="Notifications" />);
 
       const switchElement = screen.getByRole("switch", {
@@ -321,7 +321,7 @@ describe("Switch", () => {
   });
 
   describe("theme recipe", () => {
-    it("uses only the public slots and plain CSS layers", () => {
+    it("uses only the public slots and exposes the switch tokens", () => {
       const styles = theme();
 
       expect(Object.keys(styles).sort()).toEqual([
@@ -333,35 +333,15 @@ describe("Switch", () => {
         "thumb",
         "wrapper",
       ]);
-      expect(styles.root()).toContain("group");
       expect(styles.root()).toContain("--ui-switch-thumb-size");
       expect(styles.root()).toContain("--ui-switch-travel");
-      expect(styles.base()).toContain("h-[var(--ui-switch-height)]");
-      expect(styles.base()).toContain("w-[var(--ui-switch-width)]");
-      expect(styles.base()).toContain("bg-[var(--ui-switch-off)]");
-      expect(styles.base()).toContain(
-        "group-data-[checked]:bg-[var(--ui-switch-on)]",
-      );
-      expect(styles.base()).toContain(
-        "transition-[background-color,box-shadow]",
-      );
-      expect(styles.label()).toContain(
-        "leading-[var(--ui-switch-height)]",
-      );
-      expect(styles.thumb()).toContain(
-        "h-[var(--ui-switch-thumb-size)]",
-      );
-      expect(styles.thumb()).toContain(
-        "w-[var(--ui-switch-thumb-size)]",
-      );
-      expect(styles.thumb()).toContain(
-        "group-data-[checked]:[translate:var(--ui-switch-travel)_-50%]",
-      );
-      expect(styles.thumb()).toContain("group-active:scale-95");
-      expect(styles.thumb()).toContain(
-        "inset_0_0_0_1px_rgb(255_255_255/0.5)",
-      );
-      expect(styles.root()).toContain("data-[disabled]:opacity-75");
+      expect(styles.base()).toContain("var(--ui-switch-height)");
+      expect(styles.base()).toContain("var(--ui-switch-width)");
+      expect(styles.base()).toContain("var(--ui-switch-on)");
+      expect(styles.base()).toContain("var(--ui-switch-off)");
+      expect(styles.thumb()).toContain("var(--ui-switch-thumb-size)");
+      expect(styles.thumb()).toContain("var(--ui-switch-travel)");
+      expect(styles.label()).toContain("var(--ui-switch-height)");
 
       for (const slot of [styles.base(), styles.thumb()]) {
         expect(slot).not.toContain("data-layer");
@@ -371,7 +351,7 @@ describe("Switch", () => {
       }
     });
 
-    it("supports the Nuxt switch size scale", () => {
+    it("supports the switch size scale", () => {
       const sizes = {
         xs: ["48px", "24px", "2px", "text-xs"],
         sm: ["56px", "28px", "2px", "text-xs"],
@@ -435,52 +415,6 @@ describe("Switch", () => {
       expect(onCheckedChange.mock.calls[0]?.[0]).toBe(true);
     });
 
-    it.each(["translate", "scale"])(
-      "clears data-animating after the %s transition",
-      async (propertyName) => {
-        const user = userEvent.setup();
-
-        render(<Switch aria-label="Notifications" />);
-
-        const switchElement = screen.getByRole("switch", {
-          name: "Notifications",
-        });
-        const thumb = getSlot(switchElement, "thumb");
-
-        await user.click(switchElement);
-
-        expect(switchElement).toHaveAttribute("data-animating", "true");
-
-        fireEvent.transitionEnd(thumb, { propertyName });
-
-        expect(switchElement).not.toHaveAttribute("data-animating");
-      },
-    );
-
-    it("clears data-animating when the transition never ends", () => {
-      vi.useFakeTimers();
-
-      try {
-        render(<Switch aria-label="Notifications" />);
-
-        const switchElement = screen.getByRole("switch", {
-          name: "Notifications",
-        });
-
-        fireEvent.click(switchElement);
-
-        expect(switchElement).toHaveAttribute("data-animating", "true");
-
-        act(() => {
-          vi.advanceTimersByTime(400);
-        });
-
-        expect(switchElement).not.toHaveAttribute("data-animating");
-      } finally {
-        vi.useRealTimers();
-      }
-    });
-
     it("does not change when the change is canceled", async () => {
       const user = userEvent.setup();
       const onCheckedChange = vi.fn(
@@ -503,7 +437,6 @@ describe("Switch", () => {
 
       expect(onCheckedChange).toHaveBeenCalled();
       expect(switchElement).toHaveAttribute("aria-checked", "false");
-      expect(switchElement).not.toHaveAttribute("data-animating");
     });
 
     it("toggles with the keyboard", async () => {

@@ -16,9 +16,9 @@ import { ChevronDownIcon } from "./icons/chevron-down";
 type Select = ComponentConfig<typeof theme>;
 
 /** One option rendered by the select. */
-type SelectItemProps = {
+type SelectItemProps<Value = any> = {
   /** Value submitted and passed to `onValueChange`. */
-  value: any;
+  value: Value;
   /** Visible content inside the option and the trigger. */
   label: React.ReactNode;
   /** Plain-text label used for keyboard navigation. Defaults to a string label. */
@@ -28,22 +28,24 @@ type SelectItemProps = {
 };
 
 /** A labelled group of options. */
-type SelectItemGroupProps = {
+type SelectItemGroupProps<Value = any> = {
   /** Visible heading rendered above the group. */
   label: React.ReactNode;
   /** Options in the group. */
-  items: readonly SelectItemProps[];
+  items: readonly SelectItemProps<Value>[];
 };
 
 /** An option or a labelled group of options. */
-type SelectEntry = SelectItemProps | SelectItemGroupProps;
+type SelectEntry<Value = any> =
+  | SelectItemProps<Value>
+  | SelectItemGroupProps<Value>;
 
 /** Value shape exposed to `renderValue` for the active selection mode. */
 type SelectValue<Value, Multiple extends boolean | undefined> =
   Multiple extends true ? readonly Value[] : Value | null;
 
 type SelectProps<
-  Value,
+  Value = any,
   Multiple extends boolean | undefined = false,
 > = Omit<UISelect.Root.Props<Value, Multiple>, "children" | "items"> &
   VariantProps<typeof theme> &
@@ -57,7 +59,7 @@ type SelectProps<
     | "alignItemWithTrigger"
   > & {
     /** Options rendered by the select, optionally grouped. */
-    items: readonly SelectEntry[];
+    items: readonly SelectEntry<Value>[];
     /** Visible label associated with the trigger. */
     label?: React.ReactNode;
     /** Supporting text under the trigger. */
@@ -121,7 +123,7 @@ function Select<Value, Multiple extends boolean | undefined = false>({
     "items" in entry ? entry.items : [entry],
   );
 
-  function renderItem(item: SelectItemProps, key: React.Key) {
+  function renderItem(item: SelectItemProps<Value>, key: React.Key) {
     return (
       <UISelect.Item
         key={key}

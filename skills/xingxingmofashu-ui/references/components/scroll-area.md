@@ -100,12 +100,13 @@ export default function ScrollAreaBasicDemo() {
 | `children` | `ReactNode` | — | Scrollable content rendered inside the viewport. |
 | `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | Scrollbar axes to render. |
 | `overflowEdgeThreshold` | `number \| Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number }>` | `0` | Distance in pixels before an edge is marked as overflowing. |
+| `role` | `AriaRole` | `"region"` | Accessible role for the scrollable viewport. |
 | `render` | `ReactElement \| ((props, state) => ReactElement)` | — | Replaces the root element. |
 | `className` | `ClassValue` | — | Tailwind classes merged into the root. Set the height here. |
 | `style` | `CSSProperties` | — | Inline styles merged into the same element as `className`. |
 | `ui` | `{ root?: ClassValue; glass?: ClassValue; overlay?: ClassValue; viewport?: ClassValue; content?: ClassValue; scrollbar?: ClassValue; thumb?: ClassValue; corner?: ClassValue }` | — | Tailwind classes for internal slots, keyed by `data-slot`. |
 
-`aria-label`, `aria-labelledby`, and `aria-describedby` are forwarded to the scrollable viewport. Other native attributes and `ref` target the root element.
+`role` (default `"region"`), `aria-label`, `aria-labelledby`, and `aria-describedby` apply to the scrollable viewport. Other native attributes and `ref` target the root element.
 
 | Attribute | Description |
 | --- | --- |
@@ -129,7 +130,7 @@ export default function ScrollAreaBasicDemo() {
 
 ## Accessibility
 
-The viewport is focusable only while it can scroll, matching native scroll-container behavior. Pass `aria-label` or `aria-labelledby` to name the region, and `aria-describedby` for extra instructions.
+The viewport renders with `role="region"` by default (override it with `role`) and is focusable only while it can scroll, matching native scroll-container behavior. Pass `aria-label` or `aria-labelledby` to name the region, and `aria-describedby` for extra instructions.
 
 Pointer and keyboard scrolling stay native, while the custom scrollbars remain decorative and hidden from assistive technology. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for region naming.
 

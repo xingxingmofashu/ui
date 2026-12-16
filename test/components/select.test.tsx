@@ -148,6 +148,18 @@ describe("Select", () => {
       expect(within(listbox).getAllByRole("option")).toHaveLength(4);
     });
 
+    it("ties item values to the Select value type", () => {
+      const element = (
+        <Select<number>
+          aria-label="Count"
+          // @ts-expect-error Item values must match the Select value type.
+          items={[{ value: "oops", label: "Oops" }]}
+        />
+      );
+
+      expect(element).toBeTruthy();
+    });
+
     it("supports object values that are not string references", async () => {
       render(
         <Select

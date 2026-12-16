@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
+import { Field } from "../../src/components/field";
 import { RadioGroup, type RadioGroupItemProps } from "../../src/components/radio-group";
 
 const plans = [
@@ -62,6 +63,22 @@ function getRadios(group: HTMLElement) {
 
 describe("RadioGroup", () => {
   describe("accessible names", () => {
+    it("uses the Field label as the group name without a dangling htmlFor", () => {
+      render(
+        <Field label="Plan">
+          <RadioGroup items={plans} defaultValue="free" />
+        </Field>,
+      );
+
+      const group = getGroup("Plan");
+      const label = screen.getByText("Plan").closest("label");
+
+      expect(label).not.toBeNull();
+      expect(label).not.toHaveAttribute("for");
+      expect(label?.id).toBeTruthy();
+      expect(group).toHaveAttribute("aria-labelledby", label?.id);
+    });
+
     it("renders a labelled group with named options", () => {
       render(
         <RadioGroup

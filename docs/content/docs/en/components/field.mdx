@@ -82,7 +82,7 @@ Native `<div>` attributes and `ref` are forwarded to the field root. The child c
 
 ## Theming
 
-`Field` has no glass surface of its own; it inherits the control's material. Tune the shared `--ui-drop-shadow-label` token for the label, adjust spacing and type with `--ui-field-gap`, `--ui-field-label-size`, and `--ui-field-message-size`, and use `ui` for internal slots keyed by `data-slot`. The error message uses `text-red-700` in light themes and `ui-dark:text-red-400` in dark themes; override it with `ui.error`. A custom `error` node renders directly inside `ui.error`. Component-specific values live in `src/theme/field.ts`. See the [theming guide](/docs/en/guides/theming) for token layers and presets.
+`Field` has no glass surface of its own; it inherits the control's material. Tune the shared `--ui-drop-shadow-label` token for the label, adjust spacing and type with `--ui-field-gap`, `--ui-field-label-size`, and `--ui-field-message-size`, and use `ui` for internal slots keyed by `data-slot`. The error message uses the shared `--ui-danger` token, which follows the active theme; override it with `ui.error`. A custom `error` node renders directly inside `ui.error`. Component-specific values live in `src/theme/field.ts`. See the [theming guide](/docs/en/guides/theming) for token layers and presets.
 
 ## Related components
 

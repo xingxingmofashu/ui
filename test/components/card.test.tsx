@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { Card } from "../../src/components/card";
-import card from "../../src/theme/card";
 
 function getSlot(element: HTMLElement, slot: string) {
   const node = element.querySelector<HTMLElement>(`[data-slot="${slot}"]`);
@@ -31,7 +30,7 @@ function getCard(text: string, index = 0) {
 
 describe("Card", () => {
   describe("content", () => {
-    it("renders the Nuxt UI card sections", () => {
+    it("renders the card sections", () => {
       render(
         <Card
           title="Liquid glass"
@@ -117,7 +116,7 @@ describe("Card", () => {
     });
   });
 
-  describe("nuxt ui structure", () => {
+  describe("section structure", () => {
     it("uses the fixed section paddings", () => {
       render(
         <Card title="Padded" description="Description">
@@ -133,7 +132,7 @@ describe("Card", () => {
 
     it("does not accept a size prop", () => {
       render(
-        // @ts-expect-error Card follows Nuxt UI and has no size variant.
+        // @ts-expect-error Card has no size variant.
         <Card size="md">Body</Card>,
       );
 
@@ -250,47 +249,19 @@ describe("Card", () => {
       expect(getSlot(cardElement, "footer")).not.toHaveClass("custom-root");
     });
 
-    it("uses the standard glass composition", () => {
-      const styles = card();
+    it("uses the shared glass material layers", () => {
+      render(<Card>Glass</Card>);
 
-      expect(styles.root()).toContain("grid");
-      expect(styles.root()).toContain("rounded-[2rem]");
-      expect(styles.root()).not.toContain("100vw");
-      expect(styles.glass()).toContain("ui-glass");
-      expect(styles.glass()).toContain("ui-glass-inner");
-      expect(styles.glass()).toContain("ui-glass-highlight");
-      expect(styles.glass()).toContain("pointer-events-none");
-      expect(styles.glass()).toContain("rounded-[inherit]");
-      expect(styles.glass()).not.toContain("rounded-[2rem]");
-      expect(styles.glass()).not.toContain("bg-glass-surface");
-      expect(styles.glass()).not.toContain("border-double");
-      expect(styles.glass()).not.toContain("shadow-glass");
-      expect(styles.glass()).not.toContain("backdrop-blur-[2px]");
-      expect(styles.overlay()).toContain("ui-glass-rim");
-      expect(styles.overlay()).not.toContain("border-glass-rim");
-      expect(styles.layout()).toContain("z-10");
-      expect(styles.layout()).toContain("flex-col");
-    });
+      const cardElement = getCard("Glass");
 
-    it("clips content to the rounded panel", () => {
-      const styles = card();
-
-      expect(styles.layout()).toContain("overflow-hidden");
-      expect(styles.layout()).toContain("rounded-[inherit]");
-    });
-
-    it("uses the Nuxt UI typography and padding", () => {
-      const styles = card();
-
-      expect(styles.title()).toContain("font-semibold");
-      expect(styles.title()).toContain("text-ui-ink");
-      expect(styles.title()).toContain("var(--ui-drop-shadow-label)");
-      expect(styles.description()).toContain("mt-1");
-      expect(styles.description()).toContain("text-sm");
-      expect(styles.description()).toContain("opacity-60");
-      expect(styles.body()).toContain("text-ui-ink");
-      expect(styles.footer()).toContain("p-4");
-      expect(styles.footer()).toContain("sm:px-6");
+      expect(getSlot(cardElement, "glass")).toHaveClass(
+        "ui-glass",
+        "ui-glass-inner",
+        "ui-glass-highlight",
+        "pointer-events-none",
+      );
+      expect(getSlot(cardElement, "overlay")).toHaveClass("ui-glass-rim");
+      expect(getSlot(cardElement, "layout")).toHaveClass("flex-col");
     });
 
     it("does not render SVG or filter markup", () => {

@@ -20,16 +20,18 @@ Starter 固定了一个已发布的组件包版本。克隆后需要新版本时
 
 关键文件：
 
-- `src/index.css` 导入 Tailwind CSS、组件样式与玻璃预设样式，并绘制页面背景。
-- `src/App.tsx` 包含 Hero 文案、特性卡片、行动按钮与页脚。
-- `src/hero-preview.tsx` 包含可交互的预览卡片。它的材质切换使用
-  `GlassPresetScope`，因此只影响该卡片；如果需要全局且持久化的预设，请用
-  `GlassPresetProvider` 包裹应用。
+- `src/index.css` 导入 Tailwind CSS、组件样式与玻璃预设样式。
+- `src/App.tsx` 包含 Hero 文案、特性卡片、顶部的玻璃预设切换、行动按钮与页脚。
+- `src/hero-preview.tsx` 包含可交互的预览卡片，使用 `Tabs`、`Switch`、
+  `Progress` 与 `Button`，并通过 `useToast` 添加通知。
+- `src/main.tsx` 用 `ToastProvider` 与 `GlassPresetProvider` 包裹应用，共享
+  Toast 堆栈与持久化的全局玻璃预设。
 - `src/use-theme.ts` 负责持久化明暗主题。
+- `index.html` 包含元数据以及无闪烁的明暗主题与玻璃预设脚本。
 - `vite.config.ts` 包含 Tailwind 与 React 插件。
 
-预览卡片使用了 `Tabs`、`Switch`、`Progress`、`ToggleGroup`、`Button` 与 `Toast`。
-可以按产品需要替换其中的内容。
+如果只希望某个区块使用独立的预设而不改变全局预设，请使用
+`GlassPresetScope`。可以按产品需要替换预览中的内容。
 
 ## Next.js App Router
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { useLabelableId } from "@base-ui/react/internals/labelable-provider";
 import { Radio as UIRadio } from "@base-ui/react/radio";
 import { RadioGroup as UIRadioGroup } from "@base-ui/react/radio-group";
 import { cn, type ClassValue } from "cn";
@@ -9,11 +8,14 @@ import { type VariantProps } from "tailwind-variants";
 
 import { useAria } from "../composables/use-aria";
 import { useFieldset } from "../composables/use-fieldset";
+import { useGroupControl } from "../composables/use-group-control";
 import { type ComponentConfig } from "../internal/tv";
 import theme from "../theme/radio-group";
 import { mergeUI } from "../utils/ui";
 
 type RadioGroup = ComponentConfig<typeof theme>;
+
+const itemStyles = theme();
 
 /** One option managed by the radio group. */
 type RadioGroupItemProps<Value = any> = Omit<
@@ -89,11 +91,9 @@ function RadioGroup<Value>({
   });
 
   // Match Base UI's CheckboxGroup: the group is the field's control and takes
-  // its name from `aria-labelledby`, so `Field.Label` must not point `htmlFor`
-  // at one arbitrary radio inside the group. Base UI does not expose this hook
-  // publicly, so keep `@base-ui/react` pinned and re-check this workaround when
-  // upgrading it.
-  useLabelableId({ id: null });
+  // its name from `aria-labelledby`. Tell the wrapper Field to drop `htmlFor`
+  // so its label does not point at one arbitrary radio inside the group.
+  useGroupControl();
 
   return (
     <UIRadioGroup
@@ -154,7 +154,6 @@ function RadioGroupItem<Value>({
   "aria-describedby": ariaDescribedBy,
   ...props
 }: RadioGroupItemProps<Value>) {
-  const styles = theme();
   const { controlProps, descriptionProps, labelProps } = useAria({
     description,
     label,
@@ -168,18 +167,18 @@ function RadioGroupItem<Value>({
       {...props}
       {...controlProps}
       data-slot="item"
-      className={cn(styles.item(), ui?.item, className)}
+      className={cn(itemStyles.item(), ui?.item, className)}
     >
-      <span data-slot="box" className={cn(styles.box(), ui?.box)}>
+      <span data-slot="box" className={cn(itemStyles.box(), ui?.box)}>
         <span
           aria-hidden="true"
           data-slot="glass"
-          className={cn(styles.glass(), ui?.glass)}
+          className={cn(itemStyles.glass(), ui?.glass)}
         >
           <span
             aria-hidden="true"
             data-slot="overlay"
-            className={cn(styles.overlay(), ui?.overlay)}
+            className={cn(itemStyles.overlay(), ui?.overlay)}
           />
         </span>
 
@@ -187,19 +186,22 @@ function RadioGroupItem<Value>({
           keepMounted
           aria-hidden="true"
           data-slot="indicator"
-          className={cn(styles.indicator(), ui?.indicator)}
+          className={cn(itemStyles.indicator(), ui?.indicator)}
         >
-          <span data-slot="dot" className={cn(styles.dot(), ui?.dot)} />
+          <span data-slot="dot" className={cn(itemStyles.dot(), ui?.dot)} />
         </UIRadio.Indicator>
       </span>
 
       {label || description ? (
-        <span data-slot="wrapper" className={cn(styles.wrapper(), ui?.wrapper)}>
+        <span
+          data-slot="wrapper"
+          className={cn(itemStyles.wrapper(), ui?.wrapper)}
+        >
           {label ? (
             <span
               {...labelProps}
               data-slot="item-label"
-              className={cn(styles.itemLabel(), ui?.itemLabel)}
+              className={cn(itemStyles.itemLabel(), ui?.itemLabel)}
             >
               {label}
             </span>
@@ -209,7 +211,10 @@ function RadioGroupItem<Value>({
             <span
               {...descriptionProps}
               data-slot="item-description"
-              className={cn(styles.itemDescription(), ui?.itemDescription)}
+              className={cn(
+                itemStyles.itemDescription(),
+                ui?.itemDescription,
+              )}
             >
               {description}
             </span>

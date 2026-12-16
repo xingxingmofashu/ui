@@ -101,6 +101,7 @@ describe("ScrollArea", () => {
       const content = getSlot(root, "content");
 
       expect(root).toHaveAttribute("role", "presentation");
+      expect(viewport).toHaveAttribute("role", "region");
       expect(viewport).toHaveClass("base-ui-disable-scrollbar");
       expect(viewport.style.overflow).toBe("scroll");
       expect(viewport).toHaveAttribute("tabindex", "-1");
@@ -227,9 +228,23 @@ describe("ScrollArea", () => {
       expect(root).not.toHaveAttribute("aria-label");
       expect(root).not.toHaveAttribute("aria-labelledby");
       expect(root).not.toHaveAttribute("aria-describedby");
+      expect(viewport).toHaveAttribute("role", "region");
       expect(viewport).toHaveAttribute("aria-label", "Release notes");
       expect(viewport).toHaveAttribute("aria-labelledby", "notes-label");
       expect(viewport).toHaveAttribute("aria-describedby", "notes-hint");
+    });
+
+    it("lets consumers override the viewport role", () => {
+      const { container } = render(
+        <ScrollArea role="group" aria-label="Release notes">
+          Body
+        </ScrollArea>,
+      );
+
+      const viewport = getSlot(container, "viewport");
+
+      expect(viewport).toHaveAttribute("role", "group");
+      expect(viewport).toHaveAttribute("aria-label", "Release notes");
     });
   });
 

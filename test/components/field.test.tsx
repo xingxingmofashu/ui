@@ -365,11 +365,11 @@ describe("Field", () => {
       ]);
     });
 
-    it("colors error messages red", () => {
+    it("colors error messages with the active color scheme", () => {
       const styles = theme();
 
-      expect(styles.error()).toContain("text-red-700");
-      expect(styles.error()).toContain("ui-dark:text-red-400");
+      expect(styles.error()).toContain("text-ui-danger");
+      expect(styles.error()).not.toContain("light-dark(");
     });
 
     it("fades the label, error, and description when the field is disabled", () => {

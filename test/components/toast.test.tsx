@@ -214,7 +214,7 @@ describe("Toast", () => {
       });
     });
 
-    it("renders a custom close slot", async () => {
+    it("keeps close behavior on a custom close element", async () => {
       const user = userEvent.setup();
 
       renderToast(
@@ -231,11 +231,77 @@ describe("Toast", () => {
       await user.click(screen.getByRole("button", { name: "Notify" }));
 
       const toast = await findToast();
+      const viewport = getSlot(document.body, "viewport");
 
-      expect(toast.querySelector('[data-slot="close"]')).toBeNull();
+      await user.hover(viewport);
+
+      const close = getSlot(toast, "close");
+
+      expect(close.tagName).toBe("BUTTON");
+      expect(close).toHaveAttribute("aria-label", "Fermer");
       expect(
         within(toast).getByRole("button", { name: "Fermer" }),
-      ).toBeInTheDocument();
+      ).toBe(close);
+
+      await user.click(close);
+
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
+    });
+
+    it("merges consumer classes over the default close recipe", async () => {
+      const user = userEvent.setup();
+
+      renderToast(
+        { title: "Changes saved" },
+        {
+          close: (
+            <button
+              type="button"
+              aria-label="Fermer"
+              className="size-6 text-red-500 custom-close"
+            >
+              ×
+            </button>
+          ),
+        },
+      );
+
+      await user.click(screen.getByRole("button", { name: "Notify" }));
+
+      const toast = await findToast();
+
+      await user.hover(getSlot(document.body, "viewport"));
+
+      const close = getSlot(toast, "close");
+
+      expect(close).toHaveClass("size-6", "text-red-500", "custom-close");
+      expect(close).not.toHaveClass("size-7", "text-ui-ink");
+    });
+
+    it("renders custom close content inside the close button", async () => {
+      const user = userEvent.setup();
+
+      renderToast({ title: "Changes saved" }, { close: "Dismiss" });
+
+      await user.click(screen.getByRole("button", { name: "Notify" }));
+
+      const toast = await findToast();
+      const viewport = getSlot(document.body, "viewport");
+
+      await user.hover(viewport);
+
+      const close = getSlot(toast, "close");
+
+      expect(close.tagName).toBe("BUTTON");
+      expect(close).toHaveTextContent("Dismiss");
+
+      await user.click(close);
+
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
     });
   });
 

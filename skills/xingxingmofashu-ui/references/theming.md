@@ -37,7 +37,7 @@ variant shown in [Installation](installation.md).
 Runtime tokens change with the theme:
 
 - `--ui-ink` and `--ui-ink-active`
-- `--ui-surface`
+- `--ui-surface` and `--ui-danger`
 - `--ui-glass-surface` and `--ui-glass-overlay-surface`
 - `--ui-glass-border`, `--ui-glass-highlight`, `--ui-glass-rim`
 - `--ui-glass-focus`, `--ui-glass-inner-border`

@@ -11,6 +11,8 @@ import { mergeUI } from "../utils/ui";
 
 type Tabs = ComponentConfig<typeof theme>;
 
+const itemStyles = theme();
+
 /** One tab and its related panel. */
 type TabsItemProps = Omit<
   UITabs.Tab.Props,
@@ -163,26 +165,27 @@ function TabsItem({
   icon,
   ...props
 }: TabsTabProps) {
-  const styles = theme();
-
   return (
     <UITabs.Tab
       {...props}
       data-slot="tab"
-      className={cn(styles.tab(), ui?.tab, className)}
+      className={cn(itemStyles.tab(), ui?.tab, className)}
     >
       {icon ? (
         <span
           aria-hidden="true"
           data-slot="icon"
-          className={cn(styles.icon(), ui?.icon)}
+          className={cn(itemStyles.icon(), ui?.icon)}
         >
           {icon}
         </span>
       ) : null}
 
       {label !== undefined && label !== null ? (
-        <span data-slot="label" className={cn(styles.label(), ui?.label)}>
+        <span
+          data-slot="label"
+          className={cn(itemStyles.label(), ui?.label)}
+        >
           {label}
         </span>
       ) : null}

@@ -13,6 +13,8 @@ import { PlusIcon } from "./icons/plus";
 
 type Accordion = ComponentConfig<typeof theme>;
 
+const itemStyles = theme();
+
 /** One panel managed by the accordion. */
 type AccordionItemProps = Omit<
   UIAccordion.Item.Props,
@@ -114,8 +116,6 @@ function AccordionItem({
   ref,
   ...props
 }: AccordionItemProps) {
-  const styles = theme();
-
   return (
     <UIAccordion.Item
       {...props}
@@ -123,17 +123,20 @@ function AccordionItem({
       value={value}
       style={style}
       data-slot="item"
-      className={cn(styles.item(), ui?.item, className)}
+      className={cn(itemStyles.item(), ui?.item, className)}
     >
       <UIAccordion.Header
         data-slot="header"
-        className={cn(styles.header(), ui?.header)}
+        className={cn(itemStyles.header(), ui?.header)}
       >
         <UIAccordion.Trigger
           data-slot="trigger"
-          className={cn(styles.trigger(), ui?.trigger)}
+          className={cn(itemStyles.trigger(), ui?.trigger)}
         >
-          <span data-slot="title" className={cn(styles.title(), ui?.title)}>
+          <span
+            data-slot="title"
+            className={cn(itemStyles.title(), ui?.title)}
+          >
             {title}
           </span>
 
@@ -141,12 +144,15 @@ function AccordionItem({
             <span
               aria-hidden="true"
               data-slot="indicator"
-              className={cn(styles.indicator(), ui?.indicator)}
+              className={cn(itemStyles.indicator(), ui?.indicator)}
             >
               {indicator === undefined ? (
                 <PlusIcon
                   data-slot="indicator-icon"
-                  className={cn(styles.indicatorIcon(), ui?.indicatorIcon)}
+                  className={cn(
+                    itemStyles.indicatorIcon(),
+                    ui?.indicatorIcon,
+                  )}
                 />
               ) : (
                 indicator
@@ -158,11 +164,11 @@ function AccordionItem({
 
       <UIAccordion.Panel
         data-slot="panel"
-        className={cn(styles.panel(), ui?.panel)}
+        className={cn(itemStyles.panel(), ui?.panel)}
       >
         <div
           data-slot="panel-content"
-          className={cn(styles.panelContent(), ui?.panelContent)}
+          className={cn(itemStyles.panelContent(), ui?.panelContent)}
         >
           {content}
         </div>

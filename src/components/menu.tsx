@@ -10,6 +10,8 @@ import { mergeUI } from "../utils/ui";
 
 type Menu = ComponentConfig<typeof theme>;
 
+const styles = theme();
+
 /** One action item in the menu. */
 type MenuItemProps = Omit<
   UIMenu.Item.Props,
@@ -114,8 +116,6 @@ function Menu({
   ui,
   ...props
 }: MenuProps) {
-  const styles = theme();
-
   return (
     <UIMenu.Root {...props}>
       <UIMenu.Trigger render={trigger} />
@@ -197,8 +197,6 @@ function MenuActionItem({
   type: _type,
   ...props
 }: MenuItemProps) {
-  const styles = theme();
-
   return (
     <UIMenu.Item
       {...props}
@@ -244,8 +242,6 @@ function MenuGroup({
   type: _type,
   ...props
 }: MenuGroupProps) {
-  const styles = theme();
-
   return (
     <UIMenu.Group
       {...props}
@@ -276,8 +272,6 @@ function MenuSeparator({
   type: _type,
   ...props
 }: MenuSeparatorProps) {
-  const styles = theme();
-
   return (
     <UIMenu.Separator
       {...props}

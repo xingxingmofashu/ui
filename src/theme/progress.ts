@@ -16,7 +16,7 @@ export default tv({
       "[filter:var(--ui-drop-shadow-label)]",
     ],
     value: [
-      "ms-auto shrink-0 font-mono tabular-nums text-ui-ink opacity-60",
+      "ms-auto shrink-0 font-mono tabular-nums text-ui-ink opacity-70",
       "text-[length:calc(var(--ui-progress-font-size)*0.875)]",
     ],
     track: [
@@ -36,7 +36,7 @@ export default tv({
       "motion-reduce:transition-none motion-reduce:data-[indeterminate]:[animation:none]",
     ],
     description: [
-      "min-w-0 leading-relaxed text-ui-ink opacity-60",
+      "min-w-0 leading-relaxed text-ui-ink opacity-70",
       "text-[length:var(--ui-progress-font-size)]",
     ],
   },

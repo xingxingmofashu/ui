@@ -22,16 +22,21 @@ The starter pins a released package version. After cloning, bump
 Useful files:
 
 - `src/index.css` imports Tailwind CSS, the package stylesheet, and the glass
-  preset stylesheet, then draws the page canvas.
-- `src/App.tsx` contains the hero copy, feature cards, CTA, and footer.
-- `src/hero-preview.tsx` contains the interactive preview card. Its material
-  switch uses `GlassPresetScope`, so it only affects that card. Wrap the app in
-  `GlassPresetProvider` when you want a global, persisted preset.
+  preset stylesheet.
+- `src/App.tsx` contains the hero copy, feature cards, the header glass preset
+  switch, CTA, and footer.
+- `src/hero-preview.tsx` contains the interactive preview card built with
+  `Tabs`, `Switch`, `Progress`, and `Button`, and adds a toast through
+  `useToast`.
+- `src/main.tsx` wraps the app in `ToastProvider` and `GlassPresetProvider` so
+  the toast stack and the persisted global glass preset are shared.
 - `src/use-theme.ts` persists the light/dark preference.
+- `index.html` contains the metadata and the no-flash theme and glass preset scripts.
 - `vite.config.ts` contains the Tailwind and React plugins.
 
-The preview uses `Tabs`, `Switch`, `Progress`, `ToggleGroup`, `Button`, and
-`Toast`. Replace its content with the components your product needs.
+Use `GlassPresetScope` when a section needs its own preset without changing the
+global one. Replace the preview content with the components your product
+needs.
 
 ## Next.js App Router
 

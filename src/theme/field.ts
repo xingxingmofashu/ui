@@ -14,7 +14,7 @@ export default tv({
     ],
     error: [
       "min-w-0 font-medium leading-relaxed",
-      "text-red-700 ui-dark:text-red-400",
+      "text-ui-danger",
       "text-[length:var(--ui-field-message-size)]",
       "transition-opacity duration-150 ease-out",
       "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
@@ -22,7 +22,7 @@ export default tv({
       "group-data-[disabled]/field:opacity-60",
     ],
     description: [
-      "text-ui-ink opacity-60 leading-relaxed",
+      "text-ui-ink opacity-70 leading-relaxed",
       "text-[length:var(--ui-field-message-size)]",
       "group-data-[disabled]/field:opacity-50",
     ],

@@ -33,7 +33,7 @@ export default tv({
     ],
     input: [
       "relative z-[1] h-full min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-ui-ink",
-      "placeholder:text-ui-ink/40",
+      "placeholder:text-ui-ink/65",
       "outline-none focus:outline-none",
       "disabled:cursor-not-allowed",
       "[&::-webkit-search-cancel-button]:appearance-none",

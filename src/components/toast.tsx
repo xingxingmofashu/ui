@@ -164,7 +164,25 @@ function Toast({
                   className={cn(styles.action(), ui?.action)}
                 />
                 {close ? (
-                  close
+                  React.isValidElement<{ className?: ClassValue }>(close) ? (
+                    <UIToast.Close
+                      data-slot="close"
+                      render={React.cloneElement(close, {
+                        className: cn(
+                          styles.close(),
+                          close.props.className,
+                          ui?.close,
+                        ),
+                      })}
+                    />
+                  ) : (
+                    <UIToast.Close
+                      data-slot="close"
+                      className={cn(styles.close(), ui?.close)}
+                    >
+                      {close}
+                    </UIToast.Close>
+                  )
                 ) : (
                   <UIToast.Close
                     data-slot="close"

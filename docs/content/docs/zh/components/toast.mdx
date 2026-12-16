@@ -61,7 +61,7 @@ description: "一个 React 通知堆栈，采用 Liquid Glass 风格，支持操
 
 viewport 是实时区域。高优先级通知使用 `alertdialog` 角色，其余使用 `dialog` 角色；标题与描述通过 `aria-labelledby` 与 `aria-describedby` 关联。
 
-通知堆栈支持 F6 进入焦点与滑动关闭，viewport 被悬停或聚焦时计时器会暂停。替换默认关闭按钮时，请为自定义 `close` 控件提供可访问名称。播报规范见[可访问性指南](/docs/zh/guides/accessibility)。
+通知堆栈支持 F6 进入焦点与滑动关闭，viewport 被悬停或聚焦时计时器会暂停。替换默认关闭按钮时，请为自定义 `close` 控件提供可访问名称；自定义内容仍会关闭 Toast。播报规范见[可访问性指南](/docs/zh/guides/accessibility)。
 
 ## API 参考
 
@@ -79,7 +79,7 @@ viewport 是实时区域。高优先级通知使用 `alertdialog` 角色，其�
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `position` | `"top-left" \| "top-right" \| "bottom-left" \| "bottom-right"` | `"bottom-right"` | 通知栈固定的角落。 |
-| `close` | `ReactNode` | 内置关闭按钮 | 替换默认关闭按钮的自定义内容。 |
+| `close` | `ReactNode` | 内置关闭按钮 | 渲染在关闭控件内部的自定义内容，会保留关闭行为。 |
 | `className` | `ClassValue` | — | 合并到每条 Toast 的 Tailwind 类名。 |
 | `style` | `CSSProperties` | — | 内联样式，合并到与 `className` 相同的元素。 |
 | `ui` | `{ viewport?: ClassValue; root?: ClassValue; glass?: ClassValue; overlay?: ClassValue; content?: ClassValue; icon?: ClassValue; text?: ClassValue; title?: ClassValue; description?: ClassValue; actions?: ClassValue; action?: ClassValue; close?: ClassValue }` | — | 按 `data-slot` 组织的内部槽位类名。 |

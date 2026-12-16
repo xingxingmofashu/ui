@@ -184,7 +184,7 @@ type ShippingMethod = {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `any` | — | Value submitted and passed to `onValueChange`. Any type is accepted. Required. |
+| `value` | `Value` | — | Value submitted and passed to `onValueChange`. Matches the `Select` value type. Required. |
 | `label` | `ReactNode` | — | Visible content inside the option and trigger. Required. |
 | `textValue` | `string` | — | Plain-text label used for keyboard typeahead. Defaults to a string label. |
 | `disabled` | `boolean` | `false` | Disables the option. |

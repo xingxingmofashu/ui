@@ -2,6 +2,7 @@
 
 import { ScrollArea as UIScrollArea } from "@base-ui/react/scroll-area";
 import { cn, type ClassValue } from "cn";
+import * as React from "react";
 
 import { type ComponentConfig } from "../internal/tv";
 import theme from "../theme/scroll-area";
@@ -13,12 +14,17 @@ type ScrollArea = ComponentConfig<typeof theme>;
 
 type ScrollAreaProps = Omit<
   UIScrollArea.Root.Props,
-  "children" | "className" | "style"
+  "children" | "className" | "role" | "style"
 > & {
   /** Scrollable content rendered inside the viewport. */
   children?: React.ReactNode;
   /** Scrollbar axes to render. Defaults to `"vertical"`. */
   orientation?: ScrollAreaOrientation;
+  /**
+   * Accessible role for the scrollable viewport. Defaults to `"region"` so
+   * `aria-label` and `aria-labelledby` name the scroll area.
+   */
+  role?: React.AriaRole;
   /** Tailwind classes merged into the root. */
   className?: ClassValue;
   /** Inline styles merged into the same element as `className`. */
@@ -41,6 +47,7 @@ function ScrollArea({
   className,
   ui,
   orientation = "vertical",
+  role = "region",
   ...props
 }: ScrollAreaProps) {
   const styles = theme();
@@ -65,6 +72,7 @@ function ScrollArea({
       </span>
 
       <UIScrollArea.Viewport
+        role={role}
         aria-describedby={ariaDescribedBy}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}

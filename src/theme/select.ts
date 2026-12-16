@@ -29,7 +29,7 @@ export default tv({
     overlay: "ui-glass-rim",
     value: [
       "relative z-[1] min-w-0 flex-1 truncate text-left",
-      "data-[placeholder]:text-ui-ink/40",
+      "data-[placeholder]:text-ui-ink/65",
     ],
     icon: [
       "relative z-[1] inline-flex shrink-0 items-center justify-center text-ui-ink/55",
@@ -63,7 +63,7 @@ export default tv({
     ],
     group: "flex min-w-0 flex-col gap-0.5",
     groupLabel:
-      "px-2.5 pb-0.5 pt-1 text-xs font-medium text-ui-ink/55",
+      "px-2.5 pb-0.5 pt-1 text-xs font-medium text-ui-ink/70",
     item: [
       "relative flex min-h-8 cursor-default select-none items-center gap-2 rounded-xl px-2.5",
       "text-sm text-ui-ink outline-none",
