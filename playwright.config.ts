@@ -14,15 +14,23 @@ export default defineConfig({
     : [["list"], ["html", { open: "never" }]],
   use: {
     baseURL,
-    ...devices["Desktop Chrome"],
     viewport: { width: 1440, height: 900 },
-    deviceScaleFactor: 1,
     colorScheme: "light",
     locale: "en-US",
     timezoneId: "UTC",
     reducedMotion: "reduce",
     trace: "retain-on-failure",
   },
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], deviceScaleFactor: 1 },
+    },
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"], deviceScaleFactor: 1 },
+    },
+  ],
   expect: {
     timeout: 30_000,
   },
