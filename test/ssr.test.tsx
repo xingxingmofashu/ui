@@ -68,8 +68,8 @@ const cases: Array<[name: string, render: () => React.ReactElement]> = [
     "Combobox",
     () => (
       <Combobox
-        clear="Clear"
-        trigger="Open list"
+        clear={<button type="button" aria-label="Clear" />}
+        trigger={<button type="button" aria-label="Open list" />}
         label="Fruit"
         items={[{ value: "apple", label: "Apple" }]}
         defaultValue="apple"
@@ -78,7 +78,7 @@ const cases: Array<[name: string, render: () => React.ReactElement]> = [
   ],
   [
     "Collapsible",
-    () => <Collapsible trigger="Details">Body</Collapsible>,
+    () => <Collapsible trigger={<button type="button" aria-label="Details" />}>Body</Collapsible>,
   ],
   [
     "Dialog",

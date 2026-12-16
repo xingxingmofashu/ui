@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { ChevronDown, X } from "lucide-react";
+
 import { Combobox } from "@xingxingmofashu/ui";
 
 const languages = [
@@ -25,9 +27,17 @@ export default function ComboboxMultipleDemo() {
         items={languages}
         value={value}
         onValueChange={setValue}
-        clear="Clear"
-        trigger="Open list"
-        chips="Selected languages"
+        clear={
+          <button type="button" aria-label="Clear">
+            <X />
+          </button>
+        }
+        trigger={
+          <button type="button" aria-label="Open list">
+            <ChevronDown />
+          </button>
+        }
+        chips={<div aria-label="Selected languages" />}
         chipRemove={(item) => `Remove ${item.label}`}
       />
 

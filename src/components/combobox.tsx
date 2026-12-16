@@ -11,7 +11,6 @@ import { type ComponentConfig } from "../internal/tv";
 import theme from "../theme/combobox";
 
 import { CheckIcon } from "./icons/check";
-import { ChevronDownIcon } from "./icons/chevron-down";
 import { CloseIcon } from "./icons/close";
 
 type Combobox = ComponentConfig<typeof theme>;
@@ -70,12 +69,12 @@ type ComboboxProps<
     placeholder?: string;
     /** Content rendered inside the empty status when no option matches the query. */
     empty?: React.ReactNode;
-    /** Accessible name for the clear button. Required. */
-    clear: string;
-    /** Accessible name for the trigger button. Required. */
-    trigger: string;
-    /** Accessible name for the chips container when at least one item is selected. */
-    chips?: string;
+    /** Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Required. */
+    clear: React.ReactElement;
+    /** Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Required. */
+    trigger: React.ReactElement;
+    /** Element rendered as the chips container when `multiple` is true. Chips and the input are passed as its children. */
+    chips?: React.ReactElement;
     /** Accessible name for each chip remove button. Required when `multiple` is true. */
     chipRemove?: (item: ComboboxItemProps<Value>) => string;
     /** Accessible name for the input when no visible label is rendered. */
@@ -277,20 +276,10 @@ function Combobox<
                 const selected = Array.isArray(selectedValues)
                   ? selectedValues
                   : [];
-                const selectedItems = selected.map(
-                  (value) =>
-                    itemLookup.get(value) ?? {
-                      value,
-                      label: String(value),
-                    },
-                );
-
                 return (
                   <UICombobox.Chips
+                    render={chips}
                     data-slot="chips"
-                    aria-label={
-                      selectedItems.length > 0 ? chips : undefined
-                    }
                     className={cn(styles.chips(), ui?.chips)}
                   >
                     {selected.map((value) => {
@@ -338,20 +327,18 @@ function Combobox<
           )}
 
           <UICombobox.Clear
-            aria-label={clear}
+            render={clear}
             data-slot="clear"
             className={cn(styles.clear(), ui?.clear)}
           >
-            <CloseIcon />
+            {null}
           </UICombobox.Clear>
 
           <UICombobox.Trigger
-            aria-label={trigger}
+            render={trigger}
             data-slot="trigger"
             className={cn(styles.trigger(), ui?.trigger)}
-          >
-            <ChevronDownIcon />
-          </UICombobox.Trigger>
+          />
         </UICombobox.InputGroup>
 
         {description ? (

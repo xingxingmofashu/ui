@@ -63,8 +63,8 @@ function ControlledMultipleCombobox() {
           { value: "python", label: "Python" },
           { value: "rust", label: "Rust" },
         ]}
-        clear="Clear"
-        trigger="Open list"
+        clear={<button type="button" aria-label="Clear" />}
+        trigger={<button type="button" aria-label="Open list" />}
         chipRemove={(item) => `Remove ${item.label}`}
         value={value}
         onValueChange={setValue}
@@ -79,7 +79,7 @@ function ControlledCombobox() {
 
   return (
     <>
-      <Combobox clear="Clear" trigger="Open list"
+      <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
         label="Fruit"
         description="Choose the fruit for the next delivery."
         items={fruits}
@@ -96,7 +96,7 @@ describe("Combobox", () => {
   describe("accessible names", () => {
     it("associates a label and description", () => {
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           description="Choose the fruit for the next delivery."
           items={fruits}
@@ -116,7 +116,7 @@ describe("Combobox", () => {
       render(
         <>
           <span id="fruit-help">Start typing to filter.</span>
-          <Combobox clear="Clear" trigger="Open list"
+          <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
             aria-label="Fruit"
             aria-describedby="fruit-help"
             items={fruits}
@@ -133,7 +133,7 @@ describe("Combobox", () => {
       render(
         <>
           <span id="fruit-label">Fruit</span>
-          <Combobox clear="Clear" trigger="Open list" aria-labelledby="fruit-label" items={fruits} />
+          <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} aria-labelledby="fruit-label" items={fruits} />
         </>,
       );
 
@@ -148,8 +148,8 @@ describe("Combobox", () => {
           label="Fruit"
           items={fruits}
           defaultValue="apple"
-          clear="Clear fruit"
-          trigger="Show fruit options"
+          clear={<button type="button" aria-label="Clear fruit" />}
+          trigger={<button type="button" aria-label="Show fruit options" />}
         />,
       );
 
@@ -165,7 +165,7 @@ describe("Combobox", () => {
   describe("structure", () => {
     it("renders the root, label, control, glass, overlay, input, and buttons", () => {
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           description="Pick one."
           items={fruits}
@@ -188,16 +188,16 @@ describe("Combobox", () => {
       expect(input).toHaveAttribute("data-slot", "input");
       expect(getSlot(root, "clear")).toHaveAttribute("data-slot", "clear");
       expect(getSlot(root, "trigger")).toHaveAttribute("data-slot", "trigger");
-      expect(getSlot(root, "trigger").querySelector("svg")).toHaveAttribute(
-        "aria-hidden",
-        "true",
+      expect(getSlot(root, "trigger")).toHaveAttribute(
+        "aria-label",
+        "Open list",
       );
     });
 
     it("forwards refs to the root element", () => {
       const ref = createRef<HTMLDivElement>();
 
-      render(<Combobox clear="Clear" trigger="Open list" ref={ref} label="Fruit" items={fruits} />);
+      render(<Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} ref={ref} label="Fruit" items={fruits} />);
 
       expect(ref.current).toHaveAttribute("data-slot", "root");
     });
@@ -206,7 +206,7 @@ describe("Combobox", () => {
   describe("value management", () => {
     it("shows the default selected label in the input", () => {
       render(
-        <Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} defaultValue="banana" />,
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} label="Fruit" items={fruits} defaultValue="banana" />,
       );
 
       expect(
@@ -237,7 +237,7 @@ describe("Combobox", () => {
       const onValueChange = vi.fn();
 
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           items={fruits}
           onValueChange={onValueChange}
@@ -266,7 +266,7 @@ describe("Combobox", () => {
       const onValueChange = vi.fn();
 
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           items={fruits}
           defaultValue="apple"
@@ -288,7 +288,7 @@ describe("Combobox", () => {
     it("filters options as the user types", async () => {
       const user = userEvent.setup();
 
-      render(<Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} />);
+      render(<Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} label="Fruit" items={fruits} />);
 
       const input = screen.getByRole("combobox", { name: "Fruit" });
 
@@ -310,7 +310,7 @@ describe("Combobox", () => {
       const user = userEvent.setup();
 
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           items={fruits}
           empty="No matching fruit."
@@ -333,8 +333,8 @@ describe("Combobox", () => {
         <Combobox
           label="Fruit"
           items={fruits}
-          clear="Clear"
-          trigger="Open list"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
         />,
       );
 
@@ -349,7 +349,7 @@ describe("Combobox", () => {
     it("renders grouped items and filters them", async () => {
       const user = userEvent.setup();
 
-      render(<Combobox clear="Clear" trigger="Open list" label="Produce" items={grouped} />);
+      render(<Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} label="Produce" items={grouped} />);
 
       const input = screen.getByRole("combobox", { name: "Produce" });
 
@@ -370,7 +370,7 @@ describe("Combobox", () => {
       const onValueChange = vi.fn();
 
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           items={fruits}
           onValueChange={onValueChange}
@@ -393,7 +393,7 @@ describe("Combobox", () => {
     it("submits the selected value through a named form field", () => {
       render(
         <form data-testid="form">
-          <Combobox clear="Clear" trigger="Open list"
+          <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
             label="Fruit"
             items={fruits}
             defaultValue="banana"
@@ -411,7 +411,7 @@ describe("Combobox", () => {
       const user = userEvent.setup();
 
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           items={[
             ...fruits,
@@ -449,9 +449,9 @@ describe("Combobox", () => {
           multiple
           label="Languages"
           items={languages}
-          clear="Clear"
-          trigger="Open list"
-          chips="Selected languages"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
+          chips={<div aria-label="Selected languages" />}
           chipRemove={(item) => `Remove ${item.label}`}
           placeholder="Search languages..."
           defaultValue={["typescript"]}
@@ -488,8 +488,8 @@ describe("Combobox", () => {
           multiple
           label="Languages"
           items={languages}
-          clear="Clear"
-          trigger="Open list"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
           chipRemove={(item) => `Remove ${item.label}`}
           onValueChange={onValueChange}
         />,
@@ -549,8 +549,8 @@ describe("Combobox", () => {
           multiple
           label="Languages"
           items={languages}
-          clear="Clear"
-          trigger="Open list"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
           chipRemove={(item) => `Remove ${item.label}`}
           defaultValue={["typescript", "python"]}
           onValueChange={onValueChange}
@@ -572,8 +572,8 @@ describe("Combobox", () => {
           multiple
           label="Languages"
           items={languages}
-          clear="Clear"
-          trigger="Open list"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
           chipRemove={(item) => `Remove ${item.label}`}
           defaultValue={["typescript"]}
         />,
@@ -602,8 +602,8 @@ describe("Combobox", () => {
       render(
         <Combobox
           label="Produce"
-          clear="Clear"
-          trigger="Open list"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
           items={[
             { value: "apple", label: "Apple" },
             {
@@ -634,8 +634,8 @@ describe("Combobox", () => {
           multiple
           label="Languages"
           items={languages}
-          clear="Clear"
-          trigger="Open list"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
           chipRemove={(item) => `Remove ${item.label}`}
           placeholder="Search languages..."
         />,
@@ -652,8 +652,8 @@ describe("Combobox", () => {
           multiple
           label="Languages"
           items={languages}
-          clear="Clear"
-          trigger="Open list"
+          clear={<button type="button" aria-label="Clear" />}
+          trigger={<button type="button" aria-label="Open list" />}
           chipRemove={(item) => `Remove ${item.label}`}
           value={["unknown"]}
           onValueChange={() => {}}
@@ -667,7 +667,7 @@ describe("Combobox", () => {
   describe("disabled and read-only states", () => {
     it("disables the input and buttons", () => {
       render(
-        <Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} disabled defaultValue="apple" />,
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} label="Fruit" items={fruits} disabled defaultValue="apple" />,
       );
 
       const input = screen.getByRole("combobox", { name: "Fruit" });
@@ -680,7 +680,7 @@ describe("Combobox", () => {
     it("disables through Fieldset", () => {
       render(
         <Fieldset legend="Delivery" disabled>
-          <Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} />
+          <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} label="Fruit" items={fruits} />
         </Fieldset>,
       );
 
@@ -694,7 +694,7 @@ describe("Combobox", () => {
       const user = userEvent.setup();
 
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           items={fruits}
           readOnly
@@ -710,7 +710,7 @@ describe("Combobox", () => {
     });
 
     it("supports required", () => {
-      render(<Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} required />);
+      render(<Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} label="Fruit" items={fruits} required />);
 
       expect(
         screen.getByRole("combobox", { name: "Fruit" }),
@@ -726,7 +726,7 @@ describe("Combobox", () => {
       ["lg", "text-sm", "[--ui-combobox-height:40px]"],
       ["xl", "text-base", "[--ui-combobox-height:44px]"],
     ] as const)("applies the %s size", (size, textClass, heightClass) => {
-      render(<Combobox clear="Clear" trigger="Open list" label="Fruit" items={fruits} size={size} />);
+      render(<Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />} label="Fruit" items={fruits} size={size} />);
 
       const input = screen.getByRole("combobox", { name: "Fruit" });
       const root = getRoot(input);
@@ -749,7 +749,7 @@ describe("Combobox", () => {
       };
 
       render(
-        <Combobox clear="Clear" trigger="Open list"
+        <Combobox clear={<button type="button" aria-label="Clear" />} trigger={<button type="button" aria-label="Open list" />}
           label="Fruit"
           description="Pick one."
           items={fruits}

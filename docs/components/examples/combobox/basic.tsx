@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { ChevronDown, X } from "lucide-react";
+
 import { Combobox } from "@xingxingmofashu/ui";
 
 const fruits = [
@@ -18,8 +20,16 @@ export default function ComboboxBasicDemo() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
       <Combobox
-        clear="Clear"
-        trigger="Open list"
+        clear={
+          <button type="button" aria-label="Clear">
+            <X />
+          </button>
+        }
+        trigger={
+          <button type="button" aria-label="Open list">
+            <ChevronDown />
+          </button>
+        }
         label="Fruit"
         description="Search and choose the fruit for the next delivery."
         placeholder="Search fruit..."

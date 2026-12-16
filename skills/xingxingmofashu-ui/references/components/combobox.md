@@ -1,12 +1,14 @@
 # Combobox
 
-`Combobox` renders an editable input paired with a filtered list of options on one glass control. Use it for searchable single selections when the option list is long or users know what they are looking for; pass `items` to define the options and receive the chosen primitive value through `onValueChange`.
+`Combobox` renders an editable input paired with a filtered list of options on one glass control. Use it for searchable single or multiple selections when the option list is long or users know what they are looking for; pass `items` to define the options and receive the chosen primitive value through `onValueChange`.
+
+Filtering, keyboard navigation, selection, and form submission are handled across the input and popup. The clear button, trigger, and chips container accept your own React elements, which Base UI merges with its behavior.
 
 > This reference mirrors the English documentation for convenience. If it disagrees with the installed package types or the canonical docs, trust the installed package and the canonical docs.
 
 ## When to use
 
-Use for a searchable single selection with free-text filtering. Use Select for fixed option lists without filtering, Input for free-form text, and Field to add validation messaging.
+Use for a searchable single or multiple selection with free-text filtering. Use Select for fixed option lists without filtering, Input for free-form text, and Field to add validation messaging.
 
 Canonical: [Combobox documentation](https://xingxingmofashu.github.io/ui/docs/en/components/combobox)
 
@@ -22,16 +24,16 @@ Deep import:
 import { Combobox } from "@xingxingmofashu/ui/components/combobox";
 ```
 
-## Basic usage
-
 ## Multiple selection
 
-Set `multiple` to allow selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays, and selected options render as removable chips inside the input group. Pass `chips` for the chips container's accessible name, and the required `chipRemove` callback for each chip's remove button.
+Set `multiple` to allow selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays, and selected options render as removable chips inside the input group. Pass a custom `chips` element, such as a `<div>` with an `aria-label`, to customize the chips container; the required `chipRemove` callback names each chip's remove button.
 
 ```tsx
 "use client";
 
 import { useState } from "react";
+
+import { ChevronDown, X } from "lucide-react";
 
 import { Combobox } from "@xingxingmofashu/ui";
 
@@ -51,9 +53,17 @@ export default function ComboboxMultipleDemo() {
       items={languages}
       value={value}
       onValueChange={setValue}
-      clear="Clear"
-      trigger="Open list"
-      chips="Selected languages"
+      clear={
+        <button type="button" aria-label="Clear">
+          <X />
+        </button>
+      }
+      trigger={
+        <button type="button" aria-label="Open list">
+          <ChevronDown />
+        </button>
+      }
+      chips={<div aria-label="Selected languages" />}
       chipRemove={(item) => `Remove ${item.label}`}
     />
   );
@@ -66,6 +76,8 @@ export default function ComboboxMultipleDemo() {
 "use client";
 
 import { useState } from "react";
+
+import { ChevronDown, X } from "lucide-react";
 
 import { Combobox } from "@xingxingmofashu/ui";
 
@@ -89,8 +101,16 @@ export default function ComboboxBasicDemo() {
         items={fruits}
         value={value}
         onValueChange={setValue}
-        clear="Clear"
-        trigger="Open list"
+        clear={
+          <button type="button" aria-label="Clear">
+            <X />
+          </button>
+        }
+        trigger={
+          <button type="button" aria-label="Open list">
+            <ChevronDown />
+          </button>
+        }
       />
 
       <p aria-live="polite" className="text-sm text-ui-ink/70">
@@ -100,6 +120,8 @@ export default function ComboboxBasicDemo() {
   );
 }
 ```
+
+`clear` and `trigger` accept your own button elements; Base UI merges its clear and trigger behavior into them and the wrapper merges the slot styles. `chips` accepts a custom element for the chips container in `multiple` mode. Always provide an accessible name on these elements.
 
 ## API reference
 
@@ -112,10 +134,10 @@ export default function ComboboxBasicDemo() {
 | `description` | `ReactNode` | — | Supporting text under the control, linked with `aria-describedby`. |
 | `placeholder` | `string` | — | Text shown in the input when no value is selected. |
 | `empty` | `ReactNode` | — | Optional message shown when no option matches the current query. |
-| `clear` | `string` | — | Accessible name for the clear button. Required. |
-| `trigger` | `string` | — | Accessible name for the trigger button. Required. |
+| `clear` | `ReactElement` | — | Element rendered as the clear button. Must be a button that forwards props and refs and provides an accessible name. Required. |
+| `trigger` | `ReactElement` | — | Element rendered as the trigger button. Must be a button that forwards props and refs and provides an accessible name. Required. |
 | `multiple` | `boolean` | `false` | Allows selecting several options. `value`, `defaultValue`, and `onValueChange` then use arrays. |
-| `chips` | `string` | — | Accessible name for the chips container when at least one option is selected. |
+| `chips` | `ReactElement` | — | Element rendered as the chips container when `multiple` is true. Chips and the input are passed as its children. |
 | `chipRemove` | `(item: ComboboxItemProps<Value>) => string` | — | Accessible name for each chip remove button. Required when `multiple` is true. |
 | `value` | `Value \| readonly Value[] \| null` | — | Controlled selected value. Use `readonly Value[]` when `multiple` is true. |
 | `defaultValue` | `Value \| readonly Value[] \| null` | — | Initial selected value when uncontrolled. Use `readonly Value[]` when `multiple` is true. |
@@ -194,15 +216,15 @@ export default function ComboboxBasicDemo() {
 
 `Combobox` renders a label linked to the input when `label` is provided, and links `description` with `aria-describedby`. Without a visible label, pass `aria-label` or `aria-labelledby`; placeholder text is not a label. The input has the `combobox` role, exposes its expanded state, controls the listbox, and announces `aria-autocomplete="list"`.
 
-The clear and trigger controls are native buttons with `type="button"` and accessible names from the required `clear` and `trigger` props. Their icons are decorative and hidden from assistive technology. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
+`clear` and `trigger` render through Base UI's `render` prop, so pass button elements that forward props and refs and include an accessible name such as `aria-label`. Base UI keeps clear and trigger behavior, disabled state, and pointer handling; the wrapper merges the slot classes. Mark decorative icons `aria-hidden`. The clear button only renders when there is a selection or query to clear. The trigger is not in the Tab order because the input owns keyboard focus; use it for pointer discovery while the input handles typing and navigation.
 
 On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states.
 
-In `multiple` mode, selected options render as chips inside the input group. The chips container uses `chips` for its accessible name, each chip is named by its option label, and each remove button uses the required `chipRemove` callback. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
+In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label, and each remove button uses the required `chipRemove` callback. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
 
 ## Gotchas
 
-- `clear` and `trigger` are required so the icon buttons stay named in every language.
+- `clear` and `trigger` are required elements; include an accessible name and mark decorative icons `aria-hidden`.
 - `items` labels must be plain strings because they are matched by typing and shown in the input.
 - `value`, `defaultValue`, and `onValueChange` use each option's primitive `value`, not the full item object.
 - Provide `empty` when you want custom copy shown for no matches.
