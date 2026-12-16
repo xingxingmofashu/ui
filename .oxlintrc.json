@@ -24,8 +24,11 @@
   "ignorePatterns": [
     "coverage/**",
     "dist/**",
-    "docs/**",
+    "docs/.next/**",
+    "docs/.source/**",
+    "docs/out/**",
     "node_modules/**",
+    "templates/starter/node_modules/**",
     "**/*.tsbuildinfo"
   ]
 }

@@ -5,6 +5,13 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -21,7 +28,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: pnpm test:coverage
 
   lint:
     runs-on: ubuntu-latest
@@ -57,8 +64,33 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm build
+      - run: pnpm docs:parity
+      - run: pnpm test:package
       - run: pnpm playground:typecheck
       - run: pnpm playground:build
+
+  starter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: templates/starter
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.16.1
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: templates/starter/pnpm-lock.yaml
+
+      - run: node ../../scripts/check-starter-version.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm lint
 
   e2e:
     runs-on: ubuntu-latest
@@ -75,7 +107,16 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium webkit
       - run: pnpm test:e2e
       - if: failure()
         uses: actions/upload-artifact@v7
@@ -101,6 +142,10 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm docs:typecheck
       - run: pnpm docs:build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /ui
+      - run: pnpm docs:check
         env:
           NEXT_PUBLIC_BASE_PATH: /ui

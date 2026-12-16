@@ -16,10 +16,15 @@ workspace.
 - `pnpm lint` — lint the package and tests with oxlint.
 - `pnpm lint:fix` — apply oxlint's safe fixes.
 - `pnpm test` — run the Vitest suite.
+- `pnpm test:coverage` — run the Vitest suite with coverage thresholds.
+- `pnpm test:package` — verify the packed tarball types, runtime, and CSS scan.
 - `pnpm typecheck` — typecheck the package.
 - `pnpm docs:dev` — start the docs site on port 3001.
 - `pnpm docs:build` — export the docs site to `docs/out`.
 - `pnpm docs:typecheck` — typecheck the docs package.
+- `pnpm docs:parity` — check docs and skill API tables against theme slots.
+- `pnpm docs:check` — verify the exported `docs/out` artifacts.
+- `pnpm check:starter` — warn when the starter pin or lockfile differs from the package version.
 - `pnpm playground:dev` — start the React REPL on port 3002.
 - `pnpm playground:build` — build the playground.
 - `pnpm playground:typecheck` — typecheck the playground package.
@@ -78,7 +83,8 @@ workspace.
   Component-specific values stay in `src/theme/<component>.ts`; do not add
   `--ui-<component>-*` tokens to `index.css`.
 - Global tokens are `--ui-ink`, `--ui-ink-active`, `--ui-surface`,
-  `--ui-shadow-glass`, and `--ui-drop-shadow-label`. Shared glass tokens cover
+  `--ui-danger`, `--ui-shadow-glass`, and `--ui-drop-shadow-label`. Shared
+  glass tokens cover
   color, geometry, and optics under `--ui-glass-*`, including
   `--ui-glass-overlay-surface` for text-bearing overlays.
 - `--ui-surface` is the opaque theme surface (`#fff` in light, `#141414` in

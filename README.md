@@ -161,6 +161,7 @@ pnpm install
 pnpm build           # build dist with unbuild
 pnpm lint            # lint with oxlint
 pnpm test            # run the Vitest suite
+pnpm test:coverage   # run Vitest with coverage thresholds
 pnpm test:e2e        # run the Playwright browser suite
 pnpm typecheck       # typecheck the package
 pnpm docs:dev        # docs site on http://localhost:3001
