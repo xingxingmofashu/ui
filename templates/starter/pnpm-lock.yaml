@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@xingxingmofashu/ui':
-        specifier: 1.0.2
-        version: 1.0.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
+        specifier: 1.0.3
+        version: 1.0.3(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
       lucide-react:
         specifier: ^1.66.0
         version: 1.66.0(@types/react@19.3.0)(react@19.3.1)
@@ -577,8 +577,8 @@ packages:
       oxc-transform-react:
         optional: true
 
-  '@xingxingmofashu/ui@1.0.2':
-    resolution: {integrity: sha512-pAF7PAzcg5pc69t7BUwJoP5aicfJ1YiUCkz/xt0yVidv3u1ii6c5IGBWh0AUas3YauIqIiZSw6nkMZh+SOL5+A==}
+  '@xingxingmofashu/ui@1.0.3':
+    resolution: {integrity: sha512-QkWKO4YnIh9XQZE4/QWW5c2JStjh+fQA5WxjGWIOee9DBUmV+gcFVk96WanDKx2GopNNoXFZ8QGKl9UUPApXig==}
     engines: {node: '>=22'}
     peerDependencies:
       react: ^19.0.0
@@ -1220,7 +1220,7 @@ snapshots:
       '@rolldown/pluginutils': 1.0.1
       vite: 8.3.5(@types/node@24.19.2)(jiti@2.7.0)
 
-  '@xingxingmofashu/ui@1.0.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)':
+  '@xingxingmofashu/ui@1.0.3(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       cn: 0.5.1
