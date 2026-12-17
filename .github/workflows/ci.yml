@@ -141,7 +141,3 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:typecheck
       - run: pnpm docs:build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /ui
-        env:
-          NEXT_PUBLIC_BASE_PATH: /ui
