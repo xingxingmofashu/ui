@@ -24,8 +24,10 @@ The dev server runs on port 3001. The build uses `output: "export"` and writes t
 
 ## Deployment
 
-The site is served at `https://ui.xingxingmofashu.com/`. Leave
-`NEXT_PUBLIC_BASE_PATH` unset when building for the custom domain root.
+The site is served at `https://ui.xingxingmofashu.com/` by the Cloudflare
+Worker `ui`. Build the docs and playground into `docs/out`, then deploy the
+directory with `cf deploy ./docs/out`. Leave `NEXT_PUBLIC_BASE_PATH` unset
+when building for the custom domain root.
 
 ## Analytics
 

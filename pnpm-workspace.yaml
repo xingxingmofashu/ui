@@ -47,6 +47,7 @@ allowBuilds:
   esbuild: false
   sharp: false
   unrs-resolver: false
+  workerd: true
 
 overrides:
   lightningcss: 1.33.0
