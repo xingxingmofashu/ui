@@ -8,7 +8,7 @@
 
 Use for single-line text entry; wrap it in Field for a label, description, and error.
 
-Canonical: [Input documentation](https://xingxingmofashu.github.io/ui/docs/en/components/input)
+Canonical: [Input documentation](https://ui.xingxingmofashu.com/docs/en/components/input)
 
 ## Import
 
@@ -93,7 +93,7 @@ Native `<input>` attributes such as `type`, `name`, `placeholder`, `required`, `
 
 ## Accessibility
 
-`Input` renders a native `<input>`. Wrap it in `Field` to give it a visible label, description, and validation message; `Field` wires `aria-describedby` and `aria-invalid` for you. Use `aria-label` or `aria-labelledby` only when no visible label is rendered; placeholder text is not a label. Icon slots are decorative. Native attributes such as `required`, `name`, and `type` keep native form behavior. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling patterns.
+`Input` renders a native `<input>`. Wrap it in `Field` to give it a visible label, description, and validation message; `Field` wires `aria-describedby` and `aria-invalid` for you. Use `aria-label` or `aria-labelledby` only when no visible label is rendered; placeholder text is not a label. Icon slots are decorative. Native attributes such as `required`, `name`, and `type` keep native form behavior. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for labeling patterns.
 
 ## Gotchas
 
@@ -105,14 +105,14 @@ Native `<input>` attributes such as `type`, `name`, `placeholder`, `required`, `
 
 ## Related components
 
-- [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field) — Adds a label, description, and validation message around the input.
-- [Select](https://xingxingmofashu.github.io/ui/docs/en/components/select) — For choosing from a fixed set of values.
-- [Checkbox](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox) — For boolean fields.
-- [Slider](https://xingxingmofashu.github.io/ui/docs/en/components/slider) — For numeric ranges.
+- [Field](https://ui.xingxingmofashu.com/docs/en/components/field) — Adds a label, description, and validation message around the input.
+- [Select](https://ui.xingxingmofashu.com/docs/en/components/select) — For choosing from a fixed set of values.
+- [Checkbox](https://ui.xingxingmofashu.com/docs/en/components/checkbox) — For boolean fields.
+- [Slider](https://ui.xingxingmofashu.com/docs/en/components/slider) — For numeric ranges.
 
 ## Canonical API
 
-- [Input documentation](https://xingxingmofashu.github.io/ui/docs/en/components/input)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Input documentation](https://ui.xingxingmofashu.com/docs/en/components/input)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

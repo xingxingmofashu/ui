@@ -8,7 +8,7 @@
 
 Use for a single expandable section, such as shipping details or advanced settings. Use `Accordion` when several disclosures share one surface.
 
-Canonical: [Collapsible documentation](https://xingxingmofashu.github.io/ui/docs/en/components/collapsible)
+Canonical: [Collapsible documentation](https://ui.xingxingmofashu.com/docs/en/components/collapsible)
 
 ## Import
 
@@ -86,7 +86,7 @@ The component theme defines these geometry values: `--ui-collapsible-trigger-hei
 
 The trigger is a native `<button>` that exposes `aria-expanded` and, while open, `aria-controls` pointing at the panel. `Enter` and `Space` toggle the focused trigger. Disabled triggers stay in the document but are skipped by the Tab key. The accessible name comes from the `trigger` content, so keep a meaningful text label; for an icon-only trigger, include visually hidden text inside `trigger`. ARIA label props passed to `Collapsible` target the root wrapper, not the button.
 
-The panel is a plain `<div>` without a landmark role. Wrap long expanded content in a `<section>` with an `aria-labelledby` when it needs landmark navigation. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for shared interaction patterns.
+The panel is a plain `<div>` without a landmark role. Wrap long expanded content in a `<section>` with an `aria-labelledby` when it needs landmark navigation. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for shared interaction patterns.
 
 ## Gotchas
 
@@ -97,12 +97,12 @@ The panel is a plain `<div>` without a landmark role. Wrap long expanded content
 
 ## Related components
 
-- [Accordion](https://xingxingmofashu.github.io/ui/docs/en/components/accordion) — For several disclosure panels that share one glass surface.
-- [Tabs](https://xingxingmofashu.github.io/ui/docs/en/components/tabs) — For switching between sibling views instead of expanding one.
-- [Toggle](https://xingxingmofashu.github.io/ui/docs/en/components/toggle) — For a single on/off action without a panel.
+- [Accordion](https://ui.xingxingmofashu.com/docs/en/components/accordion) — For several disclosure panels that share one glass surface.
+- [Tabs](https://ui.xingxingmofashu.com/docs/en/components/tabs) — For switching between sibling views instead of expanding one.
+- [Toggle](https://ui.xingxingmofashu.com/docs/en/components/toggle) — For a single on/off action without a panel.
 
 ## Canonical API
 
-- [Collapsible documentation](https://xingxingmofashu.github.io/ui/docs/en/components/collapsible)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Collapsible documentation](https://ui.xingxingmofashu.com/docs/en/components/collapsible)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)

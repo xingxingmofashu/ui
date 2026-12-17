@@ -391,7 +391,7 @@ For a production app, set the class from an inline script in `<head>` and add
 
 ## Canonical guides
 
-- [Forms](https://xingxingmofashu.github.io/ui/docs/en/guides/forms)
-- [Accessibility](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility)
-- [Server rendering](https://xingxingmofashu.github.io/ui/docs/en/guides/ssr)
-- [Theming](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Forms](https://ui.xingxingmofashu.com/docs/en/guides/forms)
+- [Accessibility](https://ui.xingxingmofashu.com/docs/en/guides/accessibility)
+- [Server rendering](https://ui.xingxingmofashu.com/docs/en/guides/ssr)
+- [Theming](https://ui.xingxingmofashu.com/docs/en/guides/theming)

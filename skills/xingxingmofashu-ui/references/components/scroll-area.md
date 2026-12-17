@@ -10,7 +10,7 @@ Native scrollbars are hidden. The themed scrollbars stay subtle at rest and brig
 
 Use for a glass panel with native scrolling and custom scrollbars.
 
-Canonical: [Scroll Area documentation](https://xingxingmofashu.github.io/ui/docs/en/components/scroll-area)
+Canonical: [Scroll Area documentation](https://ui.xingxingmofashu.com/docs/en/components/scroll-area)
 
 ## Import
 
@@ -132,7 +132,7 @@ export default function ScrollAreaBasicDemo() {
 
 The viewport renders with `role="region"` by default (override it with `role`) and is focusable only while it can scroll, matching native scroll-container behavior. Pass `aria-label` or `aria-labelledby` to name the region, and `aria-describedby` for extra instructions.
 
-Pointer and keyboard scrolling stay native, while the custom scrollbars remain decorative and hidden from assistive technology. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for region naming.
+Pointer and keyboard scrolling stay native, while the custom scrollbars remain decorative and hidden from assistive technology. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for region naming.
 
 ## Gotchas
 
@@ -144,13 +144,13 @@ Pointer and keyboard scrolling stay native, while the custom scrollbars remain d
 
 ## Related components
 
-- [Card](https://xingxingmofashu.github.io/ui/docs/en/components/card) — A static panel for content that fits.
-- [Tabs](https://xingxingmofashu.github.io/ui/docs/en/components/tabs) — For switching between views.
-- [Drawer](https://xingxingmofashu.github.io/ui/docs/en/components/drawer) — For an edge panel with its own scrolling.
+- [Card](https://ui.xingxingmofashu.com/docs/en/components/card) — A static panel for content that fits.
+- [Tabs](https://ui.xingxingmofashu.com/docs/en/components/tabs) — For switching between views.
+- [Drawer](https://ui.xingxingmofashu.com/docs/en/components/drawer) — For an edge panel with its own scrolling.
 
 ## Canonical API
 
-- [Scroll Area documentation](https://xingxingmofashu.github.io/ui/docs/en/components/scroll-area)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Scroll Area documentation](https://ui.xingxingmofashu.com/docs/en/components/scroll-area)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

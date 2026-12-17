@@ -99,8 +99,8 @@ canonical URL for each page. When a component API changes:
 
 The canonical sources are:
 
-- <https://xingxingmofashu.github.io/ui/docs/en>
-- <https://xingxingmofashu.github.io/ui/llms-full.txt>
+- <https://ui.xingxingmofashu.com/docs/en>
+- <https://ui.xingxingmofashu.com/llms-full.txt>
 - <https://github.com/xingxingmofashu/ui>
 
 Examples in the component references use `lucide-react` for icons only.

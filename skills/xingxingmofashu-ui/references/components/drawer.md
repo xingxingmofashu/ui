@@ -10,7 +10,7 @@ Unlike the centered `Dialog`, `Drawer` slides in from an edge of the screen, whi
 
 Use for edge-aligned panels, mobile filters, settings, or side navigation.
 
-Canonical: [Drawer documentation](https://xingxingmofashu.github.io/ui/docs/en/components/drawer)
+Canonical: [Drawer documentation](https://ui.xingxingmofashu.com/docs/en/components/drawer)
 
 ## Import
 
@@ -134,7 +134,7 @@ export default function DrawerBasicDemo() {
 
 `Drawer` uses the same dialog semantics as `Dialog`: focus moves into the panel, stays trapped while it is open, and returns to the trigger when it closes. `title` names the panel and `description` describes it.
 
-`Escape`, the backdrop, and the swipe gesture close it; use `disablePointerDismissal` and a visible cancel action when dismissal could lose work. Keep swipe gestures away from horizontally scrollable content. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for overlay focus rules.
+`Escape`, the backdrop, and the swipe gesture close it; use `disablePointerDismissal` and a visible cancel action when dismissal could lose work. Keep swipe gestures away from horizontally scrollable content. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for overlay focus rules.
 
 ## Gotchas
 
@@ -146,13 +146,13 @@ export default function DrawerBasicDemo() {
 
 ## Related components
 
-- [Dialog](https://xingxingmofashu.github.io/ui/docs/en/components/dialog) — For centered modal content.
-- [Alert Dialog](https://xingxingmofashu.github.io/ui/docs/en/components/alert-dialog) — For explicit destructive decisions.
-- [Popover](https://xingxingmofashu.github.io/ui/docs/en/components/popover) — For non-modal contextual panels.
+- [Dialog](https://ui.xingxingmofashu.com/docs/en/components/dialog) — For centered modal content.
+- [Alert Dialog](https://ui.xingxingmofashu.com/docs/en/components/alert-dialog) — For explicit destructive decisions.
+- [Popover](https://ui.xingxingmofashu.com/docs/en/components/popover) — For non-modal contextual panels.
 
 ## Canonical API
 
-- [Drawer documentation](https://xingxingmofashu.github.io/ui/docs/en/components/drawer)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Drawer documentation](https://ui.xingxingmofashu.com/docs/en/components/drawer)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

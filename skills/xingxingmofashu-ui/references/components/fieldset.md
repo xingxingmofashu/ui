@@ -2,7 +2,7 @@
 
 `Fieldset` renders a native `<fieldset>` with an accessible legend and groups related fields under one heading. Each field keeps its own label, description, and validation message; `Fieldset` only provides the shared group semantics and spacing.
 
-Use `Fieldset` when several fields belong together, such as billing details or notification preferences. For a single control, use a [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field). Controls that already render their own label, such as `CheckboxGroup` and `RadioGroup`, keep that label instead of taking one from the fieldset.
+Use `Fieldset` when several fields belong together, such as billing details or notification preferences. For a single control, use a [Field](https://ui.xingxingmofashu.com/docs/en/components/field). Controls that already render their own label, such as `CheckboxGroup` and `RadioGroup`, keep that label instead of taking one from the fieldset.
 
 > This reference mirrors the English documentation for convenience. If it disagrees with the installed package types or the canonical docs, trust the installed package and the canonical docs.
 
@@ -10,7 +10,7 @@ Use `Fieldset` when several fields belong together, such as billing details or n
 
 Use to group related fields under one legend.
 
-Canonical: [Fieldset documentation](https://xingxingmofashu.github.io/ui/docs/en/components/fieldset)
+Canonical: [Fieldset documentation](https://ui.xingxingmofashu.com/docs/en/components/fieldset)
 
 ## Import
 
@@ -77,7 +77,7 @@ Native `<fieldset>` attributes and `ref` are forwarded, including `disabled`, `i
 
 `Fieldset` renders a native `<fieldset>` and links its `legend` with `aria-labelledby`. Each nested `Field` still provides the control's own label and description, and keyboard behavior belongs to the controls inside the group.
 
-Always render a visible `legend` when the group needs a heading. If the design intentionally omits it, pass `aria-label` to the fieldset so the group still has an accessible name. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+Always render a visible `legend` when the group needs a heading. If the design intentionally omits it, pass `aria-label` to the fieldset so the group still has an accessible name. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -88,13 +88,13 @@ Always render a visible `legend` when the group needs a heading. If the design i
 
 ## Related components
 
-- [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field) — Adds a label, description, and validation message to one control.
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — The standard text field to place inside a field.
-- [Checkbox Group](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox-group) — A grouped control that keeps its own label.
+- [Field](https://ui.xingxingmofashu.com/docs/en/components/field) — Adds a label, description, and validation message to one control.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — The standard text field to place inside a field.
+- [Checkbox Group](https://ui.xingxingmofashu.com/docs/en/components/checkbox-group) — A grouped control that keeps its own label.
 
 ## Canonical API
 
-- [Fieldset documentation](https://xingxingmofashu.github.io/ui/docs/en/components/fieldset)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Fieldset documentation](https://ui.xingxingmofashu.com/docs/en/components/fieldset)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

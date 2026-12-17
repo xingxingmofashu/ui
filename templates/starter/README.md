@@ -59,9 +59,9 @@ and theme recipes.
 
 ## Docs
 
-- [Documentation](https://xingxingmofashu.github.io/ui/docs/en)
-- [Components](https://xingxingmofashu.github.io/ui/docs/en/components)
-- [Theming](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
-- [Templates](https://xingxingmofashu.github.io/ui/docs/en/guides/templates)
+- [Documentation](https://ui.xingxingmofashu.com/docs/en)
+- [Components](https://ui.xingxingmofashu.com/docs/en/components)
+- [Theming](https://ui.xingxingmofashu.com/docs/en/guides/theming)
+- [Templates](https://ui.xingxingmofashu.com/docs/en/guides/templates)
 
 MIT licensed.

@@ -10,7 +10,7 @@ Unlike `Dialog` and `Drawer`, `Popover` is non-modal by default: focus is not tr
 
 Use for non-modal contextual panels anchored to a trigger.
 
-Canonical: [Popover documentation](https://xingxingmofashu.github.io/ui/docs/en/components/popover)
+Canonical: [Popover documentation](https://ui.xingxingmofashu.com/docs/en/components/popover)
 
 ## Import
 
@@ -111,7 +111,7 @@ export default function PopoverBasicDemo() {
 
 `Popover` adds `aria-haspopup="dialog"` and `aria-expanded` to the trigger and renders a popup named by `title` and described by `description`.
 
-It is non-modal by default: focus is not trapped, the page stays scrollable, and `Escape` or an outside press closes it. Provide a visible close or done action when the popup changes settings. The `modal` prop controls page scroll and outside interaction, but this component does not trap focus. `modal={true}` still locks page scroll and blocks outside interaction. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for focus rules.
+It is non-modal by default: focus is not trapped, the page stays scrollable, and `Escape` or an outside press closes it. Provide a visible close or done action when the popup changes settings. The `modal` prop controls page scroll and outside interaction, but this component does not trap focus. `modal={true}` still locks page scroll and blocks outside interaction. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for focus rules.
 
 ## Gotchas
 
@@ -123,13 +123,13 @@ It is non-modal by default: focus is not trapped, the page stays scrollable, and
 
 ## Related components
 
-- [Tooltip](https://xingxingmofashu.github.io/ui/docs/en/components/tooltip) — For a short, non-interactive hint.
-- [Menu](https://xingxingmofashu.github.io/ui/docs/en/components/menu) — For a list of actions.
-- [Dialog](https://xingxingmofashu.github.io/ui/docs/en/components/dialog) — For modal content that needs focus trapping.
+- [Tooltip](https://ui.xingxingmofashu.com/docs/en/components/tooltip) — For a short, non-interactive hint.
+- [Menu](https://ui.xingxingmofashu.com/docs/en/components/menu) — For a list of actions.
+- [Dialog](https://ui.xingxingmofashu.com/docs/en/components/dialog) — For modal content that needs focus trapping.
 
 ## Canonical API
 
-- [Popover documentation](https://xingxingmofashu.github.io/ui/docs/en/components/popover)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Popover documentation](https://ui.xingxingmofashu.com/docs/en/components/popover)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

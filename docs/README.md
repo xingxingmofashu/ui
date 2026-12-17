@@ -24,10 +24,10 @@ The dev server runs on port 3001. The build uses `output: "export"` and writes t
 
 ## Deployment
 
-The site is deployed to GitHub Pages at
-`https://xingxingmofashu.github.io/ui/` by the `Docs` workflow. The workflow
-reads the Pages base path into `NEXT_PUBLIC_BASE_PATH`, so the site works under
-the `/ui/` project path.
+The site is deployed to GitHub Pages at `https://ui.xingxingmofashu.com/`
+by the `Docs` workflow. The workflow reads the Pages base path into
+`NEXT_PUBLIC_BASE_PATH`, so the custom domain serves from the root and the
+`/ui/` project path still works.
 
 ## Analytics
 

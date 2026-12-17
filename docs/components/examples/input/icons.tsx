@@ -23,7 +23,7 @@ export default function InputIconsDemo() {
 
       <Field label="Invite link">
         <Input
-          defaultValue="https://xingxingmofashu.github.io/ui/"
+          defaultValue="https://ui.xingxingmofashu.com/"
           trailingIcon={<ArrowRight />}
         />
       </Field>

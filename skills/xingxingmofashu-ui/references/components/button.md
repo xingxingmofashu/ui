@@ -8,7 +8,7 @@
 
 Use for actions. Render it as a link when the action navigates.
 
-Canonical: [Button documentation](https://xingxingmofashu.github.io/ui/docs/en/components/button)
+Canonical: [Button documentation](https://ui.xingxingmofashu.com/docs/en/components/button)
 
 ## Import
 
@@ -108,13 +108,13 @@ When `nativeButton={false}` renders a link or another element, keep the visible 
 
 ## Related components
 
-- [Toggle](https://xingxingmofashu.github.io/ui/docs/en/components/toggle) — For an action that stays pressed.
-- [Toggle Group](https://xingxingmofashu.github.io/ui/docs/en/components/toggle-group) — For a set of related pressed states.
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — For text entry next to an action.
+- [Toggle](https://ui.xingxingmofashu.com/docs/en/components/toggle) — For an action that stays pressed.
+- [Toggle Group](https://ui.xingxingmofashu.com/docs/en/components/toggle-group) — For a set of related pressed states.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — For text entry next to an action.
 
 ## Canonical API
 
-- [Button documentation](https://xingxingmofashu.github.io/ui/docs/en/components/button)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Button documentation](https://ui.xingxingmofashu.com/docs/en/components/button)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

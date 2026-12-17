@@ -1,8 +1,8 @@
 # Form
 
-`Form` renders a native `<form>` and coordinates validation and external errors across its fields. It provides the form context that lets each [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field) display an error without extra state per input.
+`Form` renders a native `<form>` and coordinates validation and external errors across its fields. It provides the form context that lets each [Field](https://ui.xingxingmofashu.com/docs/en/components/field) display an error without extra state per input.
 
-Use `Form` when several fields share one submit action and error state. For a single control, use `Field`; to group related fields under one heading, use [Fieldset](https://xingxingmofashu.github.io/ui/docs/en/components/fieldset).
+Use `Form` when several fields share one submit action and error state. For a single control, use `Field`; to group related fields under one heading, use [Fieldset](https://ui.xingxingmofashu.com/docs/en/components/fieldset).
 
 > This reference mirrors the English documentation for convenience. If it disagrees with the installed package types or the canonical docs, trust the installed package and the canonical docs.
 
@@ -10,7 +10,7 @@ Use `Form` when several fields share one submit action and error state. For a si
 
 Use when several fields share one submit action and one error state.
 
-Canonical: [Form documentation](https://xingxingmofashu.github.io/ui/docs/en/components/form)
+Canonical: [Form documentation](https://ui.xingxingmofashu.com/docs/en/components/form)
 
 ## Import
 
@@ -119,7 +119,7 @@ Native `<form>` attributes and `ref` are forwarded, including `action`, `method`
 
 `Form` renders a native `<form>` element. It does not add an accessible name; use `aria-label` or `aria-labelledby` when a page contains more than one form. Labels for individual controls come from `Field`, and submit buttons keep their own accessible names.
 
-Native form behavior is preserved: `Enter` submits from a text field when a submit button exists, and autofill and `FormData` keep working. The component suppresses the browser's validation bubble and validates through `Field` instead. On a failed submission, focus moves to the first invalid control so keyboard and screen reader users land on the problem. Form-level errors are announced through the control's `aria-describedby` relationship. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+Native form behavior is preserved: `Enter` submits from a text field when a submit button exists, and autofill and `FormData` keep working. The component suppresses the browser's validation bubble and validates through `Field` instead. On a failed submission, focus moves to the first invalid control so keyboard and screen reader users land on the problem. Form-level errors are announced through the control's `aria-describedby` relationship. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -131,14 +131,14 @@ Native form behavior is preserved: `Enter` submits from a text field when a subm
 
 ## Related components
 
-- [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field) — Displays a label, description, and the consolidated error for one control.
-- [Fieldset](https://xingxingmofashu.github.io/ui/docs/en/components/fieldset) — Groups related fields under a shared legend.
-- [Button](https://xingxingmofashu.github.io/ui/docs/en/components/button) — Submit actions with `type="submit"`.
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — The standard text control to wrap in `Field`.
+- [Field](https://ui.xingxingmofashu.com/docs/en/components/field) — Displays a label, description, and the consolidated error for one control.
+- [Fieldset](https://ui.xingxingmofashu.com/docs/en/components/fieldset) — Groups related fields under a shared legend.
+- [Button](https://ui.xingxingmofashu.com/docs/en/components/button) — Submit actions with `type="submit"`.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — The standard text control to wrap in `Field`.
 
 ## Canonical API
 
-- [Form documentation](https://xingxingmofashu.github.io/ui/docs/en/components/form)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Form documentation](https://ui.xingxingmofashu.com/docs/en/components/form)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

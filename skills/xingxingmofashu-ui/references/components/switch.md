@@ -8,7 +8,7 @@
 
 Use for a setting that takes effect immediately.
 
-Canonical: [Switch documentation](https://xingxingmofashu.github.io/ui/docs/en/components/switch)
+Canonical: [Switch documentation](https://ui.xingxingmofashu.com/docs/en/components/switch)
 
 ## Import
 
@@ -91,7 +91,7 @@ export default function SwitchBasicDemo() {
 
 `Switch` renders a focusable element with `role="switch"` and `aria-checked` (a `<span>` by default). The visible `label` names it and `description` is linked with `aria-describedby`; explicit ARIA names take precedence.
 
-`Space` toggles the focused control. The hidden checkbox carries `name` and `value` for form submission, and `readOnly` prevents changes while keeping focus. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+`Space` toggles the focused control. The hidden checkbox carries `name` and `value` for form submission, and `readOnly` prevents changes while keeping focus. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -103,13 +103,13 @@ export default function SwitchBasicDemo() {
 
 ## Related components
 
-- [Checkbox](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox) — For choices that are confirmed with a form.
-- [Radio Group](https://xingxingmofashu.github.io/ui/docs/en/components/radio-group) — For one choice among several.
-- [Toggle](https://xingxingmofashu.github.io/ui/docs/en/components/toggle) — For a button that stays pressed.
+- [Checkbox](https://ui.xingxingmofashu.com/docs/en/components/checkbox) — For choices that are confirmed with a form.
+- [Radio Group](https://ui.xingxingmofashu.com/docs/en/components/radio-group) — For one choice among several.
+- [Toggle](https://ui.xingxingmofashu.com/docs/en/components/toggle) — For a button that stays pressed.
 
 ## Canonical API
 
-- [Switch documentation](https://xingxingmofashu.github.io/ui/docs/en/components/switch)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Switch documentation](https://ui.xingxingmofashu.com/docs/en/components/switch)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

@@ -8,7 +8,7 @@
 
 Use for one-time verification codes and PINs with automatic slot focus, paste, validation, and form submission. Wrap it in Field for a label, description, and error. Use Input for free-form text or NumberField for bounded numbers with stepper buttons.
 
-Canonical: [OTP Field documentation](https://xingxingmofashu.github.io/ui/docs/en/components/otp-field)
+Canonical: [OTP Field documentation](https://ui.xingxingmofashu.com/docs/en/components/otp-field)
 
 ## Import
 
@@ -108,7 +108,7 @@ Wrap `OTPField` in `Field` to give it a visible label, description, and validati
 
 The root renders `role="group"` and links the field description and error message, and individual inputs expose `aria-invalid` when validation fails. Typing a digit fills the current slot and advances to the next; pasting a full code fills the remaining slots. `ArrowLeft` and `ArrowRight` move between slots (reversed in RTL), `Home` or `ArrowUp` jumps to the first slot, `End` or `ArrowDown` jumps to the last, `Backspace` removes the previous character, and `Delete` clears the current slot. The row is one composite focus stop, so `Tab` moves past the whole group.
 
-Only the first slot receives the `autoComplete` hint (default `one-time-code`) to support system autofill. Disabled and read-only inputs expose native states. Set `name` to submit the value through a hidden form field; `required` participates in form validation, and `autoSubmit` submits the owning form when the code becomes complete. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+Only the first slot receives the `autoComplete` hint (default `one-time-code`) to support system autofill. Disabled and read-only inputs expose native states. Set `name` to submit the value through a hidden form field; `required` participates in form validation, and `autoSubmit` submits the owning form when the code becomes complete. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -120,13 +120,13 @@ Only the first slot receives the `autoComplete` hint (default `one-time-code`) t
 
 ## Related components
 
-- [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field) — Adds a label, description, and validation message around the OTP field.
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — For free-form single-line text entry.
-- [Number Field](https://xingxingmofashu.github.io/ui/docs/en/components/number-field) — For bounded numeric values with stepper buttons.
-- [Form](https://xingxingmofashu.github.io/ui/docs/en/components/form) — Consolidates validation errors and submit state across fields.
+- [Field](https://ui.xingxingmofashu.com/docs/en/components/field) — Adds a label, description, and validation message around the OTP field.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — For free-form single-line text entry.
+- [Number Field](https://ui.xingxingmofashu.com/docs/en/components/number-field) — For bounded numeric values with stepper buttons.
+- [Form](https://ui.xingxingmofashu.com/docs/en/components/form) — Consolidates validation errors and submit state across fields.
 
 ## Canonical API
 
-- [OTP Field documentation](https://xingxingmofashu.github.io/ui/docs/en/components/otp-field)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [OTP Field documentation](https://ui.xingxingmofashu.com/docs/en/components/otp-field)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)

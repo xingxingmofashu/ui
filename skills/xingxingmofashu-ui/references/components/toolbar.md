@@ -8,7 +8,7 @@
 
 Use for a set of related actions that should stay on one surface and share roving keyboard focus. Use `ToggleGroup` when you only need a selection group, or `Menu` when the actions do not fit in the bar.
 
-Canonical: [Toolbar documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toolbar)
+Canonical: [Toolbar documentation](https://ui.xingxingmofashu.com/docs/en/components/toolbar)
 
 ## Import
 
@@ -179,7 +179,7 @@ The component theme defines these values: `--ui-toolbar-item-height`, `--ui-tool
 
 `Toolbar` renders `role="toolbar"` with `aria-orientation`. Name it with `aria-label` or `aria-labelledby`. The bar takes one stop in the Tab order: arrow keys move focus along the toolbar orientation, and `loopFocus` defaults to `true`.
 
-Toggle items expose `aria-pressed`. Disabled buttons and toggles keep `aria-disabled` and, unless `focusableWhenDisabled` is `false`, remain focusable and skip activation. Groups render `role="group"` and need `aria-label` or `aria-labelledby`. Separators render `role="separator"` with the opposite orientation. Icon-only items need an accessible name, and icons are hidden from assistive technology. Links are not disabled by the toolbar; they stay in the roving focus order and keep standard link behavior. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for shared interaction patterns.
+Toggle items expose `aria-pressed`. Disabled buttons and toggles keep `aria-disabled` and, unless `focusableWhenDisabled` is `false`, remain focusable and skip activation. Groups render `role="group"` and need `aria-label` or `aria-labelledby`. Separators render `role="separator"` with the opposite orientation. Icon-only items need an accessible name, and icons are hidden from assistive technology. Links are not disabled by the toolbar; they stay in the roving focus order and keep standard link behavior. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for shared interaction patterns.
 
 ## Gotchas
 
@@ -194,13 +194,13 @@ Toggle items expose `aria-pressed`. Disabled buttons and toggles keep `aria-disa
 
 ## Related components
 
-- [Toggle Group](https://xingxingmofashu.github.io/ui/docs/en/components/toggle-group) — For a selection group without other toolbar actions.
-- [Button](https://xingxingmofashu.github.io/ui/docs/en/components/button) — For a single standalone action.
-- [Menu](https://xingxingmofashu.github.io/ui/docs/en/components/menu) — For actions that do not fit in the bar.
-- [Tabs](https://xingxingmofashu.github.io/ui/docs/en/components/tabs) — For switching between content panels.
+- [Toggle Group](https://ui.xingxingmofashu.com/docs/en/components/toggle-group) — For a selection group without other toolbar actions.
+- [Button](https://ui.xingxingmofashu.com/docs/en/components/button) — For a single standalone action.
+- [Menu](https://ui.xingxingmofashu.com/docs/en/components/menu) — For actions that do not fit in the bar.
+- [Tabs](https://ui.xingxingmofashu.com/docs/en/components/tabs) — For switching between content panels.
 
 ## Canonical API
 
-- [Toolbar documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toolbar)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Toolbar documentation](https://ui.xingxingmofashu.com/docs/en/components/toolbar)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)

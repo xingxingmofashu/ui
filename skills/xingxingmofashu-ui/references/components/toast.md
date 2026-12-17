@@ -10,7 +10,7 @@ Render one `ToastProvider` near the app root and place `Toast` after your app co
 
 Use for transient notifications, actions, and promise status.
 
-Canonical: [Toast documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toast)
+Canonical: [Toast documentation](https://ui.xingxingmofashu.com/docs/en/components/toast)
 
 ## Import
 
@@ -154,7 +154,7 @@ Native attributes and `ref` are forwarded to each toast root.
 
 The viewport is a live region. High-priority toasts use an `alertdialog` role and the rest use a `dialog` role; titles and descriptions are connected with `aria-labelledby` and `aria-describedby`.
 
-The stack supports F6 focus entry plus swipe dismissal, and timers pause while the viewport is hovered or focused. When you replace the default close button, give your custom control an accessible name and wire its close behavior yourself. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for announcement guidance.
+The stack supports F6 focus entry plus swipe dismissal, and timers pause while the viewport is hovered or focused. When you replace the default close button, give your custom control an accessible name and wire its close behavior yourself. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for announcement guidance.
 
 ## Gotchas
 
@@ -168,13 +168,13 @@ The stack supports F6 focus entry plus swipe dismissal, and timers pause while t
 
 ## Related components
 
-- [Progress](https://xingxingmofashu.github.io/ui/docs/en/components/progress) — For visible task completion instead of a transient message.
-- [Alert Dialog](https://xingxingmofashu.github.io/ui/docs/en/components/alert-dialog) — When the user must stop and decide.
-- [Tooltip](https://xingxingmofashu.github.io/ui/docs/en/components/tooltip) — For passive hints attached to a control.
+- [Progress](https://ui.xingxingmofashu.com/docs/en/components/progress) — For visible task completion instead of a transient message.
+- [Alert Dialog](https://ui.xingxingmofashu.com/docs/en/components/alert-dialog) — When the user must stop and decide.
+- [Tooltip](https://ui.xingxingmofashu.com/docs/en/components/tooltip) — For passive hints attached to a control.
 
 ## Canonical API
 
-- [Toast documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toast)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Toast documentation](https://ui.xingxingmofashu.com/docs/en/components/toast)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

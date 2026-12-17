@@ -10,7 +10,7 @@ Options are passed through the `items` array. The group owns the checked values,
 
 Use for a labelled set of independent choices that share one value array.
 
-Canonical: [Checkbox Group documentation](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox-group)
+Canonical: [Checkbox Group documentation](https://ui.xingxingmofashu.com/docs/en/components/checkbox-group)
 
 ## Import
 
@@ -172,7 +172,7 @@ Parent items use `parent: true` and require the group's `allValues`; they do not
 
 A parent item with `parent: true` is named by its `label` and keeps its children in sync through `allValues`. The group supplies the parent's checked and mixed states and links it to its children with `aria-controls`. Parent items are controls only and never submit a value. When one parent must control multiple groups, use a separate `Checkbox` and keep each group array in sync.
 
-Disabled options remain announced but cannot change. Each checked option submits its own hidden native checkbox; there is no native `required` for a group, so validate that at least one value is selected in your form handler. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+Disabled options remain announced but cannot change. Each checked option submits its own hidden native checkbox; there is no native `required` for a group, so validate that at least one value is selected in your form handler. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -185,13 +185,13 @@ Disabled options remain announced but cannot change. Each checked option submits
 
 ## Related components
 
-- [Checkbox](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox) — For a single independent choice outside a group.
-- [Radio Group](https://xingxingmofashu.github.io/ui/docs/en/components/radio-group) — When exactly one option can be selected.
-- [Switch](https://xingxingmofashu.github.io/ui/docs/en/components/switch) — For a setting that takes effect immediately.
+- [Checkbox](https://ui.xingxingmofashu.com/docs/en/components/checkbox) — For a single independent choice outside a group.
+- [Radio Group](https://ui.xingxingmofashu.com/docs/en/components/radio-group) — When exactly one option can be selected.
+- [Switch](https://ui.xingxingmofashu.com/docs/en/components/switch) — For a setting that takes effect immediately.
 
 ## Canonical API
 
-- [Checkbox Group documentation](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox-group)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Checkbox Group documentation](https://ui.xingxingmofashu.com/docs/en/components/checkbox-group)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

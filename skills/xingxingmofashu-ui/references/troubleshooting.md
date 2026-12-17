@@ -182,8 +182,8 @@ Then compare with the canonical documentation. Do not guess a prop or add
 
 ## Canonical guides
 
-- [Installation](https://xingxingmofashu.github.io/ui/docs/en/get-started/installation)
-- [Accessibility](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility)
-- [Server rendering](https://xingxingmofashu.github.io/ui/docs/en/guides/ssr)
-- [Theming](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
-- [Full documentation](https://xingxingmofashu.github.io/ui/llms-full.txt)
+- [Installation](https://ui.xingxingmofashu.com/docs/en/get-started/installation)
+- [Accessibility](https://ui.xingxingmofashu.com/docs/en/guides/accessibility)
+- [Server rendering](https://ui.xingxingmofashu.com/docs/en/guides/ssr)
+- [Theming](https://ui.xingxingmofashu.com/docs/en/guides/theming)
+- [Full documentation](https://ui.xingxingmofashu.com/llms-full.txt)

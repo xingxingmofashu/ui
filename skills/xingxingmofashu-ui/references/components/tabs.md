@@ -10,7 +10,7 @@ Tabs are passed through the `items` array. Each item's `value` links its tab but
 
 Use to switch between related panels on the same page.
 
-Canonical: [Tabs documentation](https://xingxingmofashu.github.io/ui/docs/en/components/tabs)
+Canonical: [Tabs documentation](https://ui.xingxingmofashu.com/docs/en/components/tabs)
 
 ## Import
 
@@ -146,7 +146,7 @@ Root `ui` is merged into every tab and panel first, then the item's `ui`. The it
 
 `Tabs` renders a `tablist` of `tab` buttons and linked `tabpanel`s. The active tab exposes `aria-selected`, and each panel is connected with `aria-controls` and `aria-labelledby`.
 
-Arrow keys move focus along the orientation, `Home` and `End` jump to the ends, and `Enter` or `Space` activates the focused tab when `activateOnFocus` is false. Name the tab list with `aria-label` or `aria-labelledby`; icon-only tabs need their own name. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for keyboard details.
+Arrow keys move focus along the orientation, `Home` and `End` jump to the ends, and `Enter` or `Space` activates the focused tab when `activateOnFocus` is false. Name the tab list with `aria-label` or `aria-labelledby`; icon-only tabs need their own name. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for keyboard details.
 
 ## Gotchas
 
@@ -158,13 +158,13 @@ Arrow keys move focus along the orientation, `Home` and `End` jump to the ends, 
 
 ## Related components
 
-- [Accordion](https://xingxingmofashu.github.io/ui/docs/en/components/accordion) — For stacked disclosures without a tab list.
-- [Toggle Group](https://xingxingmofashu.github.io/ui/docs/en/components/toggle-group) — For a compact view switch that is not content navigation.
-- [Scroll Area](https://xingxingmofashu.github.io/ui/docs/en/components/scroll-area) — When a panel needs its own scroll container.
+- [Accordion](https://ui.xingxingmofashu.com/docs/en/components/accordion) — For stacked disclosures without a tab list.
+- [Toggle Group](https://ui.xingxingmofashu.com/docs/en/components/toggle-group) — For a compact view switch that is not content navigation.
+- [Scroll Area](https://ui.xingxingmofashu.com/docs/en/components/scroll-area) — When a panel needs its own scroll container.
 
 ## Canonical API
 
-- [Tabs documentation](https://xingxingmofashu.github.io/ui/docs/en/components/tabs)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Tabs documentation](https://ui.xingxingmofashu.com/docs/en/components/tabs)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

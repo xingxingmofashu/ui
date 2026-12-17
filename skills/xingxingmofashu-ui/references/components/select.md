@@ -10,7 +10,7 @@ Use `label` and `description` for visible field text. When no visible label is r
 
 Use to choose one option, or several when `multiple` is set, from a predefined list.
 
-Canonical: [Select documentation](https://xingxingmofashu.github.io/ui/docs/en/components/select)
+Canonical: [Select documentation](https://ui.xingxingmofashu.com/docs/en/components/select)
 
 ## Import
 
@@ -227,7 +227,7 @@ type ShippingMethod = {
 
 With `multiple`, the list reports `aria-multiselectable="true"`, each option exposes `aria-selected`, and activating an option toggles it without closing the popup. Grouped options render inside a `group` labelled by their heading.
 
-The visible `label` names the trigger and `description` is linked with `aria-describedby`. Without a visible label, use `aria-label` or `aria-labelledby`. Disabled options remain announced but cannot be selected. Set `required` when a value must be chosen, and see the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for shared form patterns.
+The visible `label` names the trigger and `description` is linked with `aria-describedby`. Without a visible label, use `aria-label` or `aria-labelledby`. Disabled options remain announced but cannot be selected. Set `required` when a value must be chosen, and see the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for shared form patterns.
 
 ## Gotchas
 
@@ -243,12 +243,12 @@ The visible `label` names the trigger and `description` is linked with `aria-des
 
 ## Related components
 
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — For free-form text fields next to a select.
-- [Menu](https://xingxingmofashu.github.io/ui/docs/en/components/menu) — For actions rather than a persistent selected value.
-- [Radio Group](https://xingxingmofashu.github.io/ui/docs/en/components/radio-group) — When every option should stay visible.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — For free-form text fields next to a select.
+- [Menu](https://ui.xingxingmofashu.com/docs/en/components/menu) — For actions rather than a persistent selected value.
+- [Radio Group](https://ui.xingxingmofashu.com/docs/en/components/radio-group) — When every option should stay visible.
 
 ## Canonical API
 
-- [Select documentation](https://xingxingmofashu.github.io/ui/docs/en/components/select)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Select documentation](https://ui.xingxingmofashu.com/docs/en/components/select)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)

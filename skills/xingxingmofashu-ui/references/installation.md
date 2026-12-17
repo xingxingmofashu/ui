@@ -120,7 +120,7 @@ client.
 
 ## Canonical guides
 
-- [Installation](https://xingxingmofashu.github.io/ui/docs/en/get-started/installation)
-- [Theming](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
-- [Server rendering](https://xingxingmofashu.github.io/ui/docs/en/guides/ssr)
-- [Full documentation](https://xingxingmofashu.github.io/ui/llms-full.txt)
+- [Installation](https://ui.xingxingmofashu.com/docs/en/get-started/installation)
+- [Theming](https://ui.xingxingmofashu.com/docs/en/guides/theming)
+- [Server rendering](https://ui.xingxingmofashu.com/docs/en/guides/ssr)
+- [Full documentation](https://ui.xingxingmofashu.com/llms-full.txt)

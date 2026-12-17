@@ -19,7 +19,7 @@ type Feature = {
   description: string;
 };
 
-const docsUrl = "https://xingxingmofashu.github.io/ui/docs/en";
+const docsUrl = "https://ui.xingxingmofashu.com/docs/en";
 const installUrl = `${docsUrl}/get-started/installation`;
 const componentsUrl = `${docsUrl}/components`;
 const templatesUrl = `${docsUrl}/guides/templates`;

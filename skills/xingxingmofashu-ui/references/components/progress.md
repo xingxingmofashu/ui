@@ -10,7 +10,7 @@ The component composes the root, label, value, track, and indicator internally, 
 
 Use to show determinate or indeterminate task progress.
 
-Canonical: [Progress documentation](https://xingxingmofashu.github.io/ui/docs/en/components/progress)
+Canonical: [Progress documentation](https://ui.xingxingmofashu.com/docs/en/components/progress)
 
 ## Import
 
@@ -82,7 +82,7 @@ A visible `label` gives the progress bar its accessible name. When no visible la
 
 The default `aria-valuetext` is the formatted percentage. Use `getAriaValueText` when the value needs a more meaningful description, such as “7 of 10 files uploaded”.
 
-An indeterminate bar has no `aria-valuenow`; it is announced as indeterminate progress. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for announcement patterns.
+An indeterminate bar has no `aria-valuenow`; it is announced as indeterminate progress. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for announcement patterns.
 
 ## Gotchas
 
@@ -94,13 +94,13 @@ An indeterminate bar has no `aria-valuenow`; it is announced as indeterminate pr
 
 ## Related components
 
-- [Toast](https://xingxingmofashu.github.io/ui/docs/en/components/toast) — For transient status messages.
-- [Slider](https://xingxingmofashu.github.io/ui/docs/en/components/slider) — For an interactive numeric value.
-- [Scroll Area](https://xingxingmofashu.github.io/ui/docs/en/components/scroll-area) — For scroll position rather than task completion.
+- [Toast](https://ui.xingxingmofashu.com/docs/en/components/toast) — For transient status messages.
+- [Slider](https://ui.xingxingmofashu.com/docs/en/components/slider) — For an interactive numeric value.
+- [Scroll Area](https://ui.xingxingmofashu.com/docs/en/components/scroll-area) — For scroll position rather than task completion.
 
 ## Canonical API
 
-- [Progress documentation](https://xingxingmofashu.github.io/ui/docs/en/components/progress)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Progress documentation](https://ui.xingxingmofashu.com/docs/en/components/progress)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

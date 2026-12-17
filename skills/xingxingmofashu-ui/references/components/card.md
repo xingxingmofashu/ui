@@ -11,7 +11,7 @@ section.
 
 Use for static or composed content panels; it is server-safe and has no interaction state.
 
-Canonical: [Card documentation](https://xingxingmofashu.github.io/ui/docs/en/components/card)
+Canonical: [Card documentation](https://ui.xingxingmofashu.com/docs/en/components/card)
 
 ## Import
 
@@ -83,7 +83,7 @@ Native `<div>` attributes and `ref` are forwarded to the root.
 
 `Card` is a non-interactive container with no role or state of its own. Use a real heading for `title`, or add your own heading inside the body, so the card appears in the document outline.
 
-When the whole card should be clickable, put one link or button in the title instead of adding a click handler to the root. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for label guidance.
+When the whole card should be clickable, put one link or button in the title instead of adding a click handler to the root. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for label guidance.
 
 ## Gotchas
 
@@ -94,13 +94,13 @@ When the whole card should be clickable, put one link or button in the title ins
 
 ## Related components
 
-- [Accordion](https://xingxingmofashu.github.io/ui/docs/en/components/accordion) — For collapsible groups of content.
-- [Tabs](https://xingxingmofashu.github.io/ui/docs/en/components/tabs) — For switching between card-sized views.
-- [Scroll Area](https://xingxingmofashu.github.io/ui/docs/en/components/scroll-area) — When card content should scroll independently.
+- [Accordion](https://ui.xingxingmofashu.com/docs/en/components/accordion) — For collapsible groups of content.
+- [Tabs](https://ui.xingxingmofashu.com/docs/en/components/tabs) — For switching between card-sized views.
+- [Scroll Area](https://ui.xingxingmofashu.com/docs/en/components/scroll-area) — When card content should scroll independently.
 
 ## Canonical API
 
-- [Card documentation](https://xingxingmofashu.github.io/ui/docs/en/components/card)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Card documentation](https://ui.xingxingmofashu.com/docs/en/components/card)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

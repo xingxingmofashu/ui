@@ -3,7 +3,7 @@ name: xingxingmofashu-ui
 description: Build React 19 + Tailwind CSS 4 interfaces with @xingxingmofashu/ui Liquid Glass components. Use when installing or configuring the library, choosing components, composing forms, overlays, menus, selects, tabs, or toasts, theming glass surfaces, handling dark mode, or troubleshooting missing styles.
 metadata:
   package: "@xingxingmofashu/ui"
-  docs: "https://xingxingmofashu.github.io/ui/docs/en"
+  docs: "https://ui.xingxingmofashu.com/docs/en"
 ---
 
 # Xingxingmofashu UI
@@ -186,8 +186,8 @@ props.
 
 ## Canonical sources
 
-- Documentation: <https://xingxingmofashu.github.io/ui/docs/en>
-- Full documentation for agents: <https://xingxingmofashu.github.io/ui/llms-full.txt>
+- Documentation: <https://ui.xingxingmofashu.com/docs/en>
+- Full documentation for agents: <https://ui.xingxingmofashu.com/llms-full.txt>
 - GitHub: <https://github.com/xingxingmofashu/ui>
 - npm: <https://www.npmjs.com/package/@xingxingmofashu/ui>
 

@@ -10,7 +10,7 @@ Items are passed through the `items` array. Use `type: "group"` for a labelled s
 
 Use for a list of actions triggered by a button.
 
-Canonical: [Menu documentation](https://xingxingmofashu.github.io/ui/docs/en/components/menu)
+Canonical: [Menu documentation](https://ui.xingxingmofashu.com/docs/en/components/menu)
 
 ## Import
 
@@ -199,7 +199,7 @@ export default function MenuBasicDemo() {
 
 `Menu` follows the menu-button pattern: the trigger exposes `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`; the inner list carries `role="menu"`, and each action is a `menuitem`. `ArrowDown` and `ArrowUp` move through enabled items, and typeahead matches item labels. `Enter` or `Space` activates the highlighted item, and `Escape` closes the menu and returns focus to the trigger.
 
-Disabled items stay announced but cannot be activated. `value` is only the React key. When `label` is not plain text, pass `textValue` so typeahead has a readable label, and pass `aria-label` or `aria-labelledby` when the item also needs an accessible name. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for the shared interaction patterns.
+Disabled items stay announced but cannot be activated. `value` is only the React key. When `label` is not plain text, pass `textValue` so typeahead has a readable label, and pass `aria-label` or `aria-labelledby` when the item also needs an accessible name. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for the shared interaction patterns.
 
 ## Gotchas
 
@@ -212,13 +212,13 @@ Disabled items stay announced but cannot be activated. `value` is only the React
 
 ## Related components
 
-- [Button](https://xingxingmofashu.github.io/ui/docs/en/components/button) — The usual menu trigger and the action style used inside items.
-- [Popover](https://xingxingmofashu.github.io/ui/docs/en/components/popover) — For richer content that needs a title, body, and actions.
-- [Select](https://xingxingmofashu.github.io/ui/docs/en/components/select) — For choosing one option from a list instead of running an action.
+- [Button](https://ui.xingxingmofashu.com/docs/en/components/button) — The usual menu trigger and the action style used inside items.
+- [Popover](https://ui.xingxingmofashu.com/docs/en/components/popover) — For richer content that needs a title, body, and actions.
+- [Select](https://ui.xingxingmofashu.com/docs/en/components/select) — For choosing one option from a list instead of running an action.
 
 ## Canonical API
 
-- [Menu documentation](https://xingxingmofashu.github.io/ui/docs/en/components/menu)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Menu documentation](https://ui.xingxingmofashu.com/docs/en/components/menu)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

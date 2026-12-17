@@ -10,7 +10,7 @@ Use it for a single on/off action. For a set of related options, use `ToggleGrou
 
 Use for a single on/off action that stays pressed.
 
-Canonical: [Toggle documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toggle)
+Canonical: [Toggle documentation](https://ui.xingxingmofashu.com/docs/en/components/toggle)
 
 ## Import
 
@@ -76,7 +76,7 @@ export default function ToggleBasicDemo() {
 
 The component supplies the button role, `aria-pressed`, keyboard activation, and disabled behavior. `Space` or `Enter` toggles the focused control.
 
-When `label` is present it contributes to the accessible name; icon-only toggles need `aria-label` or `aria-labelledby`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for naming patterns.
+When `label` is present it contributes to the accessible name; icon-only toggles need `aria-label` or `aria-labelledby`. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for naming patterns.
 
 ## Gotchas
 
@@ -88,13 +88,13 @@ When `label` is present it contributes to the accessible name; icon-only toggles
 
 ## Related components
 
-- [Toggle Group](https://xingxingmofashu.github.io/ui/docs/en/components/toggle-group) — For several related toggles.
-- [Button](https://xingxingmofashu.github.io/ui/docs/en/components/button) — For an action that does not stay pressed.
-- [Switch](https://xingxingmofashu.github.io/ui/docs/en/components/switch) — For an immediate on/off setting.
+- [Toggle Group](https://ui.xingxingmofashu.com/docs/en/components/toggle-group) — For several related toggles.
+- [Button](https://ui.xingxingmofashu.com/docs/en/components/button) — For an action that does not stay pressed.
+- [Switch](https://ui.xingxingmofashu.com/docs/en/components/switch) — For an immediate on/off setting.
 
 ## Canonical API
 
-- [Toggle documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toggle)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Toggle documentation](https://ui.xingxingmofashu.com/docs/en/components/toggle)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

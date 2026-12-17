@@ -10,7 +10,7 @@ Options are passed through the `items` array; each item's `value` maps to the gr
 
 Use when exactly one option must be selected from a visible list.
 
-Canonical: [Radio Group documentation](https://xingxingmofashu.github.io/ui/docs/en/components/radio-group)
+Canonical: [Radio Group documentation](https://ui.xingxingmofashu.com/docs/en/components/radio-group)
 
 ## Import
 
@@ -126,7 +126,7 @@ export default function RadioGroupBasicDemo() {
 
 `RadioGroup` exposes a `radiogroup` named by `label` or by `aria-label` / `aria-labelledby`. Each option is a radio with its visible `label` and `description` linked automatically.
 
-Arrow keys move between options and update the selection, and `Space` selects the focused option. The selected value is submitted through a hidden native radio; set `required` when a choice is mandatory. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+Arrow keys move between options and update the selection, and `Space` selects the focused option. The selected value is submitted through a hidden native radio; set `required` when a choice is mandatory. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -138,13 +138,13 @@ Arrow keys move between options and update the selection, and `Space` selects th
 
 ## Related components
 
-- [Checkbox](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox) — For independent boolean choices.
-- [Select](https://xingxingmofashu.github.io/ui/docs/en/components/select) — When the option list is long.
-- [Switch](https://xingxingmofashu.github.io/ui/docs/en/components/switch) — For an immediate on/off setting.
+- [Checkbox](https://ui.xingxingmofashu.com/docs/en/components/checkbox) — For independent boolean choices.
+- [Select](https://ui.xingxingmofashu.com/docs/en/components/select) — When the option list is long.
+- [Switch](https://ui.xingxingmofashu.com/docs/en/components/switch) — For an immediate on/off setting.
 
 ## Canonical API
 
-- [Radio Group documentation](https://xingxingmofashu.github.io/ui/docs/en/components/radio-group)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Radio Group documentation](https://ui.xingxingmofashu.com/docs/en/components/radio-group)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

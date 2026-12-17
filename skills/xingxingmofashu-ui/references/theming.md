@@ -245,5 +245,5 @@ current evergreen browsers.
 
 ## Canonical guide
 
-- [Theming](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
-- [Glass preset plugin](https://xingxingmofashu.github.io/ui/docs/en/plugins/glass-preset)
+- [Theming](https://ui.xingxingmofashu.com/docs/en/guides/theming)
+- [Glass preset plugin](https://ui.xingxingmofashu.com/docs/en/plugins/glass-preset)

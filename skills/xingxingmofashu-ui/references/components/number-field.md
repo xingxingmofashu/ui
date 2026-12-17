@@ -8,7 +8,7 @@
 
 Use for a bounded numeric value with stepper buttons and optional Intl formatting. Wrap it in Field for a label, description, and error. Use Slider for ranges along a track and Input for free-form text.
 
-Canonical: [Number Field documentation](https://xingxingmofashu.github.io/ui/docs/en/components/number-field)
+Canonical: [Number Field documentation](https://ui.xingxingmofashu.com/docs/en/components/number-field)
 
 ## Import
 
@@ -109,7 +109,7 @@ Wrap `NumberField` in `Field` to give it a visible label, description, and valid
 
 The decrement and increment controls are native `button` elements with `type="button"`. Base UI labels them `Decrease` and `Increase`, keeps them out of the tab order, and connects them to the input with `aria-controls`. The icons are decorative and hidden from assistive technology. Buttons become disabled at the `min` and `max` bounds, and disabled or read-only fields expose native states on the input.
 
-In the input, `ArrowUp` and `ArrowDown` increment and decrement by `step`, `Home` and `End` jump to `min` and `max` when those bounds are set, Alt applies `smallStep`, and Shift applies `largeStep`. Typing accepts numeric characters for the active locale, and Tab moves focus to the buttons. Set `name` to submit the numeric value through a hidden form field. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
+In the input, `ArrowUp` and `ArrowDown` increment and decrement by `step`, `Home` and `End` jump to `min` and `max` when those bounds are set, Alt applies `smallStep`, and Shift applies `largeStep`. Typing accepts numeric characters for the active locale, and Tab moves focus to the buttons. Set `name` to submit the numeric value through a hidden form field. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for labeling and form patterns.
 
 ## Gotchas
 
@@ -120,13 +120,13 @@ In the input, `ArrowUp` and `ArrowDown` increment and decrement by `step`, `Home
 
 ## Related components
 
-- [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field) — Adds a label, description, and validation message around the number field.
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — For free-form text entry.
-- [Slider](https://xingxingmofashu.github.io/ui/docs/en/components/slider) — For selecting a numeric range along a track.
-- [Form](https://xingxingmofashu.github.io/ui/docs/en/components/form) — Consolidates validation errors and submit state across fields.
+- [Field](https://ui.xingxingmofashu.com/docs/en/components/field) — Adds a label, description, and validation message around the number field.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — For free-form text entry.
+- [Slider](https://ui.xingxingmofashu.com/docs/en/components/slider) — For selecting a numeric range along a track.
+- [Form](https://ui.xingxingmofashu.com/docs/en/components/form) — Consolidates validation errors and submit state across fields.
 
 ## Canonical API
 
-- [Number Field documentation](https://xingxingmofashu.github.io/ui/docs/en/components/number-field)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Number Field documentation](https://ui.xingxingmofashu.com/docs/en/components/number-field)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)

@@ -10,7 +10,7 @@ Filtering, keyboard navigation, selection, and form submission are handled acros
 
 Use for a searchable single or multiple selection with free-text filtering. Use Select for fixed option lists without filtering, Input for free-form text, and Field to add validation messaging.
 
-Canonical: [Combobox documentation](https://xingxingmofashu.github.io/ui/docs/en/components/combobox)
+Canonical: [Combobox documentation](https://ui.xingxingmofashu.com/docs/en/components/combobox)
 
 ## Import
 
@@ -252,7 +252,7 @@ When provided, `clear` and `trigger` render through Base UI's `render` prop, so 
 
 On the focused input, `ArrowDown` and `ArrowUp` move the highlight through the options, `Enter` selects the highlighted option, `Escape` closes the popup, and typing filters the options. The popup exposes a `listbox` with `option` items, the selected option is marked, and disabled options expose `aria-disabled`. Set `name` to submit the selected value through a hidden form field; `required` participates in form validation, and disabled or read-only fields expose native states.
 
-In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label. Each remove button uses the custom element returned by `chipRemove`, or the default Base UI button with the built-in icon and a generated `Remove <label>` name when omitted. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for labeling and form patterns.
+In `multiple` mode, selected options render as chips inside the input group. Pass a custom `chips` element to customize the container; set its `aria-label` when chips are shown. Each chip is named by its option label. Each remove button uses the custom element returned by `chipRemove`, or the default Base UI button with the built-in icon and a generated `Remove <label>` name when omitted. `ArrowLeft` and `ArrowRight` move between chips, `Backspace` or `Delete` removes the focused chip, and typing from a focused chip returns to the input. Each selected value submits under `name`. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for labeling and form patterns.
 
 ## Gotchas
 
@@ -266,13 +266,13 @@ In `multiple` mode, selected options render as chips inside the input group. Pas
 
 ## Related components
 
-- [Select](https://xingxingmofashu.github.io/ui/docs/en/components/select) — For choosing from a fixed set of values without free-text filtering.
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — For free-form text entry.
-- [Field](https://xingxingmofashu.github.io/ui/docs/en/components/field) — Adds a label, description, and validation message around a form control.
-- [Form](https://xingxingmofashu.github.io/ui/docs/en/components/form) — Consolidates validation errors and submit state across fields.
+- [Select](https://ui.xingxingmofashu.com/docs/en/components/select) — For choosing from a fixed set of values without free-text filtering.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — For free-form text entry.
+- [Field](https://ui.xingxingmofashu.com/docs/en/components/field) — Adds a label, description, and validation message around a form control.
+- [Form](https://ui.xingxingmofashu.com/docs/en/components/form) — Consolidates validation errors and submit state across fields.
 
 ## Canonical API
 
-- [Combobox documentation](https://xingxingmofashu.github.io/ui/docs/en/components/combobox)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Combobox documentation](https://ui.xingxingmofashu.com/docs/en/components/combobox)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)

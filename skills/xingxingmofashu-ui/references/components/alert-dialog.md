@@ -8,7 +8,7 @@
 
 Use for destructive or irreversible confirmations that need explicit cancel and confirm actions.
 
-Canonical: [Alert Dialog documentation](https://xingxingmofashu.github.io/ui/docs/en/components/alert-dialog)
+Canonical: [Alert Dialog documentation](https://ui.xingxingmofashu.com/docs/en/components/alert-dialog)
 
 ## Import
 
@@ -99,7 +99,7 @@ export default function AlertDialogBasicDemo() {
 
 `AlertDialog` renders a modal `alertdialog` named by `title` and described by `description`. Focus moves into the popup, stays trapped while it is open, and returns to the trigger when it closes.
 
-`onCancel` and `onConfirm` both close the dialog immediately because the actions are rendered inside `AlertDialog.Close`. To keep the dialog open while async work runs, control `open` and delay setting it to `false` until the work finishes. Escape closes the dialog without calling `onCancel` or `onConfirm`; guard the flow in `onOpenChange` when Escape must not dismiss it. The backdrop never closes an alert dialog, so keep the cancel action visible. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for overlay focus rules.
+`onCancel` and `onConfirm` both close the dialog immediately because the actions are rendered inside `AlertDialog.Close`. To keep the dialog open while async work runs, control `open` and delay setting it to `false` until the work finishes. Escape closes the dialog without calling `onCancel` or `onConfirm`; guard the flow in `onOpenChange` when Escape must not dismiss it. The backdrop never closes an alert dialog, so keep the cancel action visible. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for overlay focus rules.
 
 ## Gotchas
 
@@ -111,13 +111,13 @@ export default function AlertDialogBasicDemo() {
 
 ## Related components
 
-- [Dialog](https://xingxingmofashu.github.io/ui/docs/en/components/dialog) — For general-purpose modal content that can be dismissed more freely.
-- [Drawer](https://xingxingmofashu.github.io/ui/docs/en/components/drawer) — For edge-aligned panels on small screens.
-- [Button](https://xingxingmofashu.github.io/ui/docs/en/components/button) — The action style rendered in the footer.
+- [Dialog](https://ui.xingxingmofashu.com/docs/en/components/dialog) — For general-purpose modal content that can be dismissed more freely.
+- [Drawer](https://ui.xingxingmofashu.com/docs/en/components/drawer) — For edge-aligned panels on small screens.
+- [Button](https://ui.xingxingmofashu.com/docs/en/components/button) — The action style rendered in the footer.
 
 ## Canonical API
 
-- [Alert Dialog documentation](https://xingxingmofashu.github.io/ui/docs/en/components/alert-dialog)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Alert Dialog documentation](https://ui.xingxingmofashu.com/docs/en/components/alert-dialog)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

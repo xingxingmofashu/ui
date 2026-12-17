@@ -10,7 +10,7 @@ Unlike `AlertDialog`, which always blocks backdrop dismissal, `Dialog` can be di
 
 Use for general-purpose modal content with a custom footer action area.
 
-Canonical: [Dialog documentation](https://xingxingmofashu.github.io/ui/docs/en/components/dialog)
+Canonical: [Dialog documentation](https://ui.xingxingmofashu.com/docs/en/components/dialog)
 
 ## Import
 
@@ -112,7 +112,7 @@ export default function DialogBasicDemo() {
 
 `Dialog` renders a modal `dialog` named by `title` and described by `description`. Focus moves into the popup, stays trapped while it is open, and returns to the trigger when it closes.
 
-`Escape` and backdrop clicks close it by default. `disablePointerDismissal` stops backdrop clicks only; Escape still closes the dialog. Provide a visible close action in `footer`. `modal={false}` relaxes focus trapping and scroll locking. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for overlay focus rules.
+`Escape` and backdrop clicks close it by default. `disablePointerDismissal` stops backdrop clicks only; Escape still closes the dialog. Provide a visible close action in `footer`. `modal={false}` relaxes focus trapping and scroll locking. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for overlay focus rules.
 
 ## Gotchas
 
@@ -124,13 +124,13 @@ export default function DialogBasicDemo() {
 
 ## Related components
 
-- [Alert Dialog](https://xingxingmofashu.github.io/ui/docs/en/components/alert-dialog) — For destructive confirmations that must not dismiss on backdrop press.
-- [Drawer](https://xingxingmofashu.github.io/ui/docs/en/components/drawer) — For edge-aligned panels and mobile layouts.
-- [Popover](https://xingxingmofashu.github.io/ui/docs/en/components/popover) — For compact, non-modal content.
+- [Alert Dialog](https://ui.xingxingmofashu.com/docs/en/components/alert-dialog) — For destructive confirmations that must not dismiss on backdrop press.
+- [Drawer](https://ui.xingxingmofashu.com/docs/en/components/drawer) — For edge-aligned panels and mobile layouts.
+- [Popover](https://ui.xingxingmofashu.com/docs/en/components/popover) — For compact, non-modal content.
 
 ## Canonical API
 
-- [Dialog documentation](https://xingxingmofashu.github.io/ui/docs/en/components/dialog)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Dialog documentation](https://ui.xingxingmofashu.com/docs/en/components/dialog)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

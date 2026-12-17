@@ -8,7 +8,7 @@
 
 Use for a single value or a range along a track.
 
-Canonical: [Slider documentation](https://xingxingmofashu.github.io/ui/docs/en/components/slider)
+Canonical: [Slider documentation](https://ui.xingxingmofashu.com/docs/en/components/slider)
 
 ## Import
 
@@ -101,7 +101,7 @@ export default function SliderBasicDemo() {
 
 Each thumb is a `slider` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and a name from `aria-label`, `aria-labelledby`, or `getAriaLabel`.
 
-Arrow keys change the value by `step`, and `Page Up` and `Page Down` use `largeStep`. `Home` and `End` move a single-value slider to its bounds; on a range slider they move the focused thumb to the adjacent thumb boundary, while the outer thumbs still reach the bounds. Range sliders need a distinct name for every thumb. `aria-invalid` and `aria-errormessage` reach the underlying range input. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for naming examples.
+Arrow keys change the value by `step`, and `Page Up` and `Page Down` use `largeStep`. `Home` and `End` move a single-value slider to its bounds; on a range slider they move the focused thumb to the adjacent thumb boundary, while the outer thumbs still reach the bounds. Range sliders need a distinct name for every thumb. `aria-invalid` and `aria-errormessage` reach the underlying range input. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for naming examples.
 
 ## Gotchas
 
@@ -113,13 +113,13 @@ Arrow keys change the value by `step`, and `Page Up` and `Page Down` use `largeS
 
 ## Related components
 
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — For an exact numeric value typed by the user.
-- [Progress](https://xingxingmofashu.github.io/ui/docs/en/components/progress) — For read-only task completion.
-- [Switch](https://xingxingmofashu.github.io/ui/docs/en/components/switch) — For an immediate binary setting.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — For an exact numeric value typed by the user.
+- [Progress](https://ui.xingxingmofashu.com/docs/en/components/progress) — For read-only task completion.
+- [Switch](https://ui.xingxingmofashu.com/docs/en/components/switch) — For an immediate binary setting.
 
 ## Canonical API
 
-- [Slider documentation](https://xingxingmofashu.github.io/ui/docs/en/components/slider)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Slider documentation](https://ui.xingxingmofashu.com/docs/en/components/slider)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

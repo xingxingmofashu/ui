@@ -2,7 +2,7 @@
 
 `Field` wraps one form control with a visible label, supporting text, and a validation message. It owns the labeling and validity wiring, while the child control owns its own glass surface and interaction.
 
-Use `Field` to give `Input` a visible label, description, and validation message. Controls that already render their own label, such as `Checkbox`, `Select`, `CheckboxGroup`, `RadioGroup`, and `Switch`, keep their built-in `label` prop. Use [Fieldset](https://xingxingmofashu.github.io/ui/docs/en/components/fieldset) when several fields need one shared legend.
+Use `Field` to give `Input` a visible label, description, and validation message. Controls that already render their own label, such as `Checkbox`, `Select`, `CheckboxGroup`, `RadioGroup`, and `Switch`, keep their built-in `label` prop. Use [Fieldset](https://ui.xingxingmofashu.com/docs/en/components/fieldset) when several fields need one shared legend.
 
 > This reference mirrors the English documentation for convenience. If it disagrees with the installed package types or the canonical docs, trust the installed package and the canonical docs.
 
@@ -10,7 +10,7 @@ Use `Field` to give `Input` a visible label, description, and validation message
 
 Use to label and validate a single form control; pair it with Input.
 
-Canonical: [Field documentation](https://xingxingmofashu.github.io/ui/docs/en/components/field)
+Canonical: [Field documentation](https://ui.xingxingmofashu.com/docs/en/components/field)
 
 ## Import
 
@@ -92,7 +92,7 @@ Native `<div>` attributes and `ref` are forwarded to the field root. The child c
 
 `Field` renders a real `<label>` linked to the control. `description` and `error` register their ids with the control's `aria-describedby`; an error also sets `aria-invalid` on the control.
 
-Keyboard behavior belongs to the wrapped control. Use `label` rather than a placeholder so the accessible name survives zoom, translation, and voice control. Group controls keep their own `label`; use `Fieldset` for a shared legend. When the field is disabled, the label and message fade and the control is disabled through the shared field state. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+Keyboard behavior belongs to the wrapped control. Use `label` rather than a placeholder so the accessible name survives zoom, translation, and voice control. Group controls keep their own `label`; use `Fieldset` for a shared legend. When the field is disabled, the label and message fade and the control is disabled through the shared field state. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -104,13 +104,13 @@ Keyboard behavior belongs to the wrapped control. Use `label` rather than a plac
 
 ## Related components
 
-- [Input](https://xingxingmofashu.github.io/ui/docs/en/components/input) — The standard text field to place inside `Field`.
-- [Fieldset](https://xingxingmofashu.github.io/ui/docs/en/components/fieldset) — Groups related fields under one shared legend.
-- [Checkbox Group](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox-group) — A grouped control that keeps its own label and description.
+- [Input](https://ui.xingxingmofashu.com/docs/en/components/input) — The standard text field to place inside `Field`.
+- [Fieldset](https://ui.xingxingmofashu.com/docs/en/components/fieldset) — Groups related fields under one shared legend.
+- [Checkbox Group](https://ui.xingxingmofashu.com/docs/en/components/checkbox-group) — A grouped control that keeps its own label and description.
 
 ## Canonical API
 
-- [Field documentation](https://xingxingmofashu.github.io/ui/docs/en/components/field)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Field documentation](https://ui.xingxingmofashu.com/docs/en/components/field)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

@@ -8,7 +8,7 @@
 
 Use for a set of related toggle buttons with single or multiple selection.
 
-Canonical: [Toggle Group documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toggle-group)
+Canonical: [Toggle Group documentation](https://ui.xingxingmofashu.com/docs/en/components/toggle-group)
 
 ## Import
 
@@ -113,7 +113,7 @@ Items do not accept `pressed` or `defaultPressed`; the group `value` / `defaultV
 
 `ToggleGroup` renders a `group` whose items are toggle buttons with `aria-pressed`. Name the group with `aria-label` or `aria-labelledby`; icon-only items need their own name.
 
-Arrow keys move focus within the group, `Home` and `End` jump to the ends, and `Space` or `Enter` toggles the focused item. In single-selection mode, the group value is the single source of truth; control it when the selection must not be cleared. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for keyboard details.
+Arrow keys move focus within the group, `Home` and `End` jump to the ends, and `Space` or `Enter` toggles the focused item. In single-selection mode, the group value is the single source of truth; control it when the selection must not be cleared. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for keyboard details.
 
 ## Gotchas
 
@@ -125,13 +125,13 @@ Arrow keys move focus within the group, `Home` and `End` jump to the ends, and `
 
 ## Related components
 
-- [Toggle](https://xingxingmofashu.github.io/ui/docs/en/components/toggle) — For a single pressed button.
-- [Tabs](https://xingxingmofashu.github.io/ui/docs/en/components/tabs) — For switching between content panels.
-- [Radio Group](https://xingxingmofashu.github.io/ui/docs/en/components/radio-group) — For a form choice among exclusive options.
+- [Toggle](https://ui.xingxingmofashu.com/docs/en/components/toggle) — For a single pressed button.
+- [Tabs](https://ui.xingxingmofashu.com/docs/en/components/tabs) — For switching between content panels.
+- [Radio Group](https://ui.xingxingmofashu.com/docs/en/components/radio-group) — For a form choice among exclusive options.
 
 ## Canonical API
 
-- [Toggle Group documentation](https://xingxingmofashu.github.io/ui/docs/en/components/toggle-group)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Toggle Group documentation](https://ui.xingxingmofashu.com/docs/en/components/toggle-group)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

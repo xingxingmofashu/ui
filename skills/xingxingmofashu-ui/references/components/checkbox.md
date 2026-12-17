@@ -10,7 +10,7 @@ The tile keeps the glass surface when unchecked; when checked it fills with `--u
 
 Use for independent boolean choices, including the mixed state.
 
-Canonical: [Checkbox documentation](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox)
+Canonical: [Checkbox documentation](https://ui.xingxingmofashu.com/docs/en/components/checkbox)
 
 ## Import
 
@@ -109,7 +109,7 @@ export default function CheckboxBasicDemo() {
 
 `Checkbox` renders a focusable element with `role="checkbox"` and `aria-checked` (a `<span>` by default), plus a hidden native checkbox for form submission. The visible `label` names it and `description` is linked with `aria-describedby`; explicit ARIA names take precedence.
 
-`Space` toggles the focused control. `indeterminate` sets `aria-checked="mixed"`. Use `required` when a checked state is mandatory, and see the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for form patterns.
+`Space` toggles the focused control. `indeterminate` sets `aria-checked="mixed"`. Use `required` when a checked state is mandatory, and see the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for form patterns.
 
 ## Gotchas
 
@@ -121,13 +121,13 @@ export default function CheckboxBasicDemo() {
 
 ## Related components
 
-- [Switch](https://xingxingmofashu.github.io/ui/docs/en/components/switch) — For settings that take effect immediately.
-- [Radio Group](https://xingxingmofashu.github.io/ui/docs/en/components/radio-group) — For choosing one option from a small set.
-- [Toggle](https://xingxingmofashu.github.io/ui/docs/en/components/toggle) — For a one-off pressed action.
+- [Switch](https://ui.xingxingmofashu.com/docs/en/components/switch) — For settings that take effect immediately.
+- [Radio Group](https://ui.xingxingmofashu.com/docs/en/components/radio-group) — For choosing one option from a small set.
+- [Toggle](https://ui.xingxingmofashu.com/docs/en/components/toggle) — For a one-off pressed action.
 
 ## Canonical API
 
-- [Checkbox documentation](https://xingxingmofashu.github.io/ui/docs/en/components/checkbox)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Checkbox documentation](https://ui.xingxingmofashu.com/docs/en/components/checkbox)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

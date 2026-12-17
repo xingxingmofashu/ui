@@ -10,7 +10,7 @@ Keep the trigger's accessible name aligned with the tooltip content. Icon-only t
 
 Use for a short, non-interactive hint on hover or focus.
 
-Canonical: [Tooltip documentation](https://xingxingmofashu.github.io/ui/docs/en/components/tooltip)
+Canonical: [Tooltip documentation](https://ui.xingxingmofashu.com/docs/en/components/tooltip)
 
 ## Import
 
@@ -105,7 +105,7 @@ export default function TooltipBasicDemo() {
 
 `Tooltip` opens when the trigger is hovered or receives keyboard focus and closes on blur, `Escape`, or an outside press. The popup is visual-only: it is not exposed as a description, and tooltips are not available to touch or screen reader users. The trigger must carry its full accessible name from visible text, `aria-label`, or `aria-labelledby`.
 
-Tooltip content must be short and supplementary. Do not put interactive controls or unique information inside a tooltip, because some users may never open it. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for label and focus guidance.
+Tooltip content must be short and supplementary. Do not put interactive controls or unique information inside a tooltip, because some users may never open it. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for label and focus guidance.
 
 ## Gotchas
 
@@ -117,13 +117,13 @@ Tooltip content must be short and supplementary. Do not put interactive controls
 
 ## Related components
 
-- [Popover](https://xingxingmofashu.github.io/ui/docs/en/components/popover) — For richer content, actions, and non-modal focus.
-- [Button](https://xingxingmofashu.github.io/ui/docs/en/components/button) — The usual tooltip trigger.
-- [Menu](https://xingxingmofashu.github.io/ui/docs/en/components/menu) — For a list of actions anchored to a trigger.
+- [Popover](https://ui.xingxingmofashu.com/docs/en/components/popover) — For richer content, actions, and non-modal focus.
+- [Button](https://ui.xingxingmofashu.com/docs/en/components/button) — The usual tooltip trigger.
+- [Menu](https://ui.xingxingmofashu.com/docs/en/components/menu) — For a list of actions anchored to a trigger.
 
 ## Canonical API
 
-- [Tooltip documentation](https://xingxingmofashu.github.io/ui/docs/en/components/tooltip)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Tooltip documentation](https://ui.xingxingmofashu.com/docs/en/components/tooltip)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

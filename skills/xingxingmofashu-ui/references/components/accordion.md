@@ -8,7 +8,7 @@
 
 Use for FAQs, settings sections, or any set of disclosure panels that share one glass surface.
 
-Canonical: [Accordion documentation](https://xingxingmofashu.github.io/ui/docs/en/components/accordion)
+Canonical: [Accordion documentation](https://ui.xingxingmofashu.com/docs/en/components/accordion)
 
 ## Import
 
@@ -122,7 +122,7 @@ Native `<div>` attributes and `ref` are forwarded to the root and to each item r
 
 Each entry renders a native button inside a real heading (an `<h3>` by default). The trigger exposes `aria-expanded`; while its panel is open, it also exposes `aria-controls`. The panel is labelled by its trigger. `Enter` or `Space` toggles the focused panel. Disabled triggers stay in the document but are skipped by the Tab key.
 
-Keep the heading text meaningful; the visual style is not a substitute for a real document outline. See the [accessibility guide](https://xingxingmofashu.github.io/ui/docs/en/guides/accessibility) for shared interaction patterns.
+Keep the heading text meaningful; the visual style is not a substitute for a real document outline. See the [accessibility guide](https://ui.xingxingmofashu.com/docs/en/guides/accessibility) for shared interaction patterns.
 
 ## Gotchas
 
@@ -133,13 +133,13 @@ Keep the heading text meaningful; the visual style is not a substitute for a rea
 
 ## Related components
 
-- [Tabs](https://xingxingmofashu.github.io/ui/docs/en/components/tabs) — For switching between sibling views instead of stacking disclosures.
-- [Toggle](https://xingxingmofashu.github.io/ui/docs/en/components/toggle) — For a single on/off action without a panel.
-- [Scroll Area](https://xingxingmofashu.github.io/ui/docs/en/components/scroll-area) — When an expanded panel needs its own scroll container.
+- [Tabs](https://ui.xingxingmofashu.com/docs/en/components/tabs) — For switching between sibling views instead of stacking disclosures.
+- [Toggle](https://ui.xingxingmofashu.com/docs/en/components/toggle) — For a single on/off action without a panel.
+- [Scroll Area](https://ui.xingxingmofashu.com/docs/en/components/scroll-area) — When an expanded panel needs its own scroll container.
 
 ## Canonical API
 
-- [Accordion documentation](https://xingxingmofashu.github.io/ui/docs/en/components/accordion)
-- [Full documentation (llms-full.txt)](https://xingxingmofashu.github.io/ui/llms-full.txt)
-- [Theming guide](https://xingxingmofashu.github.io/ui/docs/en/guides/theming)
+- [Accordion documentation](https://ui.xingxingmofashu.com/docs/en/components/accordion)
+- [Full documentation (llms-full.txt)](https://ui.xingxingmofashu.com/llms-full.txt)
+- [Theming guide](https://ui.xingxingmofashu.com/docs/en/guides/theming)
 

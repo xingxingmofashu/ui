@@ -1,6 +1,6 @@
 const siteOrigin =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://xingxingmofashu.github.io";
+  "https://ui.xingxingmofashu.com";
 
 const pathPrefix =
   process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") || "";

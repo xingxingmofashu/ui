@@ -32,11 +32,11 @@ Switch, Tabs, Toast, Toggle, Toggle Group, Toolbar, and Tooltip.
 
 ## Documentation
 
-- [English](https://xingxingmofashu.github.io/ui/docs/en/get-started/introduction)
-- [简体中文](https://xingxingmofashu.github.io/ui/docs/zh/get-started/introduction)
-- [llms.txt](https://xingxingmofashu.github.io/ui/llms.txt) — a compact index for
+- [English](https://ui.xingxingmofashu.com/docs/en/get-started/introduction)
+- [简体中文](https://ui.xingxingmofashu.com/docs/zh/get-started/introduction)
+- [llms.txt](https://ui.xingxingmofashu.com/llms.txt) — a compact index for
   language models and agents
-- [llms-full.txt](https://xingxingmofashu.github.io/ui/llms-full.txt) — every
+- [llms-full.txt](https://ui.xingxingmofashu.com/llms-full.txt) — every
   guide and component page in one file
 
 ## Agent skill
