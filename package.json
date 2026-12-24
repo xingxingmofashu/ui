@@ -34,6 +34,26 @@
       "import": "./dist/theme/*.mjs",
       "default": "./dist/theme/*.mjs"
     },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "default": "./dist/react/index.mjs"
+    },
+    "./react/*": {
+      "types": "./dist/react/*.d.ts",
+      "import": "./dist/react/*.mjs",
+      "default": "./dist/react/*.mjs"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.mjs",
+      "default": "./dist/vue/index.mjs"
+    },
+    "./vue/*": {
+      "types": "./dist/vue/*.d.ts",
+      "import": "./dist/vue/*.mjs",
+      "default": "./dist/vue/*.mjs"
+    },
     "./index.css": "./dist/index.css",
     "./plugins/*/index.css": "./dist/plugins/*/index.css",
     "./plugins/*": {
@@ -79,9 +99,13 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "test": "vitest run",
+    "test:react": "vitest run test/components test/react test/plugins test/ssr.test.tsx test/starter.test.ts test/utils test/shared",
+    "test:vue": "vitest run test/vue",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "pnpm typecheck:react && pnpm typecheck:vue",
+    "typecheck:react": "tsc --noEmit",
+    "typecheck:vue": "vue-tsc --noEmit",
     "docs:dev": "pnpm --filter @xingxingmofashu/docs dev",
     "docs:build": "pnpm --filter @xingxingmofashu/docs build",
     "docs:typecheck": "pnpm --filter @xingxingmofashu/docs typecheck",
@@ -108,7 +132,12 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/react": "catalog:",
+    "@ui-sdk/vue": "catalog:",
     "@vitest/coverage-v8": "catalog:",
+    "@vue/server-renderer": "catalog:",
+    "@vue/test-utils": "catalog:",
     "axe-core": "catalog:",
     "cf": "^1.1.0",
     "husky": "catalog:",
@@ -119,11 +148,31 @@
     "typescript": "catalog:",
     "unbuild": "catalog:",
     "vite": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
   },
   "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "@ui-sdk/vue": "0.1.0-beta.26",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": ">=4.0.0"
+    "tailwindcss": ">=4.0.0",
+    "vue": ">=3.5"
+  },
+  "peerDependenciesMeta": {
+    "@ui-sdk/core": {
+      "optional": true
+    },
+    "@ui-sdk/react": {
+      "optional": true
+    },
+    "@ui-sdk/vue": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   }
 }

@@ -3,7 +3,7 @@ import { tv } from "tailwind-variants";
 export default tv({
   slots: {
     root: [
-      "group/accordion relative grid w-full min-w-0 rounded-[1.5rem] text-ui-ink",
+      "group/accordion relative isolate grid w-full min-w-0 rounded-[1.5rem] text-ui-ink",
       "[--ui-accordion-divider:color-mix(in_srgb,var(--ui-ink)_14%,transparent)]",
       "[--ui-accordion-hover:color-mix(in_srgb,var(--ui-ink)_5%,transparent)]",
       "data-[disabled]:opacity-60",
@@ -20,7 +20,7 @@ export default tv({
     overlay: "ui-glass-rim",
     content: "relative z-10 overflow-hidden rounded-[inherit]",
     item: [
-      "group/item relative min-w-0",
+      "group/item relative z-10 min-w-0",
       "border-b border-[var(--ui-accordion-divider)] last:border-b-0",
     ],
     header: "m-0 min-w-0",
@@ -33,6 +33,7 @@ export default tv({
       "hover:bg-[var(--ui-accordion-hover)] hover:text-ui-ink-active",
       "focus-visible:z-[1] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ui-glass-focus",
       "data-[panel-open]:border-[var(--ui-accordion-divider)] data-[panel-open]:text-ui-ink-active",
+      "data-[open]:border-[var(--ui-accordion-divider)] data-[open]:text-ui-ink-active",
       "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
     ],
     title: [
@@ -43,7 +44,7 @@ export default tv({
       "ui-glass-chip relative inline-flex shrink-0 items-center justify-center rounded-full",
       "size-[var(--ui-accordion-indicator-size)] text-ui-ink",
       "transition-[rotate,background-color,color] duration-300 ease-[cubic-bezier(0.5,0,0,1)]",
-      "group-data-[panel-open]/trigger:rotate-45",
+      "group-data-[panel-open]/trigger:rotate-45 group-data-[open]/trigger:rotate-45",
       "motion-reduce:transition-none",
     ],
     indicatorIcon: "block size-[var(--ui-accordion-icon-size)]",

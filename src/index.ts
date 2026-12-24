@@ -90,3 +90,13 @@ export {
   type ToolbarToggleProps,
 } from "./components/toolbar";
 export { Tooltip, type TooltipProps } from "./components/tooltip";
+export { mergeUI, type UISlots } from "./utils/ui";
+export {
+  DEFAULT_GLASS_PRESET,
+  GLASS_PRESETS,
+  getGlassPresetScript,
+  glassPresets,
+  isGlassPreset,
+  type GlassPreset,
+  type GlassPresetScriptOptions,
+} from "./shared/glass-preset";
