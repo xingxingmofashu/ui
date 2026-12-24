@@ -12,6 +12,5 @@ export default defineBuildConfig({
       addRelativeDeclarationExtensions: true,
     },
   ],
-  clean: true,
-  failOnWarn: false,
+  clean: false,
 });
