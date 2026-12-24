@@ -11,7 +11,8 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 - `pnpm typecheck` — `tsc` for React plus `vue-tsc` for Vue.
 - `pnpm test` — Vitest suite; `pnpm test:react`, `pnpm test:vue`.
 - `pnpm docs:dev|build|typecheck` — Fumadocs site in `docs/`.
-- `pnpm playground:dev|build|typecheck` — Vite REPL in `playground/`.
+- `pnpm playgrounds:react:dev|build|typecheck` — React Vite REPL in `playgrounds/react/`.
+- `pnpm playgrounds:vue:dev|build|typecheck` — Vue Vite playground in `playgrounds/vue/`.
 
 ## Structure
 

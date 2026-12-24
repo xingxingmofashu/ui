@@ -41,7 +41,7 @@ describe("v2 Dialog", () => {
     expect(dialog).toHaveAttribute("aria-labelledby", title.id);
     expect(dialog).toHaveAttribute("aria-describedby", description.id);
     expect(dialog).toHaveClass("max-w-md");
-    expect(dialog).toHaveClass("p-5");
+    expect(dialog.querySelector('[data-ui-slot="content"]')).toHaveClass("p-5");
     expect(dialog).toHaveClass("content-class");
     expect(dialog.querySelector('[data-ui-slot="glass"]')).toHaveClass(
       "ui-glass",

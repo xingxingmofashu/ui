@@ -62,7 +62,8 @@ describe("v2 Vue Dialog", () => {
     const description = findSlot(dialog!, "dialog-description")!;
     const close = dialog!.querySelector<HTMLElement>('[data-slot="dialog-close"]')!;
 
-    expect(dialog).toHaveClass("max-w-md", "p-5", "content-class");
+    expect(dialog).toHaveClass("max-w-md", "content-class");
+    expect(dialog!.querySelector('[data-ui-slot="content"]')).toHaveClass("p-5");
     expect(dialog).toHaveAttribute("aria-labelledby", title.id);
     expect(dialog).toHaveAttribute("aria-describedby", description.id);
     expect(dialog!.querySelector('[data-ui-slot="glass"]')).toHaveClass(

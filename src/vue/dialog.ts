@@ -131,7 +131,11 @@ const DialogContent = defineComponent({
               }),
             ],
           ),
-          ...(defaultSlot?.(slotProps) ?? []),
+          h(
+            "div",
+            { "data-ui-slot": "content", class: styles.content() },
+            defaultSlot?.(slotProps) ?? [],
+          ),
         ],
       };
 
@@ -139,11 +143,7 @@ const DialogContent = defineComponent({
         UIDialogContent,
         {
           ...attrs,
-          class: cn(
-            styles.popup(),
-            styles.content(),
-            normalizeClass(attrs.class),
-          ),
+          class: cn(styles.popup(), normalizeClass(attrs.class)),
         },
         mergedSlots,
       );

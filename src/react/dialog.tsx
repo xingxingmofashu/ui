@@ -102,7 +102,7 @@ function DialogContent({
     <UIDialogContent
       {...props}
       style={style}
-      className={cn(styles.popup(), styles.content(), className)}
+      className={cn(styles.popup(), className)}
     >
       {(state) => (
         <>
@@ -117,7 +117,9 @@ function DialogContent({
               className={cn(styles.overlay(), ui?.overlay)}
             />
           </span>
-          {typeof children === "function" ? children(state) : children}
+          <div data-ui-slot="content" className={styles.content()}>
+            {typeof children === "function" ? children(state) : children}
+          </div>
         </>
       )}
     </UIDialogContent>

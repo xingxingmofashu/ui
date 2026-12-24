@@ -57,7 +57,8 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm docs:dev        # http://localhost:3001
-pnpm playground:dev  # http://localhost:3002
+pnpm playgrounds:react:dev  # http://localhost:3002
+pnpm playgrounds:vue:dev    # http://localhost:3003
 ```
 
 ## License

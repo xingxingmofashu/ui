@@ -20,7 +20,7 @@ The v2 docs currently cover installation and the parts-based API for Button, Dia
 
 ## Examples
 
-- `components/examples/<component>/basic.tsx` — live demos loaded by the docs site and the playground REPL.
+- `components/examples/<component>/basic.tsx` — live demos loaded by the docs site and the playgrounds.
 - `components/examples/registry.ts` — discovers demos with `import.meta.glob`.
 - Keep demos standalone and importing only from `@xingxingmofashu/ui/*`, React, and `lucide-react`.
 

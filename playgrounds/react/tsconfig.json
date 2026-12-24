@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@xingxingmofashu/ui": ["../../src/index.ts"],
+      "@xingxingmofashu/ui/react": ["../../src/react/index.ts"],
+      "@xingxingmofashu/ui/react/accordion": ["../../src/react/index.ts"],
+      "@xingxingmofashu/ui/react/button": ["../../src/react/index.ts"],
+      "@xingxingmofashu/ui/react/dialog": ["../../src/react/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -12,6 +12,6 @@ Bilingual Fumadocs site for `@xingxingmofashu/ui` v2.
 
 - Keep English and Chinese pages in sync (`content/docs/en`, `content/docs/zh`).
 - Use only live examples that exist under `components/examples/<component>/basic.tsx`.
-- Examples import from `@xingxingmofashu/ui/react/*`; update `playground/src/repl/modules.ts` when adding a new subpath import.
+- Examples import from `@xingxingmofashu/ui/react/*`; update `playgrounds/react/src/repl/modules.ts` when adding a new subpath import.
 - Do not reference components not yet migrated to v2.
 - Docs use Fumadocs' black-and-white theme; no accent colors.

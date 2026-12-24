@@ -13,7 +13,7 @@ type ExampleGroup = {
 };
 
 const loaders = import.meta.glob<string>(
-  "../../../docs/components/examples/*/basic.tsx",
+  "../../../../docs/components/examples/*/basic.tsx",
   {
     query: "?raw",
     import: "default",

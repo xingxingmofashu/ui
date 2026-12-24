@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     fs: {
-      allow: [fileURLToPath(new URL("..", import.meta.url))],
+      allow: [fileURLToPath(new URL("../..", import.meta.url))],
     },
   },
   worker: {
@@ -23,18 +23,18 @@ export default defineConfig({
     alias: [
       {
         find: /^@xingxingmofashu\/ui$/,
-        replacement: fileURLToPath(new URL("../src/index.ts", import.meta.url)),
+        replacement: fileURLToPath(new URL("../../src/index.ts", import.meta.url)),
       },
       {
         find: /^@xingxingmofashu\/ui\/react$/,
         replacement: fileURLToPath(
-          new URL("../src/react/index.ts", import.meta.url),
+          new URL("../../src/react/index.ts", import.meta.url),
         ),
       },
       {
         find: /^@xingxingmofashu\/ui\/react\/(accordion|button|dialog)$/,
         replacement: fileURLToPath(
-          new URL("../src/react/index.ts", import.meta.url),
+          new URL("../../src/react/index.ts", import.meta.url),
         ),
       },
     ],
