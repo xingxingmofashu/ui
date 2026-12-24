@@ -96,11 +96,7 @@
     "prepublishOnly": "pnpm lint && pnpm build && pnpm typecheck && pnpm test",
     "release": "release-it",
     "playgrounds:react:dev": "pnpm --filter @xingxingmofashu/playground-react dev",
-    "playgrounds:react:build": "pnpm --filter @xingxingmofashu/playground-react build",
-    "playgrounds:react:typecheck": "pnpm --filter @xingxingmofashu/playground-react typecheck",
-    "playgrounds:vue:dev": "pnpm --filter @xingxingmofashu/playground-vue dev",
-    "playgrounds:vue:build": "pnpm --filter @xingxingmofashu/playground-vue build",
-    "playgrounds:vue:typecheck": "pnpm --filter @xingxingmofashu/playground-vue typecheck"
+    "playgrounds:vue:dev": "pnpm --filter @xingxingmofashu/playground-vue dev"
   },
   "dependencies": {
     "cn": "catalog:",
