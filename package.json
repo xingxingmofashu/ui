@@ -11,8 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "pnpm --filter ./packages/core build && pnpm --filter ./packages/react build && pnpm --filter ./packages/vue build && pnpm build:merge",
-    "build:merge": "node scripts/merge-packages.mjs",
+    "build": "pnpm --filter ./packages/core build && pnpm --filter ./packages/react build && pnpm --filter ./packages/vue build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "test": "vitest run",
@@ -27,6 +26,7 @@
     "docs:typecheck": "pnpm --filter @xingxingmofashu/docs typecheck",
     "prepare": "husky",
     "release": "release-it",
+    "sync:versions": "node -e \"const fs=require('node:fs'),v=require('./package.json').version;for(const n of ['core','react','vue']){const f='./packages/'+n+'/package.json',p=JSON.parse(fs.readFileSync(f,'utf8'));p.version=v;fs.writeFileSync(f,JSON.stringify(p,null,2)+'\\n')}\"",
     "playgrounds:react:dev": "pnpm --filter @xingxingmofashu/playground-react dev",
     "playgrounds:vue:dev": "pnpm --filter @xingxingmofashu/playground-vue dev"
   },

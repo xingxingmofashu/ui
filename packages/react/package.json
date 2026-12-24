@@ -63,7 +63,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "unbuild && node ../../scripts/flatten-dist.mjs"
+    "build": "unbuild"
   },
   "dependencies": {
     "@xingxingmofashu/ui": "workspace:*",

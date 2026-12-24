@@ -75,6 +75,6 @@
   },
   "hooks": {
     "before:init": ["pnpm lint", "pnpm test", "pnpm typecheck"],
-    "after:bump": ["node scripts/sync-versions.mjs"]
+    "after:bump": ["pnpm sync:versions"]
   }
 }

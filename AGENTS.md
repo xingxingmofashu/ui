@@ -16,7 +16,7 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 
 ## Structure
 
-- `packages/core/` — `@xingxingmofashu/ui`, framework-agnostic shared layer (`src/theme/*`, `src/shared/*`, `src/index.css`).
+- `packages/core/` — `@xingxingmofashu/ui`, framework-agnostic shared layer (`src/theme/`, `src/utils/`, `src/index.css`).
 - `packages/react/` — `@xingxingmofashu/ui/react`, React parts (`src/components/*`, `src/index.ts`).
 - `packages/vue/` — `@xingxingmofashu/ui/vue`, Vue parts (`src/components/*`, `src/index.ts`).
 - `test/react`, `test/vue`, `test/support` — Vitest suites and jsdom shims for UI SDK popups.
