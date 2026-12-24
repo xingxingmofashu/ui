@@ -7,15 +7,28 @@ import {
   type ReplRunResult,
 } from "./runtime";
 
-const COMPILE_URI = monaco.Uri.parse("file:///repl-compile.tsx");
+type ReplCompileOptions = ReplRunOptions & {
+  transformSource?: (source: string) => Promise<string> | string;
+};
 
 let compileModel: monaco.editor.ITextModel | null = null;
+let compileUri: string | null = null;
 
-function getCompileModel(source: string) {
-  if (!compileModel || compileModel.isDisposed()) {
-    const existing = monaco.editor.getModel(COMPILE_URI);
+function getCompileModel(source: string, fileName: string) {
+  const extension = fileName.endsWith(".tsx") ? ".tsx" : ".ts";
+  const uri = `file:///repl-compile${extension}`;
+
+  if (
+    !compileModel ||
+    compileModel.isDisposed() ||
+    compileUri !== uri
+  ) {
+    compileModel?.dispose();
+    const parsed = monaco.Uri.parse(uri);
+    const existing = monaco.editor.getModel(parsed);
     compileModel =
-      existing ?? monaco.editor.createModel(source, "typescript", COMPILE_URI);
+      existing ?? monaco.editor.createModel(source, "typescript", parsed);
+    compileUri = uri;
   }
 
   if (compileModel.getValue() !== source) {
@@ -42,13 +55,13 @@ async function getTypeScriptWorker() {
   );
 }
 
-async function compileTsx(source: string) {
-  const model = getCompileModel(source);
+async function compileTsx(source: string, fileName = "App.tsx") {
+  const model = getCompileModel(source, fileName);
   const getWorker = await getTypeScriptWorker();
+  const modelFileName = model.uri.toString();
   const worker = await getWorker(model.uri);
-  const fileName = model.uri.toString();
 
-  const diagnostics = await worker.getSyntacticDiagnostics(fileName);
+  const diagnostics = await worker.getSyntacticDiagnostics(modelFileName);
 
   if (diagnostics.length > 0) {
     const diagnostic = diagnostics[0];
@@ -59,7 +72,7 @@ async function compileTsx(source: string) {
     );
   }
 
-  const emit = await worker.getEmitOutput(fileName);
+  const emit = await worker.getEmitOutput(modelFileName);
   const output = emit.outputFiles.find((file) => file.name.endsWith(".js"));
 
   if (!output) {
@@ -81,13 +94,17 @@ type ReplCompileResult = ReplRunResult & {
 
 async function runRepl(
   source: string,
-  options: ReplRunOptions,
+  options: ReplCompileOptions,
 ): Promise<ReplCompileResult> {
   const startedAt = performance.now();
   let compiled: string;
 
   try {
-    compiled = await compileTsx(source);
+    const input = options.transformSource
+      ? await options.transformSource(source)
+      : source;
+
+    compiled = await compileTsx(input, options.fileName);
   } catch (error) {
     throw new ReplExecutionError("compile", error);
   }
@@ -101,3 +118,4 @@ async function runRepl(
 }
 
 export { runRepl };
+export type { ReplCompileOptions };

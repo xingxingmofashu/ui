@@ -1,0 +1,25 @@
+{
+  "name": "@xingxingmofashu/playground-repl",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./adapter": "./src/core/adapter.ts",
+    "./compiler": "./src/core/compiler.ts",
+    "./monaco": "./src/core/monaco.ts",
+    "./runtime": "./src/core/runtime.ts",
+    "./tailwind-runtime": "./src/core/tailwind-runtime.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "@tailwindcss/browser": "catalog:",
+    "@ui-sdk/core": "catalog:",
+    "monaco-editor": "catalog:",
+    "tailwindcss": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

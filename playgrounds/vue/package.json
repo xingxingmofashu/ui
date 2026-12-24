@@ -9,6 +9,7 @@
   "dependencies": {
     "@ui-sdk/core": "catalog:",
     "@ui-sdk/vue": "catalog:",
+    "@xingxingmofashu/playground-repl": "workspace:*",
     "@xingxingmofashu/ui": "workspace:*",
     "vue": "catalog:"
   },

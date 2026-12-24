@@ -23,18 +23,9 @@
               : prefersDark
                 ? "dark"
                 : "light";
-          const storedGlass = localStorage.getItem("ui-playground-glass");
-          const glass =
-            storedGlass === "thin" ||
-            storedGlass === "soft" ||
-            storedGlass === "regular" ||
-            storedGlass === "thick"
-              ? storedGlass
-              : "thin";
           const root = document.documentElement;
 
           root.dataset.theme = theme;
-          root.dataset.glass = glass;
           root.classList.toggle("dark", theme === "dark");
           root.classList.toggle("light", theme === "light");
           root.style.colorScheme = theme;
@@ -46,7 +37,6 @@
           }
         } catch {
           document.documentElement.dataset.theme = "light";
-          document.documentElement.dataset.glass = "thin";
           document.documentElement.style.colorScheme = "light";
 
           const scheme = document.querySelector('meta[name="color-scheme"]');

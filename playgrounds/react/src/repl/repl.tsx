@@ -17,52 +17,46 @@ import {
 } from "react-resizable-panels";
 
 import { Button } from "@xingxingmofashu/ui/react/button";
+import type { ReplAdapter } from "@xingxingmofashu/playground-repl/adapter";
+import {
+  appendEntry,
+  createInitialState,
+  createLogEntry,
+  ReplExecutionError,
+  readStoredState,
+  removeDraft,
+  saveDraft,
+  toReplError,
+  writeStoredState,
+  type ReplConsoleEntry,
+  type ReplError,
+} from "@xingxingmofashu/playground-repl";
+import { installTailwindRuntime } from "@xingxingmofashu/playground-repl/tailwind-runtime";
 
 import { BrandMark } from "../components/brand-mark";
 import { ThemeToggle } from "../components/theme-toggle";
 import { useTheme } from "../theme";
 import { ReplConsole } from "./console";
-import { exampleById, exampleGroups, loadExampleCode } from "./examples";
-import { replModules } from "./modules";
-import { ReplPreview } from "./preview";
-import {
-  ReplExecutionError,
-  createLogEntry,
-  resolveReplOutput,
-  toReplError,
-  type ReplConsoleEntry,
-  type ReplError,
-  type ReplLogEntry,
-} from "./runtime";
-import { installTailwindRuntime } from "./tailwind-runtime";
-import {
-  BLANK_ID,
-  WELCOME_ID,
-  getTemplate,
-  welcomeCode,
-} from "./templates";
+import { ReplPreview, type ReplRenderErrorInfo } from "./preview";
 
-const STORAGE_KEY = "ui-playground-repl-v1";
 const DOCS_URL = `${import.meta.env.BASE_URL}../docs/en/`;
 // Keep in sync with the `h-11` console header and the `h-4` splitter handle.
 const CONSOLE_HEADER_HEIGHT = 44;
 const OUTPUT_SPLIT_HANDLE_HEIGHT = 16;
 
-type StoredState = {
-  exampleId: string;
-  autoRun: boolean;
-  drafts: Record<string, string>;
-};
-
 type RunStatus = "idle" | "running" | "success" | "error";
 
-let compilerPromise: Promise<typeof import("./compiler")> | null = null;
+let compilerPromise: Promise<
+  typeof import("@xingxingmofashu/playground-repl/compiler")
+> | null = null;
 
 function loadCompiler() {
-  compilerPromise ??= import("./compiler").catch((error) => {
-    compilerPromise = null;
-    throw error;
-  });
+  compilerPromise ??= import("@xingxingmofashu/playground-repl/compiler").catch(
+    (error) => {
+      compilerPromise = null;
+      throw error;
+    },
+  );
 
   return compilerPromise;
 }
@@ -83,75 +77,6 @@ function useMediaQuery(query: string) {
   }, [query]);
 
   return matches;
-}
-
-function readStoredState(): StoredState | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-
-    if (!raw) return null;
-
-    const parsed = JSON.parse(raw) as Partial<StoredState> | null;
-
-    if (!parsed || typeof parsed !== "object") return null;
-
-    const drafts: Record<string, string> = {};
-
-    if (parsed.drafts && typeof parsed.drafts === "object") {
-      for (const [key, value] of Object.entries(parsed.drafts)) {
-        if (typeof value === "string") drafts[key] = value;
-      }
-    }
-
-    return {
-      exampleId:
-        typeof parsed.exampleId === "string" ? parsed.exampleId : WELCOME_ID,
-      autoRun: typeof parsed.autoRun === "boolean" ? parsed.autoRun : true,
-      drafts,
-    };
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredState(state: StoredState) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Storage can be unavailable in private or sandboxed contexts.
-  }
-}
-
-function saveDraft(exampleId: string, code: string, autoRun: boolean) {
-  const stored = readStoredState();
-
-  writeStoredState({
-    exampleId: stored?.exampleId ?? exampleId,
-    autoRun,
-    drafts: { ...stored?.drafts, [exampleId]: code },
-  });
-}
-
-function removeDraft(exampleId: string) {
-  const stored = readStoredState();
-
-  if (!stored || stored.drafts[exampleId] === undefined) return;
-
-  const drafts = { ...stored.drafts };
-
-  delete drafts[exampleId];
-  writeStoredState({ ...stored, drafts });
-}
-
-function appendEntry(
-  entries: ReplConsoleEntry[],
-  entry: ReplLogEntry,
-): ReplConsoleEntry[] {
-  if (entry.level === "clear") return [];
-
-  const next = [...entries, entry as ReplConsoleEntry];
-
-  return next.length > 200 ? next.slice(-200) : next;
 }
 
 const ReplEditor = React.lazy(async () => {
@@ -176,28 +101,21 @@ function EditorSkeleton() {
   );
 }
 
-function Repl() {
+function Repl({ adapter }: { adapter: ReplAdapter }) {
   const { theme } = useTheme();
-  const [initial] = React.useState(() => {
-    const stored = readStoredState();
-    const storedId = stored?.exampleId;
-    const exampleId =
-      storedId === WELCOME_ID ||
-      storedId === BLANK_ID ||
-      (storedId !== undefined && exampleById.has(storedId))
-        ? storedId
-        : WELCOME_ID;
-    const saved = stored?.drafts[exampleId];
-    const template = getTemplate(exampleId);
-
-    return {
-      exampleId,
-      autoRun: stored?.autoRun ?? true,
-      code: saved ?? template ?? welcomeCode,
-      needsLoad: saved === undefined && template === null,
-      cleanCode: saved === undefined ? template : null,
-    };
-  });
+  const { WELCOME_ID, BLANK_ID, getTemplate, welcomeCode } = adapter.templates;
+  const { exampleById, exampleGroups, loadExampleCode } = adapter.examples;
+  const storageKey = adapter.storageKey;
+  const [initial] = React.useState(() =>
+    createInitialState({
+      storageKey,
+      welcomeId: WELCOME_ID,
+      blankId: BLANK_ID,
+      welcomeCode,
+      hasExample: (id) => exampleById.has(id),
+      getTemplate,
+    }),
+  );
 
   const [exampleId, setExampleId] = React.useState(initial.exampleId);
   const [code, setCode] = React.useState(initial.code);
@@ -249,6 +167,7 @@ function Repl() {
   }, [isDesktop]);
 
   React.useEffect(() => {
+    mountedRef.current = true;
     installTailwindRuntime();
 
     return () => {
@@ -270,7 +189,10 @@ function Repl() {
       if (runTokenRef.current !== token) return;
 
       const result = await runRepl(source, {
-        modules: replModules,
+        modules: adapter.modules,
+        globals: adapter.globals,
+        fileName: adapter.fileName,
+        transformSource: adapter.transformSource,
         onEntry: (entry) => {
           if (runTokenRef.current !== token || !mountedRef.current) return;
           setEntries((current) => appendEntry(current, entry));
@@ -289,7 +211,7 @@ function Repl() {
 
       if (runTokenRef.current !== token || !mountedRef.current) return;
 
-      const resolved = resolveReplOutput({ ...result, completion });
+      const resolved = adapter.resolveOutput({ ...result, completion });
 
       if (resolved.kind === "result") {
         setEntries((current) =>
@@ -300,7 +222,7 @@ function Repl() {
         );
       }
 
-      setOutput(resolved.node ?? null);
+      setOutput((resolved.view ?? null) as React.ReactNode);
 
       setError(null);
       setStatus("success");
@@ -325,7 +247,7 @@ function Repl() {
         ),
       );
     }
-  }, []);
+  }, [adapter]);
 
   const applyCode = React.useCallback(
     (next: string, runNow = true) => {
@@ -401,20 +323,20 @@ function Repl() {
     return () => {
       cancelled = true;
     };
-  }, [applyCode, initial.exampleId, initial.needsLoad]);
+  }, [WELCOME_ID, applyCode, initial.exampleId, initial.needsLoad, loadExampleCode, welcomeCode]);
 
   React.useEffect(() => {
     if (loadingExample) return;
 
     if (code === cleanCodeRef.current) {
-      removeDraft(exampleId);
+      removeDraft(storageKey, exampleId);
       return;
     }
 
     const timer = window.setTimeout(() => {
-      const stored = readStoredState();
+      const stored = readStoredState(storageKey, WELCOME_ID);
 
-      writeStoredState({
+      writeStoredState(storageKey, {
         exampleId,
         autoRun,
         drafts: { ...stored?.drafts, [exampleId]: code },
@@ -422,7 +344,7 @@ function Repl() {
     }, 300);
 
     return () => window.clearTimeout(timer);
-  }, [autoRun, code, exampleId, loadingExample]);
+  }, [WELCOME_ID, autoRun, code, exampleId, loadingExample, storageKey]);
 
   async function selectExample(nextId: string) {
     if (nextId === exampleId) return;
@@ -430,7 +352,7 @@ function Repl() {
     const previousId = exampleId;
 
     if (codeRef.current !== cleanCodeRef.current) {
-      saveDraft(exampleId, codeRef.current, autoRun);
+      saveDraft(storageKey, exampleId, codeRef.current, autoRun);
     }
 
     const token = ++loadTokenRef.current;
@@ -448,7 +370,7 @@ function Repl() {
       return;
     }
 
-    const stored = readStoredState();
+    const stored = readStoredState(storageKey, WELCOME_ID);
     const draft = stored?.drafts[nextId];
 
     if (draft !== undefined) {
@@ -480,7 +402,7 @@ function Repl() {
   }
 
   async function resetExample() {
-    removeDraft(exampleId);
+    removeDraft(storageKey, exampleId);
 
     const template = getTemplate(exampleId);
 
@@ -525,8 +447,8 @@ function Repl() {
     window.setTimeout(() => setCopied(false), 1500);
   }
 
-  function handleRenderError(reason: Error, info: React.ErrorInfo) {
-    const stack = [reason.stack, info.componentStack]
+  function handleRenderError(reason: Error, info?: ReplRenderErrorInfo) {
+    const stack = [reason.stack, info?.componentStack]
       .filter((value): value is string => Boolean(value))
       .join("\n");
 
@@ -612,10 +534,10 @@ function Repl() {
             className="size-2 rounded-full bg-emerald-500/70"
           />
           <span className="truncate font-mono text-xs text-pg-ink">
-            App.tsx
+            {adapter.fileName}
           </span>
           <span className="rounded-full border border-pg-line px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-pg-muted">
-            TSX
+            {adapter.languageLabel}
           </span>
         </div>
 
@@ -650,6 +572,8 @@ function Repl() {
       <div className="min-h-0 flex-1">
         <React.Suspense fallback={<EditorSkeleton />}>
           <ReplEditor
+            fileName={adapter.fileName}
+            language={adapter.editorLanguage}
             value={code}
             resetKey={resetKey}
             theme={theme}
@@ -707,7 +631,7 @@ function Repl() {
       {isDesktop ? (
         <div ref={outputGroupRef} className="min-h-0 flex-1">
           <PanelGroup
-            autoSaveId="ui-playground-repl-output-split"
+            autoSaveId={`ui-playground-repl-output-split-${adapter.id}`}
             direction="vertical"
           >
             <Panel
@@ -796,16 +720,20 @@ function Repl() {
                 <HelpCircle aria-hidden="true" className="size-4" />
               </summary>
               <div className="absolute right-0 top-11 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-3 rounded-2xl border border-pg-line bg-pg-panel p-4 text-sm leading-6 text-pg-ink shadow-[var(--pg-shadow)] backdrop-blur-xl">
-                <p className="font-medium text-pg-ink">React REPL</p>
+                <p className="font-medium text-pg-ink">{adapter.title}</p>
                 <p className="text-pg-muted">
                   Preview priority: <code>render(...)</code>, then{" "}
                   <code>export default</code>, then the last expression.
                 </p>
                 <p className="text-pg-muted">
-                  Supported imports: <code>react</code>,{" "}
-                  <code>@xingxingmofashu/ui</code>,{" "}
-                  <code>@xingxingmofashu/ui/react</code>, and the lucide icons
-                  used by the examples.
+                  Supported imports:{" "}
+                  {adapter.helpImports.map((name, index) => (
+                    <React.Fragment key={name}>
+                      {index > 0 ? ", " : null}
+                      <code>{name}</code>
+                    </React.Fragment>
+                  ))}
+                  .
                 </p>
                 <p className="text-pg-muted">
                   Press <kbd>Ctrl/Cmd + Enter</kbd> to run. Type checking is off;
@@ -900,7 +828,7 @@ function Repl() {
         {isDesktop ? (
           <div className="min-h-0 flex-1">
             <PanelGroup
-              autoSaveId="ui-playground-repl-split"
+              autoSaveId={`ui-playground-repl-split-${adapter.id}`}
               direction="horizontal"
               keyboardResizeBy={2}
             >

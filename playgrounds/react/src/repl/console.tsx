@@ -1,7 +1,7 @@
 import { ChevronDown, Terminal, Trash2 } from "lucide-react";
 import * as React from "react";
 
-import type { ReplConsoleEntry } from "./runtime";
+import type { ReplConsoleEntry } from "@xingxingmofashu/playground-repl";
 
 type ReplConsoleProps = {
   entries: ReplConsoleEntry[];

@@ -32,4 +32,6 @@ const replModules = {
   "lucide-react": createIconModule(),
 };
 
-export { replModules };
+const reactGlobals = { React };
+
+export { reactGlobals, replModules as reactModules };

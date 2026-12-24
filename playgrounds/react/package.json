@@ -7,10 +7,11 @@
     "dev": "vite --port 3002"
   },
   "dependencies": {
-    "@tailwindcss/browser": "catalog:",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/react": "catalog:",
+    "@xingxingmofashu/playground-repl": "workspace:*",
     "@xingxingmofashu/ui": "workspace:*",
     "lucide-react": "catalog:",
-    "monaco-editor": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-resizable-panels": "catalog:"

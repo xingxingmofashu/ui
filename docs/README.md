@@ -20,8 +20,9 @@ The v2 docs currently cover installation and the parts-based API for Button, Dia
 
 ## Examples
 
-- `components/examples/<component>/basic.tsx` — live demos loaded by the docs site and the playgrounds.
-- `components/examples/registry.ts` — discovers demos with `import.meta.glob`.
-- Keep demos standalone and importing only from `@xingxingmofashu/ui/*`, React, and `lucide-react`.
+- `components/examples/<component>/basic.tsx` — React live demos loaded by the docs site and React playground.
+- `components/examples/<component>/basic.vue` — Vue SFC examples loaded by the Vue playground.
+- `components/examples/registry.ts` — discovers React demos with `import.meta.glob`.
+- Keep demos standalone and importing only from `@xingxingmofashu/ui/*` plus their framework runtime.
 
 The site is served at `https://ui.xingxingmofashu.com/` through the Cloudflare Worker `ui`.

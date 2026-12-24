@@ -23,45 +23,51 @@ const count = ref(0);
 </script>
 
 <template>
-  <main class="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-8 px-6 py-16 text-ui-ink">
-    <header class="flex flex-col gap-2">
-      <span class="text-xs font-medium uppercase tracking-[0.18em] text-ui-ink/50">
-        Vue playground
+  <section
+    data-testid="repl-welcome"
+    class="dark flex w-full max-w-2xl flex-col gap-6 rounded-[2rem] border border-white/15 bg-[#0a0a0a] p-6 text-ui-ink shadow-2xl"
+  >
+    <div class="flex flex-wrap items-center gap-3">
+      <Button @click="count += 1">Add one</Button>
+      <span aria-live="polite" class="text-sm text-ui-ink/70">
+        Clicked {{ count }} {{ count === 1 ? "time" : "times" }}
       </span>
-      <h1 class="text-3xl font-semibold tracking-tight">@xingxingmofashu/ui</h1>
-    </header>
-
-    <section class="flex flex-wrap items-center gap-3">
-      <Button @click="count += 1">Clicked {{ count }}</Button>
-
       <Dialog>
-        <DialogTrigger>Open dialog</DialogTrigger>
+        <DialogTrigger>
+          <template #render="{ props }">
+            <Button v-bind="props">Open dialog</Button>
+          </template>
+        </DialogTrigger>
         <DialogBackdrop />
         <DialogContent>
-          <DialogTitle>Vue dialog</DialogTitle>
+          <DialogTitle>Workspace settings</DialogTitle>
           <DialogDescription>
-            Built from the exported Dialog parts and UI SDK behaviors.
+            Edit the code on the left and the preview updates as you type.
           </DialogDescription>
           <div class="mt-6 flex justify-end">
             <DialogClose>Done</DialogClose>
           </div>
         </DialogContent>
       </Dialog>
-    </section>
+    </div>
 
-    <Accordion :default-value="['shipping']" class="w-full">
+    <Accordion :default-value="['shipping']">
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>How long does shipping take?</AccordionTrigger>
         </AccordionHeader>
-        <AccordionPanel>Standard shipping takes 3-5 business days.</AccordionPanel>
+        <AccordionPanel>
+          Standard shipping takes 3-5 business days.
+        </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="returns">
         <AccordionHeader>
           <AccordionTrigger>What is your return policy?</AccordionTrigger>
         </AccordionHeader>
-        <AccordionPanel>Return any item within 30 days of delivery.</AccordionPanel>
+        <AccordionPanel>
+          Return any item within 30 days of delivery.
+        </AccordionPanel>
       </AccordionItem>
     </Accordion>
-  </main>
+  </section>
 </template>

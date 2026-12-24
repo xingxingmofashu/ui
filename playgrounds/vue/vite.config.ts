@@ -12,6 +12,9 @@ export default defineConfig({
       allow: [fileURLToPath(new URL("../..", import.meta.url))],
     },
   },
+  worker: {
+    format: "es",
+  },
   resolve: {
     alias: [
       {

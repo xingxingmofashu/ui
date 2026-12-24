@@ -1,11 +1,12 @@
 import * as React from "react";
 
-import type { Theme } from "../theme";
-import { monaco } from "./monaco";
+import { monaco } from "@xingxingmofashu/playground-repl/monaco";
 
-const MODEL_URI = monaco.Uri.parse("file:///App.tsx");
+import type { Theme } from "../theme";
 
 type ReplEditorProps = {
+  fileName: string;
+  language: string;
   value: string;
   resetKey: number;
   theme: Theme;
@@ -15,6 +16,8 @@ type ReplEditorProps = {
 };
 
 function ReplEditor({
+  fileName,
+  language,
   value,
   resetKey,
   theme,
@@ -45,12 +48,13 @@ function ReplEditor({
 
     if (!container) return;
 
-    monaco.editor.getModel(MODEL_URI)?.dispose();
+    const modelUri = monaco.Uri.parse(`file:///${fileName}`);
+    monaco.editor.getModel(modelUri)?.dispose();
 
     const model = monaco.editor.createModel(
       initialValueRef.current,
-      "typescript",
-      MODEL_URI,
+      language,
+      modelUri,
     );
     const editor = monaco.editor.create(container, {
       model,
@@ -127,7 +131,7 @@ function ReplEditor({
       model.dispose();
       editorRef.current = null;
     };
-  }, []);
+  }, [fileName, language]);
 
   React.useEffect(() => {
     monaco.editor.setTheme(theme === "dark" ? "liquid-dark" : "liquid-light");

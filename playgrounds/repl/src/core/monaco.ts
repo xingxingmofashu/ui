@@ -1,5 +1,6 @@
 import * as monaco from "monaco-editor";
 import EditorWorker from "monaco-editor/editor/editor.worker?worker";
+import HtmlWorker from "monaco-editor/language/html/html.worker?worker";
 import TsWorker from "monaco-editor/language/typescript/ts.worker?worker";
 
 type MonacoEnvironment = {
@@ -14,6 +15,10 @@ globalWithMonaco.MonacoEnvironment = {
   getWorker(_moduleId, label) {
     if (label === "typescript" || label === "javascript") {
       return new TsWorker();
+    }
+
+    if (label === "html" || label === "handlebars" || label === "razor") {
+      return new HtmlWorker();
     }
 
     return new EditorWorker();

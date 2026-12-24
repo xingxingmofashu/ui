@@ -1,6 +1,8 @@
 import { createApp } from "vue";
 
-import App from "./App.vue";
-import "./styles.css";
+import "@xingxingmofashu/playground-repl/styles.css";
 
-createApp(App).mount("#app");
+import App from "./app.vue";
+import { vuePlayground } from "./repl/adapter";
+
+createApp(App, { adapter: vuePlayground }).mount("#app");

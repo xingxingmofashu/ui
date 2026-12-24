@@ -23,6 +23,9 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 - `src/react/` — React parts (`button.tsx`, `dialog.tsx`, `accordion.tsx`, `index.ts`).
 - `src/vue/` — Vue parts (`button.ts`, `dialog.ts`, `accordion.ts`, `index.ts`).
 - `test/react`, `test/vue`, `test/support` — Vitest suites and jsdom shims for UI SDK popups.
+- `playgrounds/repl/` — shared framework-agnostic REPL core (`src/core/*`, shared styles, adapter contract).
+- `playgrounds/react/` — React REPL shell (`src/repl/`, `src/components/`, React adapter/runtime).
+- `playgrounds/vue/` — Vue REPL shell (`src/repl/`, `src/components/`, Vue SFC adapter/runtime).
 
 ## Conventions
 
@@ -35,4 +38,6 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 - Icons live as SVG files in `src/shared/icons/` and are referenced through CSS masks in `src/index.css`.
 - `src/vue/dialog.ts`, `src/vue/accordion.ts`, `src/vue/button.ts` keep local typed wrappers; no shared Vue styled helper files.
 - Theme recipes stay framework-agnostic; light is the default, dark switches through `.dark` / `data-theme="dark"`, nested `.light` wins.
+- Playground files use kebab-case names and folder layers: `repl/` for REPL shell parts, `components/` for reusable UI, `core/` for framework-agnostic logic.
+- Keep React and Vue playground shells framework-native; share only framework-agnostic code through `playgrounds/repl/`.
 - No glass-preset plugin or Base UI dependency on v2.

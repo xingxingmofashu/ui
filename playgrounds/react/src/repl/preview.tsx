@@ -1,18 +1,22 @@
 import { AlertCircle, FileCode2, X } from "lucide-react";
 import * as React from "react";
 
-import type { ReplError } from "./runtime";
+import type { ReplError } from "@xingxingmofashu/playground-repl";
+
+type ReplRenderErrorInfo = {
+  componentStack?: string;
+};
 
 type ReplPreviewProps = {
   output: React.ReactNode;
   error: ReplError | null;
   runId: number;
-  onRenderError: (error: Error, info: React.ErrorInfo) => void;
+  onRenderError: (error: Error, info?: ReplRenderErrorInfo) => void;
   onDismissError: () => void;
 };
 
 type PreviewBoundaryProps = {
-  onError: (error: Error, info: React.ErrorInfo) => void;
+  onError: (error: Error, info: ReplRenderErrorInfo) => void;
   children: React.ReactNode;
 };
 
@@ -30,8 +34,10 @@ class PreviewBoundary extends React.Component<
     return { failed: true };
   }
 
-  componentDidCatch(error: Error, info: React.ErrorInfo) {
-    this.props.onError(error, info);
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    this.props.onError(error, {
+      componentStack: errorInfo.componentStack ?? undefined,
+    });
   }
 
   render() {
@@ -57,7 +63,7 @@ function EmptyPreview({ message }: { message: string }) {
       </span>
       <p className="max-w-sm text-sm leading-6">{message}</p>
       <p className="max-w-sm font-mono text-[10px] uppercase tracking-[0.16em] text-pg-muted/70">
-        Export a component, end with JSX, or call render()
+        Export a component, return a view, or call render()
       </p>
     </div>
   );
@@ -90,7 +96,11 @@ function ReplPreview({
           <span
             aria-hidden="true"
             className={`size-1.5 rounded-full ${
-              error ? "bg-rose-500" : hasOutput ? "bg-emerald-500" : "bg-pg-muted/50"
+              error
+                ? "bg-rose-500"
+                : hasOutput
+                  ? "bg-emerald-500"
+                  : "bg-pg-muted/50"
             }`}
           />
           <span className="text-xs font-medium tracking-wide text-pg-ink">
@@ -168,4 +178,4 @@ function ReplPreview({
 }
 
 export { ReplPreview };
-export type { ReplPreviewProps };
+export type { ReplRenderErrorInfo };

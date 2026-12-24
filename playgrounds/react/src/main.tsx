@@ -1,8 +1,10 @@
 import { createRoot } from "react-dom/client";
 
+import "@xingxingmofashu/playground-repl/styles.css";
+
+import { reactPlayground } from "./repl/adapter";
 import { Repl } from "./repl/repl";
 import { ThemeProvider } from "./theme";
-import "./styles.css";
 
 const container = document.getElementById("root");
 
@@ -12,6 +14,6 @@ if (!container) {
 
 createRoot(container).render(
   <ThemeProvider>
-    <Repl />
+    <Repl adapter={reactPlayground} />
   </ThemeProvider>,
 );
