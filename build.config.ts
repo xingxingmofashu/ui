@@ -39,7 +39,7 @@ export default defineBuildConfig({
     {
       builder: "mkdist",
       input: "packages/react/src",
-      outDir: "packages/core/dist/react",
+      outDir: "dist/react",
       declaration: true,
       format: "esm",
       ext: "mjs",
@@ -52,7 +52,7 @@ export default defineBuildConfig({
     {
       builder: "mkdist",
       input: "packages/vue/src",
-      outDir: "packages/core/dist/vue",
+      outDir: "dist/vue",
       declaration: true,
       format: "esm",
       ext: "mjs",
@@ -61,7 +61,7 @@ export default defineBuildConfig({
     {
       builder: "mkdist",
       input: "packages/core/src",
-      outDir: "packages/core/dist",
+      outDir: "dist",
       declaration: true,
       format: "esm",
       ext: "mjs",
@@ -71,8 +71,8 @@ export default defineBuildConfig({
   clean: true,
   hooks: {
     "mkdist:done": () => {
-      flatten(resolve("packages/core/dist/react"));
-      flatten(resolve("packages/core/dist/vue"));
+      flatten(resolve("dist/react"));
+      flatten(resolve("dist/vue"));
     },
   },
 });

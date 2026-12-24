@@ -10,7 +10,7 @@
     "@ui-sdk/core": "catalog:",
     "@ui-sdk/react": "catalog:",
     "@xingxingmofashu/playground-repl": "workspace:*",
-    "@xingxingmofashu/ui": "workspace:*",
+    "@xingxingmofashu/ui": "link:../..",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

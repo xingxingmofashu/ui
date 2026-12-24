@@ -1,14 +1,117 @@
 {
-  "name": "@xingxingmofashu/ui-workspace",
+  "name": "@xingxingmofashu/ui",
   "version": "2.0.0",
-  "private": true,
-  "description": "Workspace for @xingxingmofashu/ui packages.",
+  "description": "Liquid Glass UI components for React and Vue, built on UI SDK behaviors for React 19, Vue 3.5, and Tailwind CSS 4.",
   "license": "MIT",
   "author": "xingxingmofashu",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "engines": {
     "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "style": "./dist/index.css",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./index.css": "./dist/index.css",
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.mjs",
+      "default": "./dist/theme/index.mjs"
+    },
+    "./theme/*": {
+      "types": "./dist/theme/*.d.ts",
+      "import": "./dist/theme/*.mjs",
+      "default": "./dist/theme/*.mjs"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.mjs",
+      "default": "./dist/utils/index.mjs"
+    },
+    "./utils/tv": {
+      "types": "./dist/utils/tv.d.ts",
+      "import": "./dist/utils/tv.mjs",
+      "default": "./dist/utils/tv.mjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "default": "./dist/react/index.mjs"
+    },
+    "./react/accordion": {
+      "types": "./dist/react/accordion.d.ts",
+      "import": "./dist/react/accordion.mjs",
+      "default": "./dist/react/accordion.mjs"
+    },
+    "./react/button": {
+      "types": "./dist/react/button.d.ts",
+      "import": "./dist/react/button.mjs",
+      "default": "./dist/react/button.mjs"
+    },
+    "./react/dialog": {
+      "types": "./dist/react/dialog.d.ts",
+      "import": "./dist/react/dialog.mjs",
+      "default": "./dist/react/dialog.mjs"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.mjs",
+      "default": "./dist/vue/index.mjs"
+    },
+    "./vue/accordion": {
+      "types": "./dist/vue/accordion.d.ts",
+      "import": "./dist/vue/accordion.mjs",
+      "default": "./dist/vue/accordion.mjs"
+    },
+    "./vue/button": {
+      "types": "./dist/vue/button.d.ts",
+      "import": "./dist/vue/button.mjs",
+      "default": "./dist/vue/button.mjs"
+    },
+    "./vue/dialog": {
+      "types": "./dist/vue/dialog.d.ts",
+      "import": "./dist/vue/dialog.mjs",
+      "default": "./dist/vue/dialog.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/index.css",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xingxingmofashu/ui.git"
+  },
+  "homepage": "https://github.com/xingxingmofashu/ui",
+  "bugs": {
+    "url": "https://github.com/xingxingmofashu/ui/issues"
+  },
+  "keywords": [
+    "react",
+    "vue",
+    "ui",
+    "components",
+    "component-library",
+    "design-system",
+    "tailwindcss",
+    "liquid-glass",
+    "ui-sdk",
+    "tailwind-variants",
+    "accessible"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "unbuild",
@@ -30,7 +133,49 @@
     "playgrounds:react:dev": "pnpm --filter @xingxingmofashu/playground-react dev",
     "playgrounds:vue:dev": "pnpm --filter @xingxingmofashu/playground-vue dev"
   },
+  "dependencies": {
+    "cn": "catalog:",
+    "tailwind-variants": "catalog:"
+  },
+  "peerDependencies": {
+    "@lucide/vue": "^1.66.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "@ui-sdk/vue": "0.1.0-beta.26",
+    "lucide-react": "^1.66.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": ">=4.0.0",
+    "vue": ">=3.5"
+  },
+  "peerDependenciesMeta": {
+    "@lucide/vue": {
+      "optional": true
+    },
+    "@ui-sdk/core": {
+      "optional": true
+    },
+    "@ui-sdk/react": {
+      "optional": true
+    },
+    "@ui-sdk/vue": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@lucide/vue": "catalog:",
     "@release-it/conventional-changelog": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/jest-dom": "catalog:",
@@ -48,6 +193,7 @@
     "cf": "^1.1.0",
     "husky": "catalog:",
     "jsdom": "catalog:",
+    "lucide-react": "catalog:",
     "oxlint": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

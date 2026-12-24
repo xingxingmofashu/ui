@@ -16,9 +16,10 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 
 ## Structure
 
-- `packages/core/` — `@xingxingmofashu/ui`, framework-agnostic shared layer (`src/theme/`, `src/utils/`, `src/index.css`).
-- `packages/react/` — `@xingxingmofashu/ui/react`, React parts (`src/components/*`, `src/index.ts`).
-- `packages/vue/` — `@xingxingmofashu/ui/vue`, Vue parts (`src/components/*`, `src/index.ts`).
+- `dist/` — published package output for `@xingxingmofashu/ui` (root package).
+- `packages/core/` — `@xingxingmofashu/ui/core` private source package (`src/theme/`, `src/utils/`, `src/index.css`).
+- `packages/react/` — `@xingxingmofashu/ui/react` private React source package (`src/components/*`, `src/index.ts`).
+- `packages/vue/` — `@xingxingmofashu/ui/vue` private Vue source package (`src/components/*`, `src/index.ts`).
 - `test/react`, `test/vue`, `test/support` — Vitest suites and jsdom shims for UI SDK popups.
 - `playgrounds/repl/` — shared framework-agnostic REPL core (`src/core/*`, shared styles, adapter contract).
 - `playgrounds/react/` — React REPL shell (`src/repl/`, `src/components/`, React adapter/runtime).
