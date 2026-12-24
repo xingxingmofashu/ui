@@ -4,6 +4,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
+import { Button } from "../../src/react/button";
 import {
   Dialog,
   DialogBackdrop,
@@ -83,6 +84,33 @@ describe("v2 Dialog", () => {
     const reopened = await screen.findByRole("dialog");
     await user.click(within(reopened).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("renders a custom Button trigger once with its icon and label", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <DialogTrigger
+          render={<Button trailingIcon={<svg data-testid="trailing" />} />}
+        >
+          Open dialog
+        </DialogTrigger>
+        <DialogBackdrop />
+        <DialogContent>
+          <DialogTitle>Custom trigger</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Open dialog" });
+    expect(trigger).toHaveAttribute("data-slot", "button");
+    expect(trigger.querySelectorAll('[data-ui-slot="base"]')).toHaveLength(1);
+    expect(
+      trigger.querySelector('[data-ui-slot="trailing-icon"]'),
+    ).toContainElement(screen.getByTestId("trailing"));
+
+    await user.click(trigger);
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 
   it("merges className strings and ui overrides", () => {

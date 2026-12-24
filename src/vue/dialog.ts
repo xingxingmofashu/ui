@@ -210,6 +210,10 @@ const DialogTrigger = defineComponent({
     return () => {
       const styles = buttonTheme({ size: props.size });
 
+      if (slots.render) {
+        return h(UIDialogTrigger, attrs, slots);
+      }
+
       return h(
         UIDialogTrigger,
         {
@@ -241,6 +245,10 @@ const DialogClose = defineComponent({
   setup(props, { attrs, slots }) {
     return () => {
       const styles = buttonTheme({ size: props.size });
+
+      if (slots.render) {
+        return h(UIDialogClose, attrs, slots);
+      }
 
       return h(
         UIDialogClose,

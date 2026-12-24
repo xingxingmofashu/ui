@@ -14,6 +14,7 @@ import {
   DialogTrigger,
   DialogViewport,
 } from "../../src/vue/dialog";
+import { Button } from "../../src/vue/button";
 
 enableAutoUnmount(afterEach);
 
@@ -83,6 +84,41 @@ describe("v2 Vue Dialog", () => {
       "Done",
     );
 
+    wrapper.unmount();
+  });
+
+  it("renders a custom Button trigger once with its label", async () => {
+    const wrapper = mount(
+      {
+        render: () =>
+          h(Dialog, null, {
+            default: () => [
+              h(DialogTrigger, null, {
+                render: ({ props }: { props: Record<string, unknown> }) =>
+                  h(Button, props, { default: () => "Open dialog" }),
+              }),
+              h(DialogBackdrop),
+              h(DialogContent, null, {
+                default: () => [
+                  h(DialogTitle, null, { default: () => "Custom trigger" }),
+                ],
+              }),
+            ],
+          }),
+      },
+      { attachTo: document.body },
+    );
+
+    await nextTick();
+    const trigger = wrapper.get("button");
+    expect(trigger.attributes("data-slot")).toBe("button");
+    expect(trigger.findAll('[data-ui-slot="base"]')).toHaveLength(1);
+    expect(trigger.text()).toBe("Open dialog");
+
+    await trigger.trigger("click");
+    await nextTick();
+    await flushPromises();
+    expect(document.body.querySelector('[role="dialog"]')).toBeTruthy();
     wrapper.unmount();
   });
 

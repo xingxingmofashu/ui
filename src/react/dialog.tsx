@@ -217,12 +217,26 @@ type DialogTriggerProps = Omit<
 function DialogTrigger({
   children,
   className,
+  render,
   size,
   style,
   ui,
   ...props
 }: DialogTriggerProps) {
   const styles = buttonTheme({ size });
+
+  if (render !== undefined) {
+    return (
+      <UIDialogTrigger
+        {...props}
+        render={render}
+        style={style}
+        className={className === undefined ? undefined : cn(className)}
+      >
+        {children}
+      </UIDialogTrigger>
+    );
+  }
 
   return (
     <UIDialogTrigger
@@ -254,12 +268,26 @@ type DialogCloseProps = Omit<
 function DialogClose({
   children,
   className,
+  render,
   size,
   style,
   ui,
   ...props
 }: DialogCloseProps) {
   const styles = buttonTheme({ size });
+
+  if (render !== undefined) {
+    return (
+      <UIDialogClose
+        {...props}
+        render={render}
+        style={style}
+        className={className === undefined ? undefined : cn(className)}
+      >
+        {children}
+      </UIDialogClose>
+    );
+  }
 
   return (
     <UIDialogClose
