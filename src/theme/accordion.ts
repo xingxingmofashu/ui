@@ -3,7 +3,7 @@ import { tv } from "tailwind-variants";
 export default tv({
   slots: {
     root: [
-      "relative isolate grid w-full min-w-0 rounded-[1.5rem] text-ui-ink",
+      "relative isolate grid w-full min-w-0 overflow-hidden rounded-[1.5rem] text-ui-ink",
       "[--ui-accordion-divider:color-mix(in_srgb,var(--ui-ink)_14%,transparent)]",
       "[--ui-accordion-hover:color-mix(in_srgb,var(--ui-ink)_5%,transparent)]",
       "data-disabled:opacity-60",
