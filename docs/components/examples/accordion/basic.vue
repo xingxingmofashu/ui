@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui/vue/accordion";
+} from "@xingxingmofashu/ui-vue/accordion";
 
 const items = [
   {

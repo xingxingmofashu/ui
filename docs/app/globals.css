@@ -3,9 +3,9 @@
 @import "fumadocs-ui/css/generated/glass.css";
 @import "fumadocs-ui/css/black.css";
 @import "fumadocs-ui/css/preset.css";
-@import "../../src/index.css";
+@import "../../packages/ui/src/index.css";
 
-@source "../../src";
+@source "../../packages";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -7,8 +7,8 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "../../src/react/accordion";
-import { Button } from "../../src/react/button";
+} from "@xingxingmofashu/ui-react/accordion";
+import { Button } from "@xingxingmofashu/ui-react/button";
 
 describe("v2 React SSR", () => {
   it("renders Button decoration and state attributes on the server", () => {

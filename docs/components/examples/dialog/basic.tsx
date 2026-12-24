@@ -2,7 +2,7 @@
 
 import { Settings } from "lucide-react";
 
-import { Button } from "@xingxingmofashu/ui/react/button";
+import { Button } from "@xingxingmofashu/ui-react/button";
 import {
   Dialog,
   DialogBackdrop,
@@ -11,7 +11,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@xingxingmofashu/ui/react/dialog";
+} from "@xingxingmofashu/ui-react/dialog";
 
 export default function DialogBasicDemo() {
   return (

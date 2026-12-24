@@ -8,7 +8,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "../../src/vue/accordion";
+} from "@xingxingmofashu/ui-vue/accordion";
 
 enableAutoUnmount(afterEach);
 

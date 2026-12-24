@@ -1,85 +1,17 @@
 {
-  "name": "@xingxingmofashu/ui",
-  "version": "1.1.0",
-  "description": "Liquid Glass UI components for React and Vue, built on UI SDK behaviors for React 19, Vue 3.5, and Tailwind CSS 4.",
+  "name": "@xingxingmofashu/ui-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace for @xingxingmofashu/ui packages.",
   "license": "MIT",
   "author": "xingxingmofashu",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
-  "files": [
-    "dist"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "style": "./dist/index.css",
-      "import": "./dist/index.mjs",
-      "default": "./dist/index.mjs"
-    },
-    "./index.css": "./dist/index.css",
-    "./theme/*": {
-      "types": "./dist/theme/*.d.ts",
-      "import": "./dist/theme/*.mjs",
-      "default": "./dist/theme/*.mjs"
-    },
-    "./react": {
-      "types": "./dist/react/index.d.ts",
-      "import": "./dist/react/index.mjs",
-      "default": "./dist/react/index.mjs"
-    },
-    "./react/*": {
-      "types": "./dist/react/*.d.ts",
-      "import": "./dist/react/*.mjs",
-      "default": "./dist/react/*.mjs"
-    },
-    "./vue": {
-      "types": "./dist/vue/index.d.ts",
-      "import": "./dist/vue/index.mjs",
-      "default": "./dist/vue/index.mjs"
-    },
-    "./vue/*": {
-      "types": "./dist/vue/*.d.ts",
-      "import": "./dist/vue/*.mjs",
-      "default": "./dist/vue/*.mjs"
-    },
-    "./package.json": "./package.json"
-  },
-  "main": "./dist/index.mjs",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
-  "style": "./dist/index.css",
   "engines": {
     "node": ">=22"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/xingxingmofashu/ui.git"
-  },
-  "homepage": "https://github.com/xingxingmofashu/ui",
-  "bugs": {
-    "url": "https://github.com/xingxingmofashu/ui/issues"
-  },
-  "keywords": [
-    "react",
-    "vue",
-    "ui",
-    "components",
-    "component-library",
-    "design-system",
-    "tailwindcss",
-    "liquid-glass",
-    "ui-sdk",
-    "tailwind-variants",
-    "accessible"
-  ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "build": "unbuild",
+    "build": "pnpm --filter @xingxingmofashu/ui build && pnpm --filter @xingxingmofashu/ui-react build && pnpm --filter @xingxingmofashu/ui-vue build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "test": "vitest run",
@@ -93,14 +25,9 @@
     "docs:build": "pnpm --filter @xingxingmofashu/docs build",
     "docs:typecheck": "pnpm --filter @xingxingmofashu/docs typecheck",
     "prepare": "husky",
-    "prepublishOnly": "pnpm lint && pnpm build && pnpm typecheck && pnpm test",
     "release": "release-it",
     "playgrounds:react:dev": "pnpm --filter @xingxingmofashu/playground-react dev",
     "playgrounds:vue:dev": "pnpm --filter @xingxingmofashu/playground-vue dev"
-  },
-  "dependencies": {
-    "cn": "catalog:",
-    "tailwind-variants": "catalog:"
   },
   "devDependencies": {
     "@release-it/conventional-changelog": "catalog:",
@@ -121,6 +48,8 @@
     "husky": "catalog:",
     "jsdom": "catalog:",
     "oxlint": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "release-it": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
@@ -129,34 +58,5 @@
     "vitest": "catalog:",
     "vue": "catalog:",
     "vue-tsc": "catalog:"
-  },
-  "peerDependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/react": "0.1.0-beta.26",
-    "@ui-sdk/vue": "0.1.0-beta.26",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwindcss": ">=4.0.0",
-    "vue": ">=3.5"
-  },
-  "peerDependenciesMeta": {
-    "@ui-sdk/core": {
-      "optional": true
-    },
-    "@ui-sdk/react": {
-      "optional": true
-    },
-    "@ui-sdk/vue": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
-      "optional": true
-    },
-    "vue": {
-      "optional": true
-    }
   }
 }

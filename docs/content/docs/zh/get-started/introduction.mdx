@@ -3,7 +3,7 @@ title: "Introduction"
 description: "@xingxingmofashu/ui v2 使用 UI SDK 行为层与纯 CSS Liquid Glass 视觉风格，支持 React 19 与 Vue 3.5。"
 ---
 
-`@xingxingmofashu/ui` v2 是建立在无头行为库 [UI SDK](https://ui-sdk.dev/) 之上的 Liquid Glass 组件库。组件以可组合的部件形式导出，同时为 React 与 Vue 提供实现，根入口提供共享主题 recipe 与 token。
+`@xingxingmofashu/ui` v2 是建立在无头行为库 [UI SDK](https://ui-sdk.dev/) 之上的 Liquid Glass 组件库。组件以可组合的部件形式导出，同时为 React 与 Vue 提供实现，共享包提供主题 recipe 与 token。
 
 <Callout type="info">
 v2 正在开发中。Button、Dialog、Accordion 是首批迁移的组件，其余组件会陆续补齐。
@@ -12,8 +12,8 @@ v2 正在开发中。Button、Dialog、Accordion 是首批迁移的组件，其�
 ## 入口
 
 - `@xingxingmofashu/ui` — 与框架无关的共享层：主题 recipe、玻璃预设与工具。
-- `@xingxingmofashu/ui/react` — 基于 `@ui-sdk/react` 的 React 部件。
-- `@xingxingmofashu/ui/vue` — 基于 `@ui-sdk/vue` 的 Vue 部件。
+- `@xingxingmofashu/ui-react` — 基于 `@ui-sdk/react` 的 React 部件。
+- `@xingxingmofashu/ui-vue` — 基于 `@ui-sdk/vue` 的 Vue 部件。
 
 ## 部件组合
 
@@ -26,7 +26,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui/react/accordion";
+} from "@xingxingmofashu/ui-react/accordion";
 
 export function Example() {
   return (

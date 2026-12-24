@@ -25,7 +25,7 @@ const vuePlayground: ReplAdapter = {
   templates: { WELCOME_ID, BLANK_ID, getTemplate, welcomeCode },
   helpImports: [
     "vue",
-    "@xingxingmofashu/ui/vue",
+    "@xingxingmofashu/ui-vue",
     "@xingxingmofashu/ui",
   ],
   resolveOutput: resolveVueOutput,

@@ -21,8 +21,8 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import buttonTheme from "../theme/button";
-import theme from "../theme/dialog";
+import buttonTheme from "@xingxingmofashu/ui/theme/button";
+import theme from "@xingxingmofashu/ui/theme/dialog";
 
 type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
 type DialogUI = {
@@ -96,7 +96,7 @@ const DialogDescription = styledPart(
 const DialogShortcut = styledPart(
   "DialogShortcut",
   UIDialogShortcut,
-  () => "text-xs opacity-60",
+  () => theme().shortcut(),
 );
 
 const DialogContent = defineComponent({

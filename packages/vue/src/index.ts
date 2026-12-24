@@ -5,8 +5,8 @@ export {
   AccordionPanel,
   AccordionTrigger,
   createAccordionController,
-} from "./accordion";
-export { Button } from "./button";
+} from "./components/accordion";
+export { Button } from "./components/button";
 export {
   Dialog,
   DialogBackdrop,
@@ -18,4 +18,4 @@ export {
   DialogTrigger,
   DialogViewport,
   createDialogController,
-} from "./dialog";
+} from "./components/dialog";

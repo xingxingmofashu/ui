@@ -1,12 +1,12 @@
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
-@import "../../../src/index.css";
+@import "../../../packages/ui/src/index.css";
 
 @source "../../react/index.html";
 @source "../../react/src/**/*.{ts,tsx}";
 @source "../../vue/index.html";
 @source "../../vue/src/**/*.{ts,vue}";
-@source "../../../src/**/*.{ts,tsx}";
+@source "../../../packages/**/*.{ts,tsx}";
 @source "../../../docs/components/examples/**/*.{ts,tsx,vue}";
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));

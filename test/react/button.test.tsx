@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { Button, type ButtonProps } from "../../src/react/button";
+import { Button, type ButtonProps } from "@xingxingmofashu/ui-react/button";
 
 function slot(element: Element, name: string) {
   const node = element.querySelector<HTMLElement>(`[data-ui-slot="${name}"]`);

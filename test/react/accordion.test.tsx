@@ -8,7 +8,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "../../src/react/accordion";
+} from "@xingxingmofashu/ui-react/accordion";
 
 function BasicAccordion({
   multiple,

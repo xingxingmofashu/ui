@@ -8,8 +8,8 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui/react/accordion";
-import { Button } from "@xingxingmofashu/ui/react/button";
+} from "@xingxingmofashu/ui-react/accordion";
+import { Button } from "@xingxingmofashu/ui-react/button";
 import {
   Dialog,
   DialogBackdrop,
@@ -18,7 +18,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@xingxingmofashu/ui/react/dialog";
+} from "@xingxingmofashu/ui-react/dialog";
 
 export default function App() {
   const [count, setCount] = useState(0);

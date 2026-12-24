@@ -11,6 +11,7 @@
     "@ui-sdk/vue": "catalog:",
     "@xingxingmofashu/playground-repl": "workspace:*",
     "@xingxingmofashu/ui": "workspace:*",
+    "@xingxingmofashu/ui-vue": "workspace:*",
     "vue": "catalog:"
   },
   "devDependencies": {

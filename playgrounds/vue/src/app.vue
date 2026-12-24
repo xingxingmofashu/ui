@@ -16,7 +16,7 @@ import {
   writeStoredState,
 } from "@xingxingmofashu/playground-repl";
 import { installTailwindRuntime } from "@xingxingmofashu/playground-repl/tailwind-runtime";
-import { Button } from "@xingxingmofashu/ui/vue/button";
+import { Button } from "@xingxingmofashu/ui-vue/button";
 import {
   computed,
   defineAsyncComponent,

@@ -1,0 +1,96 @@
+{
+  "name": "@xingxingmofashu/ui-vue",
+  "version": "1.1.0",
+  "description": "Vue 3.5 parts for @xingxingmofashu/ui, built on UI SDK behaviors.",
+  "license": "MIT",
+  "author": "xingxingmofashu",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./accordion": {
+      "types": "./dist/components/accordion.d.ts",
+      "import": "./dist/components/accordion.mjs",
+      "default": "./dist/components/accordion.mjs"
+    },
+    "./button": {
+      "types": "./dist/components/button.d.ts",
+      "import": "./dist/components/button.mjs",
+      "default": "./dist/components/button.mjs"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog.d.ts",
+      "import": "./dist/components/dialog.mjs",
+      "default": "./dist/components/dialog.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xingxingmofashu/ui.git"
+  },
+  "homepage": "https://github.com/xingxingmofashu/ui",
+  "bugs": {
+    "url": "https://github.com/xingxingmofashu/ui/issues"
+  },
+  "keywords": [
+    "vue",
+    "ui",
+    "components",
+    "component-library",
+    "design-system",
+    "tailwindcss",
+    "liquid-glass",
+    "ui-sdk",
+    "tailwind-variants",
+    "accessible"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "unbuild"
+  },
+  "dependencies": {
+    "@xingxingmofashu/ui": "workspace:*",
+    "cn": "catalog:",
+    "tailwind-variants": "catalog:"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/vue": "0.1.0-beta.26",
+    "tailwindcss": ">=4.0.0",
+    "vue": ">=3.5"
+  },
+  "peerDependenciesMeta": {
+    "@ui-sdk/core": {
+      "optional": true
+    },
+    "@ui-sdk/vue": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/vue": "catalog:",
+    "typescript": "catalog:",
+    "unbuild": "catalog:",
+    "vue": "catalog:"
+  }
+}

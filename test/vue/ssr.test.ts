@@ -8,8 +8,8 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "../../src/vue/accordion";
-import { Button } from "../../src/vue/button";
+} from "@xingxingmofashu/ui-vue/accordion";
+import { Button } from "@xingxingmofashu/ui-vue/button";
 
 describe("v2 Vue SSR", () => {
   it("renders Button decoration and state attributes on the server", async () => {

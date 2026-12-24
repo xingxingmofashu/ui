@@ -3,7 +3,7 @@
 > 状态：方案文档（未改代码）
 > 目标版本：v2.0.0
 > 底层：`@ui-sdk/core` + `@ui-sdk/react` / `@ui-sdk/vue`（当前 `0.1.0-beta.26`，Apache-2.0）
-> 入口：只保留 `@xingxingmofashu/ui/react`、`@xingxingmofashu/ui/vue`；根入口 `@xingxingmofashu/ui` 只放跨框架共用内容。
+> 入口：只保留 `@xingxingmofashu/ui-react`、`@xingxingmofashu/ui-vue`；根入口 `@xingxingmofashu/ui` 只放跨框架共用内容。
 
 ---
 
@@ -98,8 +98,8 @@
 - 移除 v1 的 `./components/*`、`./composables/*`、`./plugins/*`；组件统一从 `/react/<component>`、`/vue/<component>` 或 `/react`、`/vue` 根入口导入。
 - 根 `.` 同时保留 `style` 条件，继续支持 `@import "@xingxingmofashu/ui";` 引入共享 CSS。
 - `./react/*`、`./vue/*` 与 UI SDK 的按组件入口对齐，例如：
-  - `@xingxingmofashu/ui/react/accordion`
-  - `@xingxingmofashu/ui/vue/accordion`
+  - `@xingxingmofashu/ui-react/accordion`
+  - `@xingxingmofashu/ui-vue/accordion`
 - 入口中重导出 UI SDK 的控制器/工具（如 `createAccordionController`、`createToaster`、`toast`、`useFieldControl` 等），保持与 UI SDK 一致的用法。
 
 ### 3.2 根入口放什么
@@ -124,7 +124,7 @@ import { buttonTheme } from "@xingxingmofashu/ui/theme/button";
 ### 3.3 源码与产物布局
 
 ```text
-src/
+packages/
   index.ts                   # 根入口：主题/预设/工具/类型的统一导出
   index.css                  # tokens、glass material、@source react/vue 产物
   keyframes.css
@@ -238,7 +238,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui/react/accordion";
+} from "@xingxingmofashu/ui-react/accordion";
 
 export function Example() {
   return (
@@ -263,8 +263,8 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@xingxingmofashu/ui/react/dialog";
-import { Button } from "@xingxingmofashu/ui/react/button";
+} from "@xingxingmofashu/ui-react/dialog";
+import { Button } from "@xingxingmofashu/ui-react/button";
 
 export function DeleteDialog() {
   return (
@@ -291,7 +291,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui/vue/accordion";
+} from "@xingxingmofashu/ui-vue/accordion";
 </script>
 
 <template>
@@ -399,11 +399,11 @@ Vue 侧还保留 UI SDK 原生的 `v-model`、`v-model:open` 等绑定、`@value
 ## 7. 插件（glass-preset）
 
 - 根入口导出共享数据：`glassPresets`、`GlassPreset` 类型、storage key、`getGlassPresetScript(options)`（生成无闪烁内联脚本源码）。
-- React：`@xingxingmofashu/ui/react/plugins/glass-preset`
+- React：`@xingxingmofashu/ui-react/plugins/glass-preset`
   - `GlassPresetProvider`、`GlassPresetScope`、`GlassPresetScript`（用共享脚本源码渲染 `<script>`）、`useGlassPreset`。
-- Vue：`@xingxingmofashu/ui/vue/plugins/glass-preset`
+- Vue：`@xingxingmofashu/ui-vue/plugins/glass-preset`
   - `GlassPresetProvider`、`GlassPresetScope`、`useGlassPreset`、`GlassPresetScript`（渲染函数返回 `<script>`，SSR/CSR 通用，同样使用共享脚本源码）；Nuxt 等需要向 `<head>` 注入脚本字符串的场景使用根入口的 `getGlassPresetScript`，插件不再提供多种返回形态；
-  - 预留 `@xingxingmofashu/ui/vue/nuxt`（Nuxt module）作为可选后续项。
+  - 预留 `@xingxingmofashu/ui-vue/nuxt`（Nuxt module）作为可选后续项。
 - 两套实现共享同一份预设数据与 CSS 变量，行为测试使用同一组断言（设置 `data-glass`、持久化、无闪烁脚本、SSR 输出）。
 
 ---
@@ -448,7 +448,7 @@ Vue 侧还保留 UI SDK 原生的 `v-model`、`v-model:open` 等绑定、`@value
 ## 9. 文档、playground、starter、skill
 
 - **组件文档**：全部改为部件组合写法；
-  - React 示例使用 `@xingxingmofashu/ui/react/...`；
+  - React 示例使用 `@xingxingmofashu/ui-react/...`；
   - 每个组件补充 Vue 示例（`.vue`）与导入路径；
   - 安装指南按框架列出 peer 安装命令：React 安装 `@ui-sdk/core` + `@ui-sdk/react`，Vue 安装 `@ui-sdk/core` + `@ui-sdk/vue`，版本与当前 v2 锁定版本一致；
   - `Usage` 按部件/特性组织；API 参考逐部件列 Props；补充 UI SDK 状态属性表与 `data-slot` 说明；
@@ -482,7 +482,7 @@ Vue 侧还保留 UI SDK 原生的 `v-model`、`v-model:open` 等绑定、`@value
 
 ### 阶段 2：主题体系与封装工具
 
-- 审计所有 `src/theme/*.ts`，替换 Base UI data 选择器为 UI SDK 属性/CSS 变量。
+- 审计所有 `packages/theme/*.ts`，替换 Base UI data 选择器为 UI SDK 属性/CSS 变量。
 - 建立 React/Vue 两个轻量部件封装辅助函数（合并 className/class 与状态函数、转发 attrs/ref/slots、注入玻璃装饰层、处理 `ui` 装饰槽）与共享类型。
 - 落地 void / 替换元素规则：`Input`、`FieldControl` 直接用 CSS 玻璃材质，不提供 `glass` / `overlay` 子槽；需要装饰容器时走 `InputGroup` 等 SDK 容器部件。
 - 校验 data-slot / data-ui-slot / ui 规则在测试与文档中的一致性。
@@ -535,7 +535,7 @@ Vue 侧还保留 UI SDK 原生的 `v-model`、`v-model:open` 等绑定、`@value
 ## 12. 破坏性变更检查清单（面向用户）
 
 - [ ] 安装：按框架额外安装同版本的 `@ui-sdk/core` 与 `@ui-sdk/react` 或 `@ui-sdk/vue`（均为可选 peer）。
-- [ ] 导入路径：`@xingxingmofashu/ui` 组件导出移除；React 改用 `@xingxingmofashu/ui/react`，Vue 使用 `@xingxingmofashu/ui/vue`。
+- [ ] 导入路径：`@xingxingmofashu/ui` 组件导出移除；React 改用 `@xingxingmofashu/ui-react`，Vue 使用 `@xingxingmofashu/ui-vue`。
 - [ ] 组件改为 parts 组合：不再有 `items` / `title` / `footer` / `entries` 等聚合 props。
 - [ ] 名称变化：`NumberField → NumberInput`、`OTPField → OTPInput`、`Fieldset → FieldSet`（来自 `field`）、`ToggleGroup` 从 `toggle` 导出、`ScrollArea` 部件拆分。
 - [ ] 自定义元素：改用 `render`（React）或 `#render`（Vue）插槽。

@@ -4,7 +4,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { Button } from "../../src/react/button";
+import { Button } from "@xingxingmofashu/ui-react/button";
 import {
   Dialog,
   DialogBackdrop,
@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogViewport,
-} from "../../src/react/dialog";
+} from "@xingxingmofashu/ui-react/dialog";
 
 describe("v2 Dialog", () => {
   it("renders styled parts and SDK dialog semantics", () => {

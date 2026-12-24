@@ -12,8 +12,8 @@ import { cn, type ClassValue } from "cn";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../shared/tv";
-import theme from "../theme/accordion";
+import { type ComponentConfig } from "@xingxingmofashu/ui/shared/tv";
+import theme from "@xingxingmofashu/ui/theme/accordion";
 
 type GlassUI = {
   glass?: ClassValue;

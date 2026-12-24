@@ -2,7 +2,7 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 
 import * as Shared from "@xingxingmofashu/ui";
-import * as ReactUI from "@xingxingmofashu/ui/react";
+import * as ReactUI from "@xingxingmofashu/ui-react";
 
 import { createIconModule } from "./icons";
 
@@ -25,10 +25,10 @@ const replModules = {
   react: reactModule,
   "react/jsx-runtime": reactJsxRuntimeModule,
   "@xingxingmofashu/ui": sharedModule,
-  "@xingxingmofashu/ui/react": reactUIModule,
-  "@xingxingmofashu/ui/react/accordion": reactUIModule,
-  "@xingxingmofashu/ui/react/button": reactUIModule,
-  "@xingxingmofashu/ui/react/dialog": reactUIModule,
+  "@xingxingmofashu/ui-react": reactUIModule,
+  "@xingxingmofashu/ui-react/accordion": reactUIModule,
+  "@xingxingmofashu/ui-react/button": reactUIModule,
+  "@xingxingmofashu/ui-react/dialog": reactUIModule,
   "lucide-react": createIconModule(),
 };
 

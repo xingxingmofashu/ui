@@ -9,7 +9,7 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import theme from "../theme/button";
+import theme from "@xingxingmofashu/ui/theme/button";
 
 type ButtonSize = NonNullable<VariantProps<typeof theme>["size"]>;
 type ButtonUI = {

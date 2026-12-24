@@ -17,8 +17,8 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../shared/tv";
-import theme from "../theme/accordion";
+import { type ComponentConfig } from "@xingxingmofashu/ui/shared/tv";
+import theme from "@xingxingmofashu/ui/theme/accordion";
 
 type AccordionTheme = ComponentConfig<typeof theme>;
 type AccordionSize = NonNullable<VariantProps<typeof theme>["size"]>;

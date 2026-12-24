@@ -13,8 +13,8 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogViewport,
-} from "../../src/vue/dialog";
-import { Button } from "../../src/vue/button";
+} from "@xingxingmofashu/ui-vue/dialog";
+import { Button } from "@xingxingmofashu/ui-vue/button";
 
 enableAutoUnmount(afterEach);
 

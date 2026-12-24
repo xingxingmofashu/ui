@@ -31,5 +31,6 @@ export default tv({
     ],
     description:
       "mt-2 min-w-0 text-sm leading-relaxed text-ui-ink opacity-85",
+    shortcut: "text-xs opacity-60",
   },
 });

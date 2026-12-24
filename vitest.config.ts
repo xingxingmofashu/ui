@@ -1,6 +1,52 @@
+import { fileURLToPath, URL } from "node:url";
+
 import { defineConfig } from "vitest/config";
 
+function packagePath(path: string) {
+  return fileURLToPath(new URL(path, import.meta.url));
+}
+
 export default defineConfig({
+  resolve: {
+    alias: [
+      {
+        find: /^@xingxingmofashu\/ui$/,
+        replacement: packagePath("./packages/ui/src/index.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/accordion$/,
+        replacement: packagePath("./packages/ui/src/theme/accordion.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/button$/,
+        replacement: packagePath("./packages/ui/src/theme/button.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/dialog$/,
+        replacement: packagePath("./packages/ui/src/theme/dialog.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/shared\/tv$/,
+        replacement: packagePath("./packages/ui/src/shared/tv.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui-react$/,
+        replacement: packagePath("./packages/react/src/index.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui-react\/(accordion|button|dialog)$/,
+        replacement: packagePath("./packages/react/src/index.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui-vue$/,
+        replacement: packagePath("./packages/vue/src/index.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui-vue\/(accordion|button|dialog)$/,
+        replacement: packagePath("./packages/vue/src/index.ts"),
+      },
+    ],
+  },
   test: {
     environment: "jsdom",
     include: ["test/**/*.test.ts", "test/**/*.test.tsx"],
@@ -9,7 +55,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
-      include: ["src/**/*.{ts,tsx}"],
+      include: ["packages/*/src/**/*.{ts,tsx}"],
       thresholds: {
         statements: 95,
         branches: 70,

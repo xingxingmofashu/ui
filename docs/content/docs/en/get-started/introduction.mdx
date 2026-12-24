@@ -3,7 +3,7 @@ title: "Introduction"
 description: "@xingxingmofashu/ui v2 uses UI SDK behaviors with a CSS-only Liquid Glass visual style for React 19 and Vue 3.5."
 ---
 
-`@xingxingmofashu/ui` v2 is a Liquid Glass component library built on headless [UI SDK](https://ui-sdk.dev/) behaviors. Components are exported as composable parts for React and Vue, with shared theme recipes and tokens at the package root.
+`@xingxingmofashu/ui` v2 is a Liquid Glass component library built on headless [UI SDK](https://ui-sdk.dev/) behaviors. Components are exported as composable parts for React and Vue, with shared theme recipes and tokens in the shared package.
 
 <Callout type="info">
 v2 is in active development. Button, Dialog, and Accordion are the first migrated parts. More components will follow.
@@ -12,8 +12,8 @@ v2 is in active development. Button, Dialog, and Accordion are the first migrate
 ## Entry points
 
 - `@xingxingmofashu/ui` — framework-agnostic shared layer: theme recipes, glass presets, and helpers.
-- `@xingxingmofashu/ui/react` — styled React parts built on `@ui-sdk/react`.
-- `@xingxingmofashu/ui/vue` — styled Vue parts built on `@ui-sdk/vue`.
+- `@xingxingmofashu/ui-react` — styled React parts built on `@ui-sdk/react`.
+- `@xingxingmofashu/ui-vue` — styled Vue parts built on `@ui-sdk/vue`.
 
 ## Parts composition
 
@@ -26,7 +26,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui/react/accordion";
+} from "@xingxingmofashu/ui-react/accordion";
 
 export function Example() {
   return (

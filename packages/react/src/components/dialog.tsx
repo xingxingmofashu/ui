@@ -16,8 +16,8 @@ import { cn, type ClassValue } from "cn";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
-import buttonTheme from "../theme/button";
-import theme from "../theme/dialog";
+import buttonTheme from "@xingxingmofashu/ui/theme/button";
+import theme from "@xingxingmofashu/ui/theme/dialog";
 
 type GlassUI = {
   glass?: ClassValue;
@@ -322,7 +322,7 @@ function DialogShortcut({
     <UIDialogShortcut
       {...props}
       style={style}
-      className={cn("text-xs opacity-60", className)}
+      className={cn(theme().shortcut(), className)}
     />
   );
 }

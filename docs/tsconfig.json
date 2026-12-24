@@ -20,8 +20,12 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@xingxingmofashu/ui": ["../src/index.ts"],
-      "@xingxingmofashu/ui/*": ["../src/*"]
+      "@xingxingmofashu/ui": ["../packages/ui/src/index.ts"],
+      "@xingxingmofashu/ui/*": ["../packages/ui/src/*"],
+      "@xingxingmofashu/ui-react": ["../packages/react/src/index.ts"],
+      "@xingxingmofashu/ui-react/*": ["../packages/react/src/components/*"],
+      "@xingxingmofashu/ui-vue": ["../packages/vue/src/index.ts"],
+      "@xingxingmofashu/ui-vue/*": ["../packages/vue/src/components/*"]
     }
   },
   "include": [

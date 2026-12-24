@@ -10,8 +10,8 @@ export {
   type AccordionPanelProps,
   type AccordionProps,
   type AccordionTriggerProps,
-} from "./accordion";
-export { Button, type ButtonProps } from "./button";
+} from "./components/accordion";
+export { Button, type ButtonProps } from "./components/button";
 export {
   Dialog,
   DialogBackdrop,
@@ -32,4 +32,4 @@ export {
   type DialogTitleProps,
   type DialogTriggerProps,
   type DialogViewportProps,
-} from "./dialog";
+} from "./components/dialog";

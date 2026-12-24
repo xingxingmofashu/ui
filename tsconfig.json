@@ -11,15 +11,22 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "allowJs": true
+    "allowJs": true,
+    "paths": {
+      "@xingxingmofashu/ui": ["./packages/ui/src/index.ts"],
+      "@xingxingmofashu/ui/*": ["./packages/ui/src/*"],
+      "@xingxingmofashu/ui-react": ["./packages/react/src/index.ts"],
+      "@xingxingmofashu/ui-react/*": ["./packages/react/src/components/*"],
+      "@xingxingmofashu/ui-vue": ["./packages/vue/src/index.ts"],
+      "@xingxingmofashu/ui-vue/*": ["./packages/vue/src/components/*"]
+    }
   },
   "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
     "test/**/*.ts",
     "test/**/*.tsx",
-    "vitest.config.ts",
-    "build.config.ts"
+    "vitest.config.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "dist", "packages/**/dist"]
 }
