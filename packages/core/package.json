@@ -112,9 +112,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "scripts": {
-    "build": "unbuild"
-  },
   "dependencies": {
     "cn": "catalog:",
     "tailwind-variants": "catalog:"

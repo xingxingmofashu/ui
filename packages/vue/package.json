@@ -62,9 +62,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "scripts": {
-    "build": "unbuild"
-  },
   "dependencies": {
     "@xingxingmofashu/ui": "workspace:*",
     "cn": "catalog:",

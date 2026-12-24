@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('packages/core/dist',{recursive:true,force:true})\" && pnpm --filter ./packages/react build && pnpm --filter ./packages/vue build && pnpm --filter ./packages/core build",
+    "build": "unbuild",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "test": "vitest run",
