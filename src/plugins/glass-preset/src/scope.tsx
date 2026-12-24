@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import type { GlassPreset } from "./presets";
+import type { GlassPreset } from "../../../shared/glass-preset";
 
 type GlassPresetScopeProps = Omit<
   React.ComponentProps<"div">,

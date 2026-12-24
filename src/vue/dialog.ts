@@ -20,16 +20,15 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../internal/tv";
+import { type GlassDecorationUI } from "../shared/decoration";
 import buttonTheme from "../theme/button";
 import theme from "../theme/dialog";
+import { renderGlassLayers } from "./glass";
 import { themedPart, type StyledComponent } from "./styled";
 
-type DialogTheme = ComponentConfig<typeof theme>;
-type ButtonTheme = ComponentConfig<typeof buttonTheme>;
 type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
-type DialogUi = Pick<DialogTheme["slots"], "glass" | "overlay">;
-type ButtonUi = Pick<ButtonTheme["slots"], "glass" | "overlay">;
+type DialogUi = GlassDecorationUI;
+type ButtonUi = GlassDecorationUI;
 
 type SlotProps = Record<string, unknown>;
 
@@ -82,21 +81,7 @@ const DialogContent = defineComponent({
       const mergedSlots = {
         ...otherSlots,
         default: (slotProps: SlotProps): VNode[] => [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.glass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.overlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
+          renderGlassLayers(styles.glass(), styles.overlay(), props.ui),
           ...(defaultSlot?.(slotProps) ?? []),
         ],
       };
@@ -131,21 +116,7 @@ function buttonSlots(
 
       return [
         h("span", { "data-ui-slot": "base", class: styles.base() }, [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.glass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.overlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
+          renderGlassLayers(styles.glass(), styles.overlay(), props.ui),
           content.length > 0
             ? h(
                 "span",

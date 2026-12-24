@@ -13,6 +13,7 @@ import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
 import { type ComponentConfig } from "../internal/tv";
+import { type GlassDecorationUI } from "../shared/decoration";
 import {
   resolveClassName,
   type StateClassName,
@@ -20,6 +21,7 @@ import {
 } from "../shared/class-name";
 import { plusIcon } from "../shared/icons";
 import theme from "../theme/accordion";
+import { GlassLayers } from "./glass";
 
 type AccordionTheme = ComponentConfig<typeof theme>;
 type AccordionSize = NonNullable<VariantProps<typeof theme>["size"]>;
@@ -45,7 +47,7 @@ type AccordionProps = Omit<
   /** Inline styles forwarded to the accordion root. */
   style?: SDKAccordionProps["style"];
   /** Tailwind classes for internal decoration slots. */
-  ui?: Pick<AccordionTheme["slots"], "glass" | "overlay">;
+  ui?: GlassDecorationUI;
   /** Visual size variant inherited by items and panels. */
   size?: AccordionSize;
 };
@@ -68,17 +70,11 @@ function Accordion({
     >
       {(state) => (
         <>
-          <span
-            aria-hidden="true"
-            data-ui-slot="glass"
-            className={cn(styles.glass(), ui?.glass)}
-          >
-            <span
-              aria-hidden="true"
-              data-ui-slot="overlay"
-              className={cn(styles.overlay(), ui?.overlay)}
-            />
-          </span>
+          <GlassLayers
+            glass={styles.glass()}
+            overlay={styles.overlay()}
+            ui={ui}
+          />
           {typeof children === "function" ? children(state) : children}
         </>
       )}

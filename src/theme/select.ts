@@ -33,7 +33,7 @@ export default tv({
     ],
     icon: [
       "relative z-[1] inline-flex shrink-0 items-center justify-center text-ui-ink/55",
-      "transition-transform duration-200 group-data-[popup-open]/trigger:rotate-180",
+      "transition-transform duration-200 group-data-[open]/trigger:rotate-180",
       "[&_svg]:size-[var(--ui-select-icon-size)] [&_svg]:shrink-0",
       "motion-reduce:transition-none",
     ],

@@ -53,7 +53,7 @@ export default tv({
       "disabled:pointer-events-none disabled:opacity-40 data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
       "motion-reduce:transition-none",
       "[&_svg]:block [&_svg]:size-[var(--ui-combobox-icon-size)] [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200",
-      "data-[popup-open]:[&_svg]:rotate-180 motion-reduce:[&_svg]:transition-none",
+      "data-[open]:[&_svg]:rotate-180 motion-reduce:[&_svg]:transition-none",
     ],
     description:
       "text-ui-ink opacity-70 group-data-[disabled]/combobox:opacity-50",

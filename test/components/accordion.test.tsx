@@ -556,10 +556,10 @@ describe("Accordion", () => {
       expect(styles.panel()).toContain("data-[starting-style]:h-0");
       expect(styles.panel()).toContain("data-[ending-style]:h-0");
       expect(styles.indicator()).toContain(
-        "group-data-[panel-open]/trigger:rotate-45",
+        "group-data-[open]/trigger:rotate-45",
       );
       expect(styles.trigger()).toContain(
-        "data-[panel-open]:border-[var(--ui-accordion-divider)]",
+        "data-[open]:border-[var(--ui-accordion-divider)]",
       );
     });
 

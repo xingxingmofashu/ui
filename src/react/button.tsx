@@ -1,19 +1,18 @@
 "use client";
 
 import { Button as UIButton } from "@ui-sdk/react/button";
-import { cn } from "cn";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../internal/tv";
+import { type GlassDecorationUI } from "../shared/decoration";
 import {
   resolveClassName,
   type StateClassName,
   type StateOfClassName,
 } from "../shared/class-name";
 import theme from "../theme/button";
+import { GlassLayers } from "./glass";
 
-type ButtonTheme = ComponentConfig<typeof theme>;
 type SDKButtonProps = React.ComponentProps<typeof UIButton>;
 type ButtonClassNameState = StateOfClassName<SDKButtonProps["className"]>;
 
@@ -33,7 +32,7 @@ type ButtonProps = Omit<
     /** Inline styles forwarded to the button. */
     style?: SDKButtonProps["style"];
     /** Tailwind classes for internal decoration slots. */
-    ui?: Pick<ButtonTheme["slots"], "glass" | "overlay">;
+    ui?: GlassDecorationUI;
     size?: VariantProps<typeof theme>["size"];
   };
 
@@ -61,17 +60,11 @@ function Button({
 
         return (
           <span data-ui-slot="base" className={styles.base()}>
-            <span
-              aria-hidden="true"
-              data-ui-slot="glass"
-              className={cn(styles.glass(), ui?.glass)}
-            >
-              <span
-                aria-hidden="true"
-                data-ui-slot="overlay"
-                className={cn(styles.overlay(), ui?.overlay)}
-              />
-            </span>
+            <GlassLayers
+              glass={styles.glass()}
+              overlay={styles.overlay()}
+              ui={ui}
+            />
 
             {leadingIcon ? (
               <span

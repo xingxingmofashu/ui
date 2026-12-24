@@ -18,13 +18,15 @@ import {
 import { type VariantProps } from "tailwind-variants";
 
 import { type ComponentConfig } from "../internal/tv";
+import { type GlassDecorationUI } from "../shared/decoration";
 import { plusIcon } from "../shared/icons";
 import theme from "../theme/accordion";
+import { renderGlassLayers } from "./glass";
 import { themedPart, type StyledComponent } from "./styled";
 
 type AccordionTheme = ComponentConfig<typeof theme>;
 type AccordionSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type AccordionUi = Pick<AccordionTheme["slots"], "glass" | "overlay">;
+type AccordionUi = GlassDecorationUI;
 type TriggerUi = Partial<
   Pick<AccordionTheme["slots"], "indicator" | "indicatorIcon">
 >;
@@ -52,21 +54,7 @@ const Accordion = defineComponent({
       const mergedSlots = {
         ...otherSlots,
         default: (slotProps: SlotProps): VNode[] => [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.glass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.overlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
+          renderGlassLayers(styles.glass(), styles.overlay(), props.ui),
           ...(defaultSlot?.(slotProps) ?? []),
         ],
       };

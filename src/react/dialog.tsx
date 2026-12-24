@@ -16,7 +16,7 @@ import { cn } from "cn";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../internal/tv";
+import { type GlassDecorationUI } from "../shared/decoration";
 import {
   resolveClassName,
   type StateClassName,
@@ -24,9 +24,8 @@ import {
 } from "../shared/class-name";
 import buttonTheme from "../theme/button";
 import theme from "../theme/dialog";
+import { GlassLayers } from "./glass";
 
-type DialogTheme = ComponentConfig<typeof theme>;
-type ButtonTheme = ComponentConfig<typeof buttonTheme>;
 type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
 
 type DialogProps = React.ComponentProps<typeof UIDialog>;
@@ -95,7 +94,7 @@ type DialogContentProps = Omit<
     StateOfClassName<DialogContentSDKProps["className"]>
   >;
   style?: DialogContentSDKProps["style"];
-  ui?: Pick<DialogTheme["slots"], "glass" | "overlay">;
+  ui?: GlassDecorationUI;
 };
 
 function DialogContent({
@@ -118,17 +117,11 @@ function DialogContent({
     >
       {(state) => (
         <>
-          <span
-            aria-hidden="true"
-            data-ui-slot="glass"
-            className={cn(styles.glass(), ui?.glass)}
-          >
-            <span
-              aria-hidden="true"
-              data-ui-slot="overlay"
-              className={cn(styles.overlay(), ui?.overlay)}
-            />
-          </span>
+          <GlassLayers
+            glass={styles.glass()}
+            overlay={styles.overlay()}
+            ui={ui}
+          />
           {typeof children === "function" ? children(state) : children}
         </>
       )}
@@ -192,21 +185,15 @@ function DialogButtonSurface({
 }: {
   children?: React.ReactNode;
   styles: ReturnType<typeof buttonTheme>;
-  ui?: Pick<ButtonTheme["slots"], "glass" | "overlay">;
+  ui?: GlassDecorationUI;
 }) {
   return (
     <span data-ui-slot="base" className={styles.base()}>
-      <span
-        aria-hidden="true"
-        data-ui-slot="glass"
-        className={cn(styles.glass(), ui?.glass)}
-      >
-        <span
-          aria-hidden="true"
-          data-ui-slot="overlay"
-          className={cn(styles.overlay(), ui?.overlay)}
-        />
-      </span>
+      <GlassLayers
+        glass={styles.glass()}
+        overlay={styles.overlay()}
+        ui={ui}
+      />
       {children !== undefined && children !== null && children !== false ? (
         <span data-ui-slot="label" className={styles.label()}>
           {children}
@@ -227,7 +214,7 @@ type DialogTriggerProps = Omit<
   >;
   style?: DialogTriggerSDKProps["style"];
   size?: ButtonSize;
-  ui?: Pick<ButtonTheme["slots"], "glass" | "overlay">;
+  ui?: GlassDecorationUI;
 };
 
 function DialogTrigger({
@@ -266,7 +253,7 @@ type DialogCloseProps = Omit<
   >;
   style?: DialogCloseSDKProps["style"];
   size?: ButtonSize;
-  ui?: Pick<ButtonTheme["slots"], "glass" | "overlay">;
+  ui?: GlassDecorationUI;
 };
 
 function DialogClose({

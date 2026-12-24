@@ -27,7 +27,7 @@ export default tv({
       "transition-[background-color,border-color,color] duration-200 ease-out",
       "hover:bg-[var(--ui-collapsible-hover)] hover:text-ui-ink-active",
       "focus-visible:z-[1] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ui-glass-focus",
-      "data-[panel-open]:border-[var(--ui-collapsible-divider)] data-[panel-open]:text-ui-ink-active",
+      "data-[open]:border-[var(--ui-collapsible-divider)] data-[open]:text-ui-ink-active",
       "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
     ],
     title: [
@@ -38,7 +38,7 @@ export default tv({
       "ui-glass-chip relative inline-flex shrink-0 items-center justify-center rounded-full",
       "size-[var(--ui-collapsible-indicator-size)] text-ui-ink",
       "transition-[rotate,background-color,color] duration-300 ease-[cubic-bezier(0.5,0,0,1)]",
-      "group-data-[panel-open]/trigger:rotate-45",
+      "group-data-[open]/trigger:rotate-45",
       "motion-reduce:transition-none",
     ],
     indicatorIcon: "block size-[var(--ui-collapsible-icon-size)]",

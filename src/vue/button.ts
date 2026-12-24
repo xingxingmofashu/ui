@@ -9,13 +9,13 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../internal/tv";
+import { type GlassDecorationUI } from "../shared/decoration";
 import theme from "../theme/button";
+import { renderGlassLayers } from "./glass";
 import { type StyledComponent } from "./styled";
 
-type ButtonTheme = ComponentConfig<typeof theme>;
 type ButtonSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type ButtonUi = Pick<ButtonTheme["slots"], "glass" | "overlay">;
+type ButtonUi = GlassDecorationUI;
 
 type ExtraProps = {
   size?: ButtonSize;
@@ -54,20 +54,10 @@ const Button = defineComponent({
 
           return [
             h("span", { "data-ui-slot": "base", class: styles.base() }, [
-              h(
-                "span",
-                {
-                  "aria-hidden": "true",
-                  "data-ui-slot": "glass",
-                  class: cn(styles.glass(), props.ui?.glass),
-                },
-                [
-                  h("span", {
-                    "aria-hidden": "true",
-                    "data-ui-slot": "overlay",
-                    class: cn(styles.overlay(), props.ui?.overlay),
-                  }),
-                ],
+              renderGlassLayers(
+                styles.glass(),
+                styles.overlay(),
+                props.ui,
               ),
               leading
                 ? h(

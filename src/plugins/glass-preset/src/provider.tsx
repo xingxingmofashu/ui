@@ -6,7 +6,7 @@ import {
   DEFAULT_GLASS_PRESET,
   isGlassPreset,
   type GlassPreset,
-} from "./presets";
+} from "../../../shared/glass-preset";
 
 type GlassPresetProviderProps = {
   /** Controlled preset. Omit to let the provider manage its own state. */
@@ -186,5 +186,5 @@ function useGlassPreset() {
 }
 
 export { GlassPresetProvider, useGlassPreset };
-export type { GlassPreset } from "./presets";
+export type { GlassPreset } from "../../../shared/glass-preset";
 export type { GlassPresetProviderProps };

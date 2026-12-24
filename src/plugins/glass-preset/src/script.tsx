@@ -2,7 +2,6 @@ import * as React from "react";
 
 import {
   getGlassPresetScript,
-  type GlassPreset,
   type GlassPresetScriptOptions,
 } from "../../../shared/glass-preset";
 
@@ -32,4 +31,4 @@ function GlassPresetScript({
 }
 
 export { GlassPresetScript, getGlassPresetScript };
-export type { GlassPresetScriptOptions, GlassPresetScriptProps, GlassPreset };
+export type { GlassPresetScriptOptions, GlassPresetScriptProps };

@@ -39,7 +39,7 @@ export default tv({
       "outline-none transition-colors duration-200",
       "hover:text-ui-ink",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-glass-focus",
-      "data-[active]:text-ui-ink",
+      "data-[selected]:text-ui-ink",
       "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-45",
       "data-[orientation=vertical]:self-stretch",
     ],
