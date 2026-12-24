@@ -1,45 +1,34 @@
 "use client";
 
 import { Settings } from "lucide-react";
-import { useState } from "react";
 
-import { Button, Dialog, Switch } from "@xingxingmofashu/ui";
+import { Button } from "@xingxingmofashu/ui/react/button";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@xingxingmofashu/ui/react/dialog";
 
 export default function DialogBasicDemo() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      <Button
-        leadingIcon={<Settings />}
-        onClick={() => setOpen(true)}
-      >
+    <Dialog>
+      <DialogTrigger render={<Button leadingIcon={<Settings />} />}>
         Open settings
-      </Button>
-
-      <Dialog
-        open={open}
-        onOpenChange={setOpen}
-        title="Workspace settings"
-        description="Choose how your workspace behaves for everyone on the team."
-        footer={
-          <>
-            <Button size="sm" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button
-              size="sm"
-              onClick={() => setOpen(false)}
-            >
-              Save changes
-            </Button>
-          </>
-        }
-      >
-        <Switch
-          label="Email notifications"
-          description="Send a summary when a teammate publishes changes."
-          defaultChecked
-        />
-      </Dialog>
-    </>
+      </DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent>
+        <DialogTitle>Workspace settings</DialogTitle>
+        <DialogDescription>
+          Choose how your workspace behaves for everyone on the team.
+        </DialogDescription>
+        <div className="mt-6 flex justify-end gap-2">
+          <DialogClose>Done</DialogClose>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

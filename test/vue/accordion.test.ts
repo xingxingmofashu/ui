@@ -16,7 +16,7 @@ function renderAccordion(
   options: {
     size?: "sm" | "md";
     indicator?: VNodeChild;
-    triggerUi?: { indicator?: string; indicatorIcon?: string };
+    triggerUI?: { indicator?: string; indicatorIcon?: string };
   } = {},
 ) {
   return mount(Accordion, {
@@ -31,7 +31,7 @@ function renderAccordion(
                   AccordionTrigger,
                   {
                     indicator: options.indicator,
-                    ui: options.triggerUi,
+                    ui: options.triggerUI,
                   },
                   { default: () => "Shipping" },
                 ),
@@ -103,7 +103,7 @@ describe("v2 Vue Accordion", () => {
 
     const custom = renderAccordion({
       indicator: "!",
-      triggerUi: { indicator: "indicator-class" },
+      triggerUI: { indicator: "indicator-class" },
     });
     const indicator = custom.get('[data-ui-slot="indicator"]');
     expect(indicator.classes()).toContain("indicator-class");

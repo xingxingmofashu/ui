@@ -63,7 +63,7 @@ describe("v2 Accordion", () => {
     const trigger = screen.getByRole("button", { name: "Shipping" });
     expect(trigger).toHaveAttribute("data-slot", "accordion-trigger");
     expect(trigger).toHaveAttribute("data-open");
-    expect(trigger).toHaveClass("data-[open]:text-ui-ink-active");
+    expect(trigger).toHaveClass("data-open:text-ui-ink-active");
 
     const heading = screen.getByRole("heading", { name: "Shipping" });
     expect(heading.tagName).toBe("H3");
@@ -114,15 +114,10 @@ describe("v2 Accordion", () => {
     expect(custom.querySelector('[data-testid="custom-indicator"]')).toBeTruthy();
   });
 
-  it("merges state-based class names", () => {
-    render(
-      <Accordion
-        className={(state) => (state.disabled ? "root-disabled" : "root-open")}
-        disabled
-      />,
-    );
+  it("merges className strings into the accordion root", () => {
+    render(<Accordion className="root-class" />);
 
     const root = document.querySelector('[data-slot="accordion"]')!;
-    expect(root).toHaveClass("root-disabled");
+    expect(root).toHaveClass("root-class");
   });
 });

@@ -1,5 +1,3 @@
-@import "./keyframes.css";
-
 /* Scan the shipped component files so consumers only need to import this stylesheet. */
 @source "./**/*.mjs";
 
@@ -152,9 +150,8 @@
 
   /*
    * Overlay glass: stronger veil for surfaces that carry text over the page.
-   * Text-bearing overlays (dialogs and alert dialogs, drawers, menus, popovers,
-   * selects, toasts, and tooltips) use this so the backdrop stays visible
-   * without leaving body copy entirely dependent on the page behind it.
+   * Text-bearing overlays use this so the backdrop stays visible without
+   * leaving body copy entirely dependent on the page behind it.
    */
   .ui-glass-overlay {
     background-color: var(--ui-glass-overlay-surface);
@@ -206,7 +203,7 @@
     pointer-events: none;
   }
 
-  /* Small translucent chip used by compact surfaces such as the slider value. */
+  /* Small translucent chip used by compact surfaces such as the accordion indicator. */
   .ui-glass-chip {
     border: 1px solid var(--ui-glass-border);
     background-color: var(--ui-glass-surface);
@@ -240,5 +237,14 @@
     .ui-glass {
       filter: none;
     }
+  }
+}
+
+@layer components {
+  /* Shared SVG icon rendered through a CSS mask so it follows currentColor. */
+  .ui-icon-plus {
+    background-color: currentColor;
+    -webkit-mask: url("./shared/icons/plus.svg") center / contain no-repeat;
+    mask: url("./shared/icons/plus.svg") center / contain no-repeat;
   }
 }

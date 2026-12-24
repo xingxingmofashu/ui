@@ -14,9 +14,10 @@
     "types": ["vite/client", "node"],
     "paths": {
       "@xingxingmofashu/ui": ["../src/index.ts"],
-      "@xingxingmofashu/ui/plugins/glass-preset": [
-        "../src/plugins/glass-preset/index.tsx"
-      ]
+      "@xingxingmofashu/ui/react": ["../src/react/index.ts"],
+      "@xingxingmofashu/ui/react/accordion": ["../src/react/index.ts"],
+      "@xingxingmofashu/ui/react/button": ["../src/react/index.ts"],
+      "@xingxingmofashu/ui/react/dialog": ["../src/react/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],

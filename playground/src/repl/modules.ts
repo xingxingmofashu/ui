@@ -1,8 +1,8 @@
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 
-import * as UI from "@xingxingmofashu/ui";
-import * as GlassPreset from "@xingxingmofashu/ui/plugins/glass-preset";
+import * as Shared from "@xingxingmofashu/ui";
+import * as ReactUI from "@xingxingmofashu/ui/react";
 
 import { createIconModule } from "./icons";
 
@@ -14,16 +14,21 @@ const reactJsxRuntimeModule = Object.assign(
   ReactJsxRuntime,
   { default: ReactJsxRuntime },
 );
-const uiModule = Object.assign(Object.create(null), UI, { default: UI });
-const glassPresetModule = Object.assign(Object.create(null), GlassPreset, {
-  default: GlassPreset,
+const sharedModule = Object.assign(Object.create(null), Shared, {
+  default: Shared,
+});
+const reactUIModule = Object.assign(Object.create(null), ReactUI, {
+  default: ReactUI,
 });
 
 const replModules = {
   react: reactModule,
   "react/jsx-runtime": reactJsxRuntimeModule,
-  "@xingxingmofashu/ui": uiModule,
-  "@xingxingmofashu/ui/plugins/glass-preset": glassPresetModule,
+  "@xingxingmofashu/ui": sharedModule,
+  "@xingxingmofashu/ui/react": reactUIModule,
+  "@xingxingmofashu/ui/react/accordion": reactUIModule,
+  "@xingxingmofashu/ui/react/button": reactUIModule,
+  "@xingxingmofashu/ui/react/dialog": reactUIModule,
   "lucide-react": createIconModule(),
 };
 

@@ -16,10 +16,9 @@ import {
   type ImperativePanelHandle,
 } from "react-resizable-panels";
 
-import { Button, Popover, Switch } from "@xingxingmofashu/ui";
+import { Button } from "@xingxingmofashu/ui/react/button";
 
 import { BrandMark } from "../components/brand-mark";
-import { GlassPresetToggle } from "../components/glass-preset-toggle";
 import { ThemeToggle } from "../components/theme-toggle";
 import { useTheme } from "../theme";
 import { ReplConsole } from "./console";
@@ -788,41 +787,36 @@ function Repl() {
           </a>
 
           <div className="flex flex-wrap items-center gap-2">
-            <GlassPresetToggle />
             <ThemeToggle />
-            <Popover
-              trigger={
-                <Button
-                  aria-label="REPL help"
-                  leadingIcon={<HelpCircle />}
-                />
-              }
-              title="React REPL"
-              description="Write TSX and run it in this browser."
-              side="bottom"
-              align="end"
-              className="w-[min(22rem,calc(100vw-2rem))]"
-            >
-              <div className="flex flex-col gap-3 text-sm leading-6 text-ui-ink/70">
-                <p>
+            <details className="group relative">
+              <summary
+                aria-label="REPL help"
+                className="inline-flex size-9 cursor-pointer list-none items-center justify-center rounded-full border border-pg-line text-pg-muted transition-colors hover:bg-pg-line/40 hover:text-pg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-glass-focus [&::-webkit-details-marker]:hidden"
+              >
+                <HelpCircle aria-hidden="true" className="size-4" />
+              </summary>
+              <div className="absolute right-0 top-11 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-3 rounded-2xl border border-pg-line bg-pg-panel p-4 text-sm leading-6 text-pg-ink shadow-[var(--pg-shadow)] backdrop-blur-xl">
+                <p className="font-medium text-pg-ink">React REPL</p>
+                <p className="text-pg-muted">
                   Preview priority: <code>render(...)</code>, then{" "}
                   <code>export default</code>, then the last expression.
                 </p>
-                <p>
+                <p className="text-pg-muted">
                   Supported imports: <code>react</code>,{" "}
-                  <code>@xingxingmofashu/ui</code>, the glass preset plugin, and
-                  the lucide icons used by the examples.
+                  <code>@xingxingmofashu/ui</code>,{" "}
+                  <code>@xingxingmofashu/ui/react</code>, and the lucide icons
+                  used by the examples.
                 </p>
-                <p>
+                <p className="text-pg-muted">
                   Press <kbd>Ctrl/Cmd + Enter</kbd> to run. Type checking is off;
                   syntax and runtime errors appear in the preview panel.
                 </p>
-                <p className="text-xs text-ui-ink/55">
+                <p className="text-xs text-pg-muted">
                   Code runs in this page, not a sandbox. Use a scratch project for
                   untrusted code.
                 </p>
               </div>
-            </Popover>
+            </details>
             <a
               href={DOCS_URL}
               target="_blank"
@@ -867,12 +861,15 @@ function Repl() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Switch
-              size="sm"
-              label="Auto-run"
-              checked={autoRun}
-              onCheckedChange={setAutoRun}
-            />
+            <label className="inline-flex items-center gap-2 text-xs font-medium text-pg-muted">
+              <input
+                type="checkbox"
+                checked={autoRun}
+                onChange={(event) => setAutoRun(event.target.checked)}
+                className="size-3.5 accent-current"
+              />
+              Auto-run
+            </label>
             <Button
               size="sm"
               leadingIcon={

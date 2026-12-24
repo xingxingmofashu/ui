@@ -85,11 +85,11 @@ describe("v2 Dialog", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
-  it("merges state-based class names and ui overrides", () => {
+  it("merges className strings and ui overrides", () => {
     render(
       <Dialog defaultOpen>
         <DialogContent
-          className={(state) => (state.open ? "open-class" : "closed-class")}
+          className="content-class"
           ui={{ overlay: "overlay-class" }}
         >
           <DialogTitle>Hello</DialogTitle>
@@ -98,7 +98,7 @@ describe("v2 Dialog", () => {
     );
 
     const dialog = screen.getByRole("dialog");
-    expect(dialog).toHaveClass("open-class");
+    expect(dialog).toHaveClass("content-class");
     expect(dialog.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
       "overlay-class",
     );

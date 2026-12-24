@@ -1,115 +1,43 @@
 ---
-title: "介绍"
-description: "@xingxingmofashu/ui 是一套采用 Liquid Glass 视觉风格的类型化 React 组件库，面向 React 19 与 Tailwind CSS 4。"
+title: "Introduction"
+description: "@xingxingmofashu/ui v2 使用 UI SDK 行为层与纯 CSS Liquid Glass 视觉风格，支持 React 19 与 Vue 3.5。"
 ---
 
+`@xingxingmofashu/ui` v2 是建立在无头行为库 [UI SDK](https://ui-sdk.dev/) 之上的 Liquid Glass 组件库。组件以可组合的部件形式导出，同时为 React 与 Vue 提供实现，根入口提供共享主题 recipe 与 token。
+
 <Callout type="info">
-@xingxingmofashu/ui 当前为 0.2.x。1.0 之前 API 仍可能变化；请锁定版本，并在升级时查看 [版本发布记录](https://github.com/xingxingmofashu/ui/releases)。
+v2 正在开发中。Button、Dialog、Accordion 是首批迁移的组件，其余组件会陆续补齐。
 </Callout>
 
-## 什么是 @xingxingmofashu/ui？
+## 入口
 
-`@xingxingmofashu/ui` 是一套采用纯 CSS 实现 Liquid Glass 视觉风格的 React 组件库。它提供三十个组件，覆盖基础元素、表单控件、数据展示、浮层与反馈，可运行在任何使用 Tailwind CSS 4 的 React 19 应用中。
+- `@xingxingmofashu/ui` — 与框架无关的共享层：主题 recipe、玻璃预设与工具。
+- `@xingxingmofashu/ui/react` — 基于 `@ui-sdk/react` 的 React 部件。
+- `@xingxingmofashu/ui/vue` — 基于 `@ui-sdk/vue` 的 Vue 部件。
 
-玻璃表面、边缘高光、内阴影与按下滑块全部由 CSS 绘制。交互行为内置于组件，样式则由 Tailwind Variants 保持类型化与可组合。
+## 部件组合
 
-如果你正在使用 Tailwind CSS 构建 React 项目，并且想要一套有辨识度的黑白 Liquid Glass 视觉，`@xingxingmofashu/ui` 是一个合适的选择。它提供 Button、Card、Dialog、Drawer、Toast 等高层组件，同时允许通过 `className`、按 `data-slot` 组织的 `ui` 槽位与共享的 `--ui-*` token 定制。
+组件由导出的部件组合而成：
 
-<Cards>
-  <Card
-    title="开发者体验优先"
-    description="直观的组件 API、类型化属性、深层导入与双语文档。"
-  />
-  <Card
-    title="默认好看"
-    description="黑白 Liquid Glass 材质在明暗主题下保持一致。"
-  />
-  <Card
-    title="类型化槽位"
-    description="槽位名称与尺寸从 Tailwind Variants 配方推导，覆盖项保持类型检查。"
-  />
-  <Card
-    title="聚焦的组件范围"
-    description="三十个精心打磨的组件，而不是庞大的组件目录，尺寸、命名与视觉语言保持一致。"
-  />
-</Cards>
+```tsx
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@xingxingmofashu/ui/react/accordion";
 
-## 核心技术
-
-`@xingxingmofashu/ui` 建立在两块基础之上：Tailwind CSS 负责样式，Tailwind Variants 负责类型化变体。交互行为内置于每个组件。
-
-<Tabs items={["Tailwind CSS", "Tailwind Variants"]}>
-  <Tab value="Tailwind CSS">
-    - **CSS-first 配置**：主题 token 直接写在 CSS 中
-    - **现代 Web 特性**：`color-mix`、容器单位、`:has` 与独立 transform
-    - **源码扫描**：包样式表会扫描自己的组件文件，无需额外添加 `@source`
-  </Tab>
-  <Tab value="Tailwind Variants">
-    - **动态样式**：类型化的尺寸与状态变体
-    - **类型安全**：组件属性从主题配方推导
-    - **冲突合并**：`cn` 可预测地合并 Tailwind 类名
-  </Tab>
-</Tabs>
-
-## 主要特性
-
-<Accordions>
-  <Accordion title="纯 CSS 玻璃材质">
-    玻璃表面、边缘高光、内阴影与按下滑块都是普通 CSS。材质背后没有 canvas、WebGL 或图片资源。
-  </Accordion>
-  <Accordion title="明暗主题">
-    Token 通过 `.light` / `.dark` 或 `data-theme="light"` / `data-theme="dark"` 切换。嵌套的 light 子树可以在深色应用中切回浅色。
-  </Accordion>
-  <Accordion title="类型化 API">
-    组件属性、尺寸变体、受控状态与事件详情都有类型。每个组件、composable 与主题配方都支持深层导入。
-  </Accordion>
-  <Accordion title="服务端安全的 Card">
-    `Card` 是原生布局原语，可以从 React Server Component 渲染。交互组件则是客户端组件。
-  </Accordion>
-</Accordions>
-
-## FAQ
-
-<Accordions>
-  <Accordion title="这个包免费吗？">
-    免费。项目以 MIT 许可证开源。
-  </Accordion>
-  <Accordion title="支持 React 18 吗？">
-    不支持。当前版本面向 React 19 与 React DOM 19。
-  </Accordion>
-  <Accordion title="必须使用 Tailwind CSS 吗？">
-    是。Tailwind CSS 4 是 peer dependency；包样式表提供 token 与材质类，不包含预编译的工具类。
-  </Accordion>
-  <Accordion title="可以用于生产环境吗？">
-    当前版本是 0.2.x。组件已有测试与文档，但在 1.0 之前 API 仍可能变化。请锁定版本，并在升级时查看 [版本发布记录](https://github.com/xingxingmofashu/ui/releases)。
-  </Accordion>
-  <Accordion title="包含数据表格、日期选择器或命令面板吗？">
-    暂不包含。当前版本聚焦三十个核心组件：基础元素、表单控件、数据展示、浮层与反馈。后续版本会继续补充。
-  </Accordion>
-  <Accordion title="无障碍能力如何实现？">
-    交互组件提供 WAI-ARIA 语义、键盘支持与焦点管理。仍建议在真实业务中完整测试交互。
-  </Accordion>
-  <Accordion title="在哪里获取帮助？">
-    在 [GitHub](https://github.com/xingxingmofashu/ui/issues) 提交 issue，并附上复现步骤。
-  </Accordion>
-</Accordions>
-
-## 继续阅读
-
-<Cards>
-  <Card
-    title="安装"
-    description="在 React 项目中安装组件库。"
-    href="/docs/zh/get-started/installation"
-  />
-  <Card
-    title="Button"
-    description="从核心操作组件开始。"
-    href="/docs/zh/components/button"
-  />
-  <Card
-    title="Toggle"
-    description="查看按下状态的玻璃滑块。"
-    href="/docs/zh/components/toggle"
-  />
-</Cards>
+export function Example() {
+  return (
+    <Accordion defaultValue={["shipping"]}>
+      <AccordionItem value="shipping">
+        <AccordionHeader>
+          <AccordionTrigger>Shipping</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>Orders arrive in five to seven days.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```

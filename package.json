@@ -1,7 +1,7 @@
 {
   "name": "@xingxingmofashu/ui",
   "version": "1.1.0",
-  "description": "React components with a CSS-only Liquid Glass visual style for React 19 and Tailwind CSS 4.",
+  "description": "Liquid Glass UI components for React and Vue, built on UI SDK behaviors for React 19, Vue 3.5, and Tailwind CSS 4.",
   "license": "MIT",
   "author": "xingxingmofashu",
   "type": "module",
@@ -19,16 +19,7 @@
       "import": "./dist/index.mjs",
       "default": "./dist/index.mjs"
     },
-    "./components/*": {
-      "types": "./dist/components/*.d.ts",
-      "import": "./dist/components/*.mjs",
-      "default": "./dist/components/*.mjs"
-    },
-    "./composables/*": {
-      "types": "./dist/composables/*.d.ts",
-      "import": "./dist/composables/*.mjs",
-      "default": "./dist/composables/*.mjs"
-    },
+    "./index.css": "./dist/index.css",
     "./theme/*": {
       "types": "./dist/theme/*.d.ts",
       "import": "./dist/theme/*.mjs",
@@ -54,13 +45,6 @@
       "import": "./dist/vue/*.mjs",
       "default": "./dist/vue/*.mjs"
     },
-    "./index.css": "./dist/index.css",
-    "./plugins/*/index.css": "./dist/plugins/*/index.css",
-    "./plugins/*": {
-      "types": "./dist/plugins/*/index.d.ts",
-      "import": "./dist/plugins/*/index.mjs",
-      "default": "./dist/plugins/*/index.mjs"
-    },
     "./package.json": "./package.json"
   },
   "main": "./dist/index.mjs",
@@ -80,14 +64,14 @@
   },
   "keywords": [
     "react",
+    "vue",
     "ui",
     "components",
     "component-library",
-    "react-components",
     "design-system",
     "tailwindcss",
     "liquid-glass",
-    "base-ui",
+    "ui-sdk",
     "tailwind-variants",
     "accessible"
   ],
@@ -99,10 +83,9 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "test": "vitest run",
-    "test:react": "vitest run test/components test/react test/plugins test/ssr.test.tsx test/starter.test.ts test/utils test/shared",
+    "test:react": "vitest run test/react",
     "test:vue": "vitest run test/vue",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test",
     "typecheck": "pnpm typecheck:react && pnpm typecheck:vue",
     "typecheck:react": "tsc --noEmit",
     "typecheck:vue": "vue-tsc --noEmit",
@@ -117,14 +100,11 @@
     "release": "release-it"
   },
   "dependencies": {
-    "@base-ui/react": "catalog:",
     "cn": "catalog:",
     "tailwind-variants": "catalog:"
   },
   "devDependencies": {
-    "@playwright/test": "catalog:",
     "@release-it/conventional-changelog": "catalog:",
-    "@tailwindcss/node": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
@@ -138,7 +118,6 @@
     "@vitest/coverage-v8": "catalog:",
     "@vue/server-renderer": "catalog:",
     "@vue/test-utils": "catalog:",
-    "axe-core": "catalog:",
     "cf": "^1.1.0",
     "husky": "catalog:",
     "jsdom": "catalog:",
@@ -169,6 +148,12 @@
       "optional": true
     },
     "@ui-sdk/vue": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     },
     "vue": {

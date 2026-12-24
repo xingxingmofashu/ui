@@ -1,5 +1,5 @@
 import { Button as UIButton } from "@ui-sdk/vue/button";
-import { cn } from "cn";
+import { cn, type ClassValue } from "cn";
 import {
   defineComponent,
   h,
@@ -9,17 +9,27 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import { type GlassDecorationUI } from "../shared/decoration";
 import theme from "../theme/button";
-import { renderGlassLayers } from "./glass";
-import { type StyledComponent } from "./styled";
 
 type ButtonSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type ButtonUi = GlassDecorationUI;
+type ButtonUI = {
+  glass?: ClassValue;
+  overlay?: ClassValue;
+};
+
+type StyledComponent<C, Extra, SlotMap = {}> = C extends abstract new (
+  ...args: any[]
+) => infer Instance
+  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
+      $props: (Instance extends { $props: infer Props } ? Props : {}) & Extra;
+      $slots: (Instance extends { $slots: infer Slots } ? Slots : {}) &
+        SlotMap;
+    }
+  : C;
 
 type ExtraProps = {
   size?: ButtonSize;
-  ui?: ButtonUi;
+  ui?: ButtonUI;
 };
 
 type ExtraSlots = {
@@ -38,7 +48,7 @@ const Button = defineComponent({
       default: undefined,
     },
     ui: {
-      type: Object as PropType<ButtonUi>,
+      type: Object as PropType<ButtonUI>,
       default: undefined,
     },
   },
@@ -54,10 +64,20 @@ const Button = defineComponent({
 
           return [
             h("span", { "data-ui-slot": "base", class: styles.base() }, [
-              renderGlassLayers(
-                styles.glass(),
-                styles.overlay(),
-                props.ui,
+              h(
+                "span",
+                {
+                  "aria-hidden": "true",
+                  "data-ui-slot": "glass",
+                  class: cn(styles.glass(), props.ui?.glass),
+                },
+                [
+                  h("span", {
+                    "aria-hidden": "true",
+                    "data-ui-slot": "overlay",
+                    class: cn(styles.overlay(), props.ui?.overlay),
+                  }),
+                ],
               ),
               leading
                 ? h(
@@ -106,4 +126,4 @@ const Button = defineComponent({
 }) as unknown as StyledComponent<typeof UIButton, ExtraProps, ExtraSlots>;
 
 export { Button };
-export type { ButtonSize, ButtonUi };
+export type { ButtonSize, ButtonUI };

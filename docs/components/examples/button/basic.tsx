@@ -3,7 +3,7 @@
 import { Plus, RotateCcw } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@xingxingmofashu/ui";
+import { Button } from "@xingxingmofashu/ui/react/button";
 
 export default function ButtonBasicDemo() {
   const [count, setCount] = useState(0);

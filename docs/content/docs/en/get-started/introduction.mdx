@@ -1,115 +1,43 @@
 ---
 title: "Introduction"
-description: "@xingxingmofashu/ui is a collection of typed React components with a Liquid Glass visual style for React 19 and Tailwind CSS 4."
+description: "@xingxingmofashu/ui v2 uses UI SDK behaviors with a CSS-only Liquid Glass visual style for React 19 and Vue 3.5."
 ---
 
+`@xingxingmofashu/ui` v2 is a Liquid Glass component library built on headless [UI SDK](https://ui-sdk.dev/) behaviors. Components are exported as composable parts for React and Vue, with shared theme recipes and tokens at the package root.
+
 <Callout type="info">
-@xingxingmofashu/ui is at 0.2.x. APIs may change before 1.0; pin a version and review the [release notes](https://github.com/xingxingmofashu/ui/releases) when upgrading.
+v2 is in active development. Button, Dialog, and Accordion are the first migrated parts. More components will follow.
 </Callout>
 
-## What is @xingxingmofashu/ui?
+## Entry points
 
-`@xingxingmofashu/ui` is a React component library for building interfaces with a CSS-only Liquid Glass visual style. It ships thirty components across elements, forms, data display, overlays, and feedback, and works in any React 19 application with Tailwind CSS 4.
+- `@xingxingmofashu/ui` — framework-agnostic shared layer: theme recipes, glass presets, and helpers.
+- `@xingxingmofashu/ui/react` — styled React parts built on `@ui-sdk/react`.
+- `@xingxingmofashu/ui/vue` — styled Vue parts built on `@ui-sdk/vue`.
 
-Glass surfaces, rim highlights, inner shadows, and pressed states are drawn entirely with CSS. Interactive behavior is built into the components, while Tailwind Variants keeps the styling typed and composable.
+## Parts composition
 
-If you are building a React project with Tailwind CSS and want a distinctive monochrome Liquid Glass aesthetic, `@xingxingmofashu/ui` is a good default choice. It provides high-level components such as Button, Card, Dialog, Drawer, and Toast while still allowing customization through `className`, `ui` slots keyed by `data-slot`, and the shared `--ui-*` tokens.
+Components are composed from exported parts:
 
-<Cards>
-  <Card
-    title="Developer experience first"
-    description="Intuitive component APIs, typed props, deep imports, and bilingual documentation."
-  />
-  <Card
-    title="Beautiful by default"
-    description="A monochrome Liquid Glass material that stays consistent across light and dark themes."
-  />
-  <Card
-    title="Typed slots"
-    description="Slot names and sizes derive from the Tailwind Variants recipe, so overrides stay checked."
-  />
-  <Card
-    title="Focused surface area"
-    description="Thirty carefully styled components instead of a sprawling catalog, with consistent sizing, naming, and visual language."
-  />
-</Cards>
+```tsx
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@xingxingmofashu/ui/react/accordion";
 
-## Core technologies
-
-`@xingxingmofashu/ui` is built on two foundations: Tailwind CSS for styling and Tailwind Variants for typed variants. Interactive behavior is built into each component.
-
-<Tabs items={["Tailwind CSS", "Tailwind Variants"]}>
-  <Tab value="Tailwind CSS">
-    - **CSS-first configuration**: theme tokens live in CSS
-    - **Modern web features**: `color-mix`, container units, `:has`, and individual transforms
-    - **Source scanning**: the package stylesheet scans its own component files, so no extra `@source` is required
-  </Tab>
-  <Tab value="Tailwind Variants">
-    - **Dynamic styling**: typed size and state variants
-    - **Type safety**: component props derive from the theme recipes
-    - **Conflict resolution**: `cn` merges Tailwind classes predictably
-  </Tab>
-</Tabs>
-
-## Key features
-
-<Accordions>
-  <Accordion title="CSS-only glass material">
-    The glass surface, rim highlight, inner shadow, and pressed thumb are all regular CSS. There is no canvas, WebGL, or image asset behind the material.
-  </Accordion>
-  <Accordion title="Light and dark themes">
-    Tokens switch through `.light` / `.dark` or `data-theme="light"` / `data-theme="dark"`. A nested light subtree can switch back even inside a dark application.
-  </Accordion>
-  <Accordion title="Typed APIs">
-    Component props, size variants, controlled state, and event details are typed. Deep imports are available for each component, composable, and theme recipe.
-  </Accordion>
-  <Accordion title="Server-safe Card">
-    `Card` is a native layout primitive that can render from a React Server Component. The interactive components are client components.
-  </Accordion>
-</Accordions>
-
-## FAQ
-
-<Accordions>
-  <Accordion title="Is the package free to use?">
-    Yes. It is open source under the MIT license.
-  </Accordion>
-  <Accordion title="Does it work with React 18?">
-    No. The package targets React 19 and React DOM 19.
-  </Accordion>
-  <Accordion title="Is Tailwind CSS required?">
-    Yes. Tailwind CSS 4 is a peer dependency; the package stylesheet contains tokens and material classes, not a precompiled utility sheet.
-  </Accordion>
-  <Accordion title="Is it production-ready?">
-    The package is at 0.2.x. The components are tested and documented, but APIs may still change before 1.0. Pin a version and review the [release notes](https://github.com/xingxingmofashu/ui/releases) when upgrading.
-  </Accordion>
-  <Accordion title="Does it include data tables, date pickers, or a command palette?">
-    Not yet. The current release focuses on thirty core components: elements, form controls, data display, overlays, and feedback. Additional components will ship in later releases.
-  </Accordion>
-  <Accordion title="How does it handle accessibility?">
-    Interactive components provide WAI-ARIA semantics, keyboard support, and focus management. Always test the complete interaction in your own application.
-  </Accordion>
-  <Accordion title="Where can I get help?">
-    Open an issue on [GitHub](https://github.com/xingxingmofashu/ui/issues) with a reproduction.
-  </Accordion>
-</Accordions>
-
-## Explore
-
-<Cards>
-  <Card
-    title="Installation"
-    description="Add the package to a React project."
-    href="/docs/en/get-started/installation"
-  />
-  <Card
-    title="Button"
-    description="Start with the core action component."
-    href="/docs/en/components/button"
-  />
-  <Card
-    title="Toggle"
-    description="See the pressed glass state."
-    href="/docs/en/components/toggle"
-  />
-</Cards>
+export function Example() {
+  return (
+    <Accordion defaultValue={["shipping"]}>
+      <AccordionItem value="shipping">
+        <AccordionHeader>
+          <AccordionTrigger>Shipping</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>Orders arrive in five to seven days.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```

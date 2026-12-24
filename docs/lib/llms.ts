@@ -298,13 +298,6 @@ function stripMdx(body: string) {
 const pagePriority: Record<string, number> = {
   "get-started/introduction": 0,
   "get-started/installation": 1,
-  "guides/index": 0,
-  "guides/theming": 1,
-  "guides/forms": 2,
-  "guides/accessibility": 3,
-  "guides/ssr": 4,
-  "guides/templates": 5,
-  "components/index": 0,
 };
 
 function pageRank(page: DocPage) {

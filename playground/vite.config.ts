@@ -22,20 +22,20 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^@xingxingmofashu\/ui\/plugins\/glass-preset\/index\.css$/,
-        replacement: fileURLToPath(
-          new URL("../src/plugins/glass-preset/index.css", import.meta.url),
-        ),
-      },
-      {
-        find: /^@xingxingmofashu\/ui\/plugins\/glass-preset$/,
-        replacement: fileURLToPath(
-          new URL("../src/plugins/glass-preset/index.tsx", import.meta.url),
-        ),
-      },
-      {
         find: /^@xingxingmofashu\/ui$/,
         replacement: fileURLToPath(new URL("../src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/react$/,
+        replacement: fileURLToPath(
+          new URL("../src/react/index.ts", import.meta.url),
+        ),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|dialog)$/,
+        replacement: fileURLToPath(
+          new URL("../src/react/index.ts", import.meta.url),
+        ),
       },
     ],
     dedupe: ["react", "react-dom"],

@@ -3,7 +3,7 @@ import welcomeCode from "./welcome.tsx?raw";
 const WELCOME_ID = "__welcome__";
 const BLANK_ID = "__blank__";
 
-const blankCode = `import { Button } from "@xingxingmofashu/ui";
+const blankCode = `import { Button } from "@xingxingmofashu/ui/react/button";
 
 export default function App() {
   return <Button>Click me</Button>;

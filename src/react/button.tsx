@@ -2,37 +2,35 @@
 
 import { Button as UIButton } from "@ui-sdk/react/button";
 import * as React from "react";
+import { cn, type ClassValue } from "cn";
 import { type VariantProps } from "tailwind-variants";
 
-import { type GlassDecorationUI } from "../shared/decoration";
-import {
-  resolveClassName,
-  type StateClassName,
-  type StateOfClassName,
-} from "../shared/class-name";
 import theme from "../theme/button";
-import { GlassLayers } from "./glass";
 
-type SDKButtonProps = React.ComponentProps<typeof UIButton>;
-type ButtonClassNameState = StateOfClassName<SDKButtonProps["className"]>;
+type UIButtonProps = React.ComponentProps<typeof UIButton>;
+
+type GlassUI = {
+  glass?: ClassValue;
+  overlay?: ClassValue;
+};
 
 type ButtonProps = Omit<
-  SDKButtonProps,
+  UIButtonProps,
   "children" | "className" | "style"
 > &
   VariantProps<typeof theme> & {
     /** Visible content, or a function of the button state. */
-    children?: SDKButtonProps["children"];
+    children?: UIButtonProps["children"];
     /** Decorative icon rendered before the label. */
     leadingIcon?: React.ReactNode;
     /** Decorative icon rendered after the label. */
     trailingIcon?: React.ReactNode;
     /** Tailwind classes merged into the button. */
-    className?: StateClassName<ButtonClassNameState>;
+    className?: ClassValue;
     /** Inline styles forwarded to the button. */
-    style?: SDKButtonProps["style"];
+    style?: UIButtonProps["style"];
     /** Tailwind classes for internal decoration slots. */
-    ui?: GlassDecorationUI;
+    ui?: GlassUI;
     size?: VariantProps<typeof theme>["size"];
   };
 
@@ -52,7 +50,7 @@ function Button({
     <UIButton
       {...props}
       style={style}
-      className={resolveClassName(styles.root(), className)}
+      className={cn(styles.root(), className)}
     >
       {(state) => {
         const content =
@@ -60,11 +58,17 @@ function Button({
 
         return (
           <span data-ui-slot="base" className={styles.base()}>
-            <GlassLayers
-              glass={styles.glass()}
-              overlay={styles.overlay()}
-              ui={ui}
-            />
+            <span
+              aria-hidden="true"
+              data-ui-slot="glass"
+              className={cn(styles.glass(), ui?.glass)}
+            >
+              <span
+                aria-hidden="true"
+                data-ui-slot="overlay"
+                className={cn(styles.overlay(), ui?.overlay)}
+              />
+            </span>
 
             {leadingIcon ? (
               <span

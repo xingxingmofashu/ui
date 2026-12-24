@@ -10,66 +10,101 @@ import {
   DialogViewport as UIDialogViewport,
   createDialogController,
 } from "@ui-sdk/vue/dialog";
-import { cn } from "cn";
+import { cn, type ClassValue } from "cn";
 import {
   defineComponent,
   h,
   normalizeClass,
+  type Component,
   type PropType,
   type VNode,
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import { type GlassDecorationUI } from "../shared/decoration";
 import buttonTheme from "../theme/button";
 import theme from "../theme/dialog";
-import { renderGlassLayers } from "./glass";
-import { themedPart, type StyledComponent } from "./styled";
 
 type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
-type DialogUi = GlassDecorationUI;
-type ButtonUi = GlassDecorationUI;
+type DialogUI = {
+  glass?: ClassValue;
+  overlay?: ClassValue;
+};
+type ButtonUI = {
+  glass?: ClassValue;
+  overlay?: ClassValue;
+};
+
+type StyledComponent<C, ExtraProps> = C extends abstract new (
+  ...args: any[]
+) => infer Instance
+  ? new (...args: any[]) => Omit<Instance, "$props"> & {
+      $props: (Instance extends { $props: infer Props } ? Props : {}) &
+        ExtraProps;
+    }
+  : C;
 
 type SlotProps = Record<string, unknown>;
 
+function styledPart<C extends Component>(
+  name: string,
+  component: C,
+  getTheme: () => string,
+) {
+  return defineComponent({
+    name,
+    inheritAttrs: false,
+    setup(_, { attrs, slots }) {
+      return () =>
+        h(
+          component,
+          {
+            ...attrs,
+            class: cn(getTheme(), normalizeClass(attrs.class)),
+          },
+          slots,
+        );
+    },
+  }) as unknown as C;
+}
+
 const Dialog = UIDialog;
 
-const DialogBackdrop = themedPart({
-  name: "DialogBackdrop",
-  component: UIDialogBackdrop,
-  theme: () => theme().backdrop(),
-});
+const DialogBackdrop = styledPart(
+  "DialogBackdrop",
+  UIDialogBackdrop,
+  () => theme().backdrop(),
+);
 
-const DialogViewport = themedPart({
-  name: "DialogViewport",
-  component: UIDialogViewport,
-  theme: () => theme().viewport(),
-});
+const DialogViewport = styledPart(
+  "DialogViewport",
+  UIDialogViewport,
+  () => theme().viewport(),
+);
 
-const DialogTitle = themedPart({
-  name: "DialogTitle",
-  component: UIDialogTitle,
-  theme: () => theme().title(),
-});
+const DialogTitle = styledPart(
+  "DialogTitle",
+  UIDialogTitle,
+  () => theme().title(),
+);
 
-const DialogDescription = themedPart({
-  name: "DialogDescription",
-  component: UIDialogDescription,
-  theme: () => theme().description(),
-});
+const DialogDescription = styledPart(
+  "DialogDescription",
+  UIDialogDescription,
+  () => theme().description(),
+);
 
-const DialogShortcut = themedPart({
-  name: "DialogShortcut",
-  component: UIDialogShortcut,
-  theme: () => "text-xs opacity-60",
-});
+const DialogShortcut = styledPart(
+  "DialogShortcut",
+  UIDialogShortcut,
+  () => "text-xs opacity-60",
+);
 
 const DialogContent = defineComponent({
   name: "DialogContent",
   inheritAttrs: false,
   props: {
     ui: {
-      type: Object as PropType<DialogUi>,
+      type: Object as PropType<DialogUI>,
       default: undefined,
     },
   },
@@ -81,7 +116,21 @@ const DialogContent = defineComponent({
       const mergedSlots = {
         ...otherSlots,
         default: (slotProps: SlotProps): VNode[] => [
-          renderGlassLayers(styles.glass(), styles.overlay(), props.ui),
+          h(
+            "span",
+            {
+              "aria-hidden": "true",
+              "data-ui-slot": "glass",
+              class: cn(styles.glass(), props.ui?.glass),
+            },
+            [
+              h("span", {
+                "aria-hidden": "true",
+                "data-ui-slot": "overlay",
+                class: cn(styles.overlay(), props.ui?.overlay),
+              }),
+            ],
+          ),
           ...(defaultSlot?.(slotProps) ?? []),
         ],
       };
@@ -100,11 +149,11 @@ const DialogContent = defineComponent({
       );
     };
   },
-}) as unknown as StyledComponent<typeof UIDialogContent, { ui?: DialogUi }>;
+}) as unknown as StyledComponent<typeof UIDialogContent, { ui?: DialogUI }>;
 
 function buttonSlots(
   slots: Record<string, ((props?: SlotProps) => VNode[]) | undefined>,
-  props: { size?: ButtonSize; ui?: ButtonUi },
+  props: { size?: ButtonSize; ui?: ButtonUI },
 ) {
   const styles = buttonTheme({ size: props.size });
   const { default: defaultSlot, ...otherSlots } = slots;
@@ -116,7 +165,21 @@ function buttonSlots(
 
       return [
         h("span", { "data-ui-slot": "base", class: styles.base() }, [
-          renderGlassLayers(styles.glass(), styles.overlay(), props.ui),
+          h(
+            "span",
+            {
+              "aria-hidden": "true",
+              "data-ui-slot": "glass",
+              class: cn(styles.glass(), props.ui?.glass),
+            },
+            [
+              h("span", {
+                "aria-hidden": "true",
+                "data-ui-slot": "overlay",
+                class: cn(styles.overlay(), props.ui?.overlay),
+              }),
+            ],
+          ),
           content.length > 0
             ? h(
                 "span",
@@ -139,7 +202,7 @@ const DialogTrigger = defineComponent({
       default: undefined,
     },
     ui: {
-      type: Object as PropType<ButtonUi>,
+      type: Object as PropType<ButtonUI>,
       default: undefined,
     },
   },
@@ -159,7 +222,7 @@ const DialogTrigger = defineComponent({
   },
 }) as unknown as StyledComponent<
   typeof UIDialogTrigger,
-  { size?: ButtonSize; ui?: ButtonUi }
+  { size?: ButtonSize; ui?: ButtonUI }
 >;
 
 const DialogClose = defineComponent({
@@ -171,7 +234,7 @@ const DialogClose = defineComponent({
       default: undefined,
     },
     ui: {
-      type: Object as PropType<ButtonUi>,
+      type: Object as PropType<ButtonUI>,
       default: undefined,
     },
   },
@@ -191,7 +254,7 @@ const DialogClose = defineComponent({
   },
 }) as unknown as StyledComponent<
   typeof UIDialogClose,
-  { size?: ButtonSize; ui?: ButtonUi }
+  { size?: ButtonSize; ui?: ButtonUI }
 >;
 
 export {
@@ -206,4 +269,4 @@ export {
   DialogViewport,
   createDialogController,
 };
-export type { DialogUi, ButtonUi };
+export type { DialogUI, ButtonUI };

@@ -6,7 +6,7 @@ import {
   AccordionTrigger as UIAccordionTrigger,
   createAccordionController,
 } from "@ui-sdk/vue/accordion";
-import { cn } from "cn";
+import { cn, type ClassValue } from "cn";
 import {
   defineComponent,
   h,
@@ -17,19 +17,29 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../internal/tv";
-import { type GlassDecorationUI } from "../shared/decoration";
-import { plusIcon } from "../shared/icons";
+import { type ComponentConfig } from "../shared/tv";
 import theme from "../theme/accordion";
-import { renderGlassLayers } from "./glass";
-import { themedPart, type StyledComponent } from "./styled";
 
 type AccordionTheme = ComponentConfig<typeof theme>;
 type AccordionSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type AccordionUi = GlassDecorationUI;
-type TriggerUi = Partial<
+type AccordionUI = {
+  glass?: ClassValue;
+  overlay?: ClassValue;
+};
+type TriggerUI = Partial<
   Pick<AccordionTheme["slots"], "indicator" | "indicatorIcon">
 >;
+
+type StyledComponent<C, ExtraProps, ExtraSlots = {}> = C extends abstract new (
+  ...args: any[]
+) => infer Instance
+  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
+      $props: (Instance extends { $props: infer Props } ? Props : {}) &
+        ExtraProps;
+      $slots: (Instance extends { $slots: infer Slots } ? Slots : {}) &
+        ExtraSlots;
+    }
+  : C;
 
 type SlotProps = Record<string, unknown>;
 
@@ -42,7 +52,7 @@ const Accordion = defineComponent({
       default: undefined,
     },
     ui: {
-      type: Object as PropType<AccordionUi>,
+      type: Object as PropType<AccordionUI>,
       default: undefined,
     },
   },
@@ -54,7 +64,21 @@ const Accordion = defineComponent({
       const mergedSlots = {
         ...otherSlots,
         default: (slotProps: SlotProps): VNode[] => [
-          renderGlassLayers(styles.glass(), styles.overlay(), props.ui),
+          h(
+            "span",
+            {
+              "aria-hidden": "true",
+              "data-ui-slot": "glass",
+              class: cn(styles.glass(), props.ui?.glass),
+            },
+            [
+              h("span", {
+                "aria-hidden": "true",
+                "data-ui-slot": "overlay",
+                class: cn(styles.overlay(), props.ui?.overlay),
+              }),
+            ],
+          ),
           ...(defaultSlot?.(slotProps) ?? []),
         ],
       };
@@ -69,19 +93,48 @@ const Accordion = defineComponent({
       );
     };
   },
-}) as unknown as StyledComponent<typeof UIAccordion, { size?: AccordionSize; ui?: AccordionUi }>;
+}) as unknown as StyledComponent<
+  typeof UIAccordion,
+  { size?: AccordionSize; ui?: AccordionUI }
+>;
 
-const AccordionItem = themedPart({
+const AccordionItem = defineComponent({
   name: "AccordionItem",
-  component: UIAccordionItem,
-  theme: () => theme().item(),
-});
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
 
-const AccordionHeader = themedPart({
+      return h(
+        UIAccordionItem,
+        {
+          ...attrs,
+          class: cn(styles.item(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+}) as unknown as typeof UIAccordionItem;
+
+const AccordionHeader = defineComponent({
   name: "AccordionHeader",
-  component: UIAccordionHeader,
-  theme: () => theme().header(),
-});
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIAccordionHeader,
+        {
+          ...attrs,
+          class: cn(styles.header(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+}) as unknown as typeof UIAccordionHeader;
 
 const AccordionTrigger = defineComponent({
   name: "AccordionTrigger",
@@ -91,7 +144,7 @@ const AccordionTrigger = defineComponent({
       default: undefined,
     },
     ui: {
-      type: Object as PropType<TriggerUi>,
+      type: Object as PropType<TriggerUI>,
       default: undefined,
     },
   },
@@ -112,33 +165,37 @@ const AccordionTrigger = defineComponent({
               },
               props.indicator === undefined
                 ? [
-                    h(
-                      "svg",
-                      {
-                        "aria-hidden": "true",
-                        viewBox: plusIcon.viewBox,
-                        fill: plusIcon.fill,
-                        stroke: plusIcon.stroke,
-                        "stroke-width": plusIcon.strokeWidth,
-                        "stroke-linecap": plusIcon.strokeLinecap,
-                        "stroke-linejoin": plusIcon.strokeLinejoin,
-                        class: cn(
-                          styles.indicatorIcon(),
-                          props.ui?.indicatorIcon,
-                        ),
-                      },
-                      [h("path", { d: plusIcon.path })],
-                    ),
+                    h("span", {
+                      "aria-hidden": "true",
+                      "data-ui-slot": "indicator-icon",
+                      class: cn(
+                        "ui-icon-plus",
+                        styles.indicatorIcon(),
+                        props.ui?.indicatorIcon,
+                      ),
+                    }),
                   ]
                 : [props.indicator as VNodeChild],
             );
 
       const mergedSlots = {
         ...otherSlots,
-        default: (slotProps: SlotProps): VNode[] => [
-          ...(defaultSlot?.(slotProps) ?? []),
-          ...(indicator ? [indicator] : []),
-        ],
+        default: (slotProps: SlotProps): VNode[] => {
+          const content = defaultSlot?.(slotProps) ?? [];
+
+          return [
+            ...(content.length > 0
+              ? [
+                  h(
+                    "span",
+                    { "data-ui-slot": "title", class: styles.title() },
+                    content,
+                  ),
+                ]
+              : []),
+            ...(indicator ? [indicator] : []),
+          ];
+        },
       };
 
       return h(
@@ -153,14 +210,39 @@ const AccordionTrigger = defineComponent({
   },
 }) as unknown as StyledComponent<
   typeof UIAccordionTrigger,
-  { indicator?: VNodeChild | false; ui?: TriggerUi }
+  { indicator?: VNodeChild | false; ui?: TriggerUI }
 >;
 
-const AccordionPanel = themedPart({
+const AccordionPanel = defineComponent({
   name: "AccordionPanel",
-  component: UIAccordionPanel,
-  theme: () => theme().panel(),
-});
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+      const { default: defaultSlot, ...otherSlots } = slots;
+
+      const mergedSlots = {
+        ...otherSlots,
+        default: (slotProps: SlotProps): VNode[] => [
+          h(
+            "div",
+            { "data-ui-slot": "panel-content", class: styles.panelContent() },
+            defaultSlot?.(slotProps) ?? [],
+          ),
+        ],
+      };
+
+      return h(
+        UIAccordionPanel,
+        {
+          ...attrs,
+          class: cn(styles.panel(), normalizeClass(attrs.class)),
+        },
+        mergedSlots,
+      );
+    };
+  },
+}) as unknown as typeof UIAccordionPanel;
 
 export {
   Accordion,
@@ -170,4 +252,4 @@ export {
   AccordionTrigger,
   createAccordionController,
 };
-export type { AccordionSize, AccordionUi, TriggerUi };
+export type { AccordionSize, AccordionUI, TriggerUI };

@@ -46,24 +46,10 @@ describe("v2 Button", () => {
     expect(button.querySelector(".h-7")).toBeInTheDocument();
   });
 
-  it("merges className strings and state functions", () => {
-    const { rerender } = render(
-      <Button className="static-class">Save</Button>,
-    );
+  it("merges className strings", () => {
+    render(<Button className="static-class">Save</Button>);
+
     expect(screen.getByRole("button")).toHaveClass("static-class");
-
-    rerender(
-      <Button
-        disabled
-        className={(state) => (state.disabled ? "is-disabled" : "is-enabled")}
-      >
-        Save
-      </Button>,
-    );
-
-    const button = screen.getByRole("button");
-    expect(button).toHaveClass("is-disabled");
-    expect(button).not.toHaveClass("is-enabled");
   });
 
   it("tracks pending async actions", async () => {

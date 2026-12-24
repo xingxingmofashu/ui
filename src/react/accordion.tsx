@@ -8,46 +8,41 @@ import {
   AccordionTrigger as UIAccordionTrigger,
   createAccordionController,
 } from "@ui-sdk/react/accordion";
-import { cn } from "cn";
+import { cn, type ClassValue } from "cn";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "../internal/tv";
-import { type GlassDecorationUI } from "../shared/decoration";
-import {
-  resolveClassName,
-  type StateClassName,
-  type StateOfClassName,
-} from "../shared/class-name";
-import { plusIcon } from "../shared/icons";
+import { type ComponentConfig } from "../shared/tv";
 import theme from "../theme/accordion";
-import { GlassLayers } from "./glass";
+
+type GlassUI = {
+  glass?: ClassValue;
+  overlay?: ClassValue;
+};
 
 type AccordionTheme = ComponentConfig<typeof theme>;
 type AccordionSize = NonNullable<VariantProps<typeof theme>["size"]>;
 
-type SDKAccordionProps = React.ComponentProps<typeof UIAccordion>;
-type SDKAccordionItemProps = React.ComponentProps<typeof UIAccordionItem>;
-type SDKAccordionHeaderProps = React.ComponentProps<typeof UIAccordionHeader>;
-type SDKAccordionTriggerProps = React.ComponentProps<
+type UIAccordionProps = React.ComponentProps<typeof UIAccordion>;
+type UIAccordionItemProps = React.ComponentProps<typeof UIAccordionItem>;
+type UIAccordionHeaderProps = React.ComponentProps<typeof UIAccordionHeader>;
+type UIAccordionTriggerProps = React.ComponentProps<
   typeof UIAccordionTrigger
 >;
-type SDKAccordionPanelProps = React.ComponentProps<typeof UIAccordionPanel>;
+type UIAccordionPanelProps = React.ComponentProps<typeof UIAccordionPanel>;
 
 type AccordionProps = Omit<
-  SDKAccordionProps,
+  UIAccordionProps,
   "children" | "className" | "style"
 > & {
   /** Panels rendered by the accordion. */
-  children?: SDKAccordionProps["children"];
+  children?: UIAccordionProps["children"];
   /** Tailwind classes merged into the accordion root. */
-  className?: StateClassName<
-    StateOfClassName<SDKAccordionProps["className"]>
-  >;
+  className?: ClassValue;
   /** Inline styles forwarded to the accordion root. */
-  style?: SDKAccordionProps["style"];
+  style?: UIAccordionProps["style"];
   /** Tailwind classes for internal decoration slots. */
-  ui?: GlassDecorationUI;
+  ui?: GlassUI;
   /** Visual size variant inherited by items and panels. */
   size?: AccordionSize;
 };
@@ -66,15 +61,21 @@ function Accordion({
     <UIAccordion
       {...props}
       style={style}
-      className={resolveClassName(styles.root(), className)}
+      className={cn(styles.root(), className)}
     >
       {(state) => (
         <>
-          <GlassLayers
-            glass={styles.glass()}
-            overlay={styles.overlay()}
-            ui={ui}
-          />
+          <span
+            aria-hidden="true"
+            data-ui-slot="glass"
+            className={cn(styles.glass(), ui?.glass)}
+          >
+            <span
+              aria-hidden="true"
+              data-ui-slot="overlay"
+              className={cn(styles.overlay(), ui?.overlay)}
+            />
+          </span>
           {typeof children === "function" ? children(state) : children}
         </>
       )}
@@ -83,15 +84,13 @@ function Accordion({
 }
 
 type AccordionItemProps = Omit<
-  SDKAccordionItemProps,
+  UIAccordionItemProps,
   "className" | "style"
 > & {
   /** Tailwind classes merged into the item. */
-  className?: StateClassName<
-    StateOfClassName<SDKAccordionItemProps["className"]>
-  >;
+  className?: ClassValue;
   /** Inline styles forwarded to the item. */
-  style?: SDKAccordionItemProps["style"];
+  style?: UIAccordionItemProps["style"];
 };
 
 function AccordionItem({
@@ -105,21 +104,19 @@ function AccordionItem({
     <UIAccordionItem
       {...props}
       style={style}
-      className={resolveClassName(styles.item(), className)}
+      className={cn(styles.item(), className)}
     />
   );
 }
 
 type AccordionHeaderProps = Omit<
-  SDKAccordionHeaderProps,
+  UIAccordionHeaderProps,
   "className" | "style"
 > & {
   /** Tailwind classes merged into the header. */
-  className?: StateClassName<
-    StateOfClassName<SDKAccordionHeaderProps["className"]>
-  >;
+  className?: ClassValue;
   /** Inline styles forwarded to the header. */
-  style?: SDKAccordionHeaderProps["style"];
+  style?: UIAccordionHeaderProps["style"];
 };
 
 function AccordionHeader({
@@ -133,45 +130,26 @@ function AccordionHeader({
     <UIAccordionHeader
       {...props}
       style={style}
-      className={resolveClassName(styles.header(), className)}
+      className={cn(styles.header(), className)}
     />
   );
 }
 
 type AccordionTriggerProps = Omit<
-  SDKAccordionTriggerProps,
+  UIAccordionTriggerProps,
   "children" | "className" | "style"
 > & {
   /** Visible content, or a function of the item state. */
-  children?: SDKAccordionTriggerProps["children"];
+  children?: UIAccordionTriggerProps["children"];
   /** Tailwind classes merged into the trigger. */
-  className?: StateClassName<
-    StateOfClassName<SDKAccordionTriggerProps["className"]>
-  >;
+  className?: ClassValue;
   /** Inline styles forwarded to the trigger. */
-  style?: SDKAccordionTriggerProps["style"];
+  style?: UIAccordionTriggerProps["style"];
   /** Replaces the default plus icon. Set to `false` to hide the indicator. */
   indicator?: React.ReactNode | false;
   /** Tailwind classes for the indicator decoration. */
   ui?: Partial<Pick<AccordionTheme["slots"], "indicator" | "indicatorIcon">>;
 };
-
-function PlusGlyph({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox={plusIcon.viewBox}
-      fill={plusIcon.fill}
-      stroke={plusIcon.stroke}
-      strokeWidth={plusIcon.strokeWidth}
-      strokeLinecap={plusIcon.strokeLinecap}
-      strokeLinejoin={plusIcon.strokeLinejoin}
-      className={className}
-    >
-      <path d={plusIcon.path} />
-    </svg>
-  );
-}
 
 function AccordionTrigger({
   children,
@@ -187,45 +165,63 @@ function AccordionTrigger({
     <UIAccordionTrigger
       {...props}
       style={style}
-      className={resolveClassName(styles.trigger(), className)}
+      className={cn(styles.trigger(), className)}
     >
-      {(state) => (
-        <>
-          {typeof children === "function" ? children(state) : children}
-          {indicator === false ? null : (
-            <span
-              aria-hidden="true"
-              data-ui-slot="indicator"
-              className={cn(styles.indicator(), ui?.indicator)}
-            >
-              {indicator === undefined ? (
-                <PlusGlyph
-                  className={cn(styles.indicatorIcon(), ui?.indicatorIcon)}
-                />
-              ) : (
-                indicator
-              )}
-            </span>
-          )}
-        </>
-      )}
+      {(state) => {
+        const content =
+          typeof children === "function" ? children(state) : children;
+
+        return (
+          <>
+            {content !== undefined &&
+            content !== null &&
+            content !== false ? (
+              <span data-ui-slot="title" className={styles.title()}>
+                {content}
+              </span>
+            ) : null}
+            {indicator === false ? null : (
+              <span
+                aria-hidden="true"
+                data-ui-slot="indicator"
+                className={cn(styles.indicator(), ui?.indicator)}
+              >
+                {indicator === undefined ? (
+                  <span
+                    aria-hidden="true"
+                    data-ui-slot="indicator-icon"
+                    className={cn(
+                      "ui-icon-plus",
+                      styles.indicatorIcon(),
+                      ui?.indicatorIcon,
+                    )}
+                  />
+                ) : (
+                  indicator
+                )}
+              </span>
+            )}
+          </>
+        );
+      }}
     </UIAccordionTrigger>
   );
 }
 
 type AccordionPanelProps = Omit<
-  SDKAccordionPanelProps,
-  "className" | "style"
+  UIAccordionPanelProps,
+  "children" | "className" | "style"
 > & {
+  /** Panel content, or a function of the item state. */
+  children?: UIAccordionPanelProps["children"];
   /** Tailwind classes merged into the panel. */
-  className?: StateClassName<
-    StateOfClassName<SDKAccordionPanelProps["className"]>
-  >;
+  className?: ClassValue;
   /** Inline styles forwarded to the panel. */
-  style?: SDKAccordionPanelProps["style"];
+  style?: UIAccordionPanelProps["style"];
 };
 
 function AccordionPanel({
+  children,
   className,
   style,
   ...props
@@ -236,8 +232,14 @@ function AccordionPanel({
     <UIAccordionPanel
       {...props}
       style={style}
-      className={resolveClassName(styles.panel(), className)}
-    />
+      className={cn(styles.panel(), className)}
+    >
+      {(state) => (
+        <div data-ui-slot="panel-content" className={styles.panelContent()}>
+          {typeof children === "function" ? children(state) : children}
+        </div>
+      )}
+    </UIAccordionPanel>
   );
 }
 

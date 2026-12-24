@@ -3,10 +3,10 @@ import { tv } from "tailwind-variants";
 export default tv({
   slots: {
     root: [
-      "group relative inline-flex items-center min-w-0 max-w-full cursor-pointer select-none whitespace-nowrap",
+      "group relative inline-flex min-w-0 max-w-full cursor-pointer select-none items-center whitespace-nowrap",
       "appearance-none rounded-full border-0 bg-transparent p-0",
       "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ui-glass-focus",
-      "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "data-disabled:pointer-events-none data-disabled:opacity-50",
     ],
     base: [
       "relative isolate flex w-full min-w-0 max-w-full flex-row flex-nowrap items-center justify-center rounded-full",
@@ -22,6 +22,7 @@ export default tv({
       "group-hover:bg-transparent",
       "motion-reduce:transition-none",
     ],
+    overlay: "ui-glass-rim",
     label: [
       "relative z-[1] min-w-0 truncate font-normal text-ui-ink",
       "group-active:text-ui-ink-active",
@@ -32,32 +33,31 @@ export default tv({
     trailingIcon: [
       "relative z-[1] inline-flex shrink-0 items-center justify-center text-ui-ink [&_svg]:block [&_svg]:shrink-0",
     ],
-    overlay: "ui-glass-rim",
   },
   variants: {
     size: {
       xs: {
-        base: "h-6 px-2.5 text-xs gap-1",
+        base: "h-6 gap-1 px-2.5 text-xs",
         leadingIcon: "[&_svg]:size-4",
         trailingIcon: "[&_svg]:size-4",
       },
       sm: {
-        base: "h-7 px-3 text-xs gap-1.5",
+        base: "h-7 gap-1.5 px-3 text-xs",
         leadingIcon: "[&_svg]:size-4",
         trailingIcon: "[&_svg]:size-4",
       },
       md: {
-        base: "h-8 px-3 text-sm gap-1.5",
+        base: "h-8 gap-1.5 px-3 text-sm",
         leadingIcon: "[&_svg]:size-5",
         trailingIcon: "[&_svg]:size-5",
       },
       lg: {
-        base: "h-9 px-3.5 text-sm gap-2",
+        base: "h-9 gap-2 px-3.5 text-sm",
         leadingIcon: "[&_svg]:size-5",
         trailingIcon: "[&_svg]:size-5",
       },
       xl: {
-        base: "h-10 px-3.5 text-base gap-2",
+        base: "h-10 gap-2 px-3.5 text-base",
         leadingIcon: "[&_svg]:size-6",
         trailingIcon: "[&_svg]:size-6",
       },

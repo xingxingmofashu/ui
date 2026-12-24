@@ -5,7 +5,7 @@ export default tv({
     backdrop: [
       "fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px]",
       "transition-opacity duration-200 ease-out",
-      "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
+      "data-starting-style:opacity-0 data-ending-style:opacity-0",
       "motion-reduce:transition-none",
     ],
     viewport:
@@ -14,8 +14,8 @@ export default tv({
       "relative isolate m-auto w-full max-w-md",
       "rounded-[1.75rem] text-ui-ink outline-none",
       "transition-[opacity,scale,translate] duration-200 ease-out",
-      "data-[starting-style]:translate-y-2 data-[starting-style]:scale-95 data-[starting-style]:opacity-0",
-      "data-[ending-style]:scale-95 data-[ending-style]:opacity-0",
+      "data-starting-style:translate-y-2 data-starting-style:scale-95 data-starting-style:opacity-0",
+      "data-ending-style:scale-95 data-ending-style:opacity-0",
       "motion-reduce:transition-none",
     ],
     glass: [
@@ -30,7 +30,5 @@ export default tv({
     ],
     description:
       "mt-2 min-w-0 text-sm leading-relaxed text-ui-ink opacity-85",
-    body: "mt-4 min-w-0 text-sm leading-relaxed text-ui-ink opacity-90",
-    footer: "mt-6 flex flex-wrap items-center justify-end gap-2",
   },
 });

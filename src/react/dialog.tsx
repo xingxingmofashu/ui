@@ -12,33 +12,29 @@ import {
   DialogViewport as UIDialogViewport,
   createDialogController,
 } from "@ui-sdk/react/dialog";
-import { cn } from "cn";
+import { cn, type ClassValue } from "cn";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
-import { type GlassDecorationUI } from "../shared/decoration";
-import {
-  resolveClassName,
-  type StateClassName,
-  type StateOfClassName,
-} from "../shared/class-name";
 import buttonTheme from "../theme/button";
 import theme from "../theme/dialog";
-import { GlassLayers } from "./glass";
+
+type GlassUI = {
+  glass?: ClassValue;
+  overlay?: ClassValue;
+};
 
 type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
 
 type DialogProps = React.ComponentProps<typeof UIDialog>;
 
-type DialogBackdropSDKProps = React.ComponentProps<typeof UIDialogBackdrop>;
+type UIDialogBackdropProps = React.ComponentProps<typeof UIDialogBackdrop>;
 type DialogBackdropProps = Omit<
-  DialogBackdropSDKProps,
+  UIDialogBackdropProps,
   "className" | "style"
 > & {
-  className?: StateClassName<
-    StateOfClassName<DialogBackdropSDKProps["className"]>
-  >;
-  style?: DialogBackdropSDKProps["style"];
+  className?: ClassValue;
+  style?: UIDialogBackdropProps["style"];
 };
 
 function DialogBackdrop({
@@ -52,20 +48,18 @@ function DialogBackdrop({
     <UIDialogBackdrop
       {...props}
       style={style}
-      className={resolveClassName(styles.backdrop(), className)}
+      className={cn(styles.backdrop(), className)}
     />
   );
 }
 
-type DialogViewportSDKProps = React.ComponentProps<typeof UIDialogViewport>;
+type UIDialogViewportProps = React.ComponentProps<typeof UIDialogViewport>;
 type DialogViewportProps = Omit<
-  DialogViewportSDKProps,
+  UIDialogViewportProps,
   "className" | "style"
 > & {
-  className?: StateClassName<
-    StateOfClassName<DialogViewportSDKProps["className"]>
-  >;
-  style?: DialogViewportSDKProps["style"];
+  className?: ClassValue;
+  style?: UIDialogViewportProps["style"];
 };
 
 function DialogViewport({
@@ -79,22 +73,20 @@ function DialogViewport({
     <UIDialogViewport
       {...props}
       style={style}
-      className={resolveClassName(styles.viewport(), className)}
+      className={cn(styles.viewport(), className)}
     />
   );
 }
 
-type DialogContentSDKProps = React.ComponentProps<typeof UIDialogContent>;
+type UIDialogContentProps = React.ComponentProps<typeof UIDialogContent>;
 type DialogContentProps = Omit<
-  DialogContentSDKProps,
+  UIDialogContentProps,
   "children" | "className" | "style"
 > & {
-  children?: DialogContentSDKProps["children"];
-  className?: StateClassName<
-    StateOfClassName<DialogContentSDKProps["className"]>
-  >;
-  style?: DialogContentSDKProps["style"];
-  ui?: GlassDecorationUI;
+  children?: UIDialogContentProps["children"];
+  className?: ClassValue;
+  style?: UIDialogContentProps["style"];
+  ui?: GlassUI;
 };
 
 function DialogContent({
@@ -110,18 +102,21 @@ function DialogContent({
     <UIDialogContent
       {...props}
       style={style}
-      className={resolveClassName(
-        cn(styles.popup(), styles.content()),
-        className,
-      )}
+      className={cn(styles.popup(), styles.content(), className)}
     >
       {(state) => (
         <>
-          <GlassLayers
-            glass={styles.glass()}
-            overlay={styles.overlay()}
-            ui={ui}
-          />
+          <span
+            aria-hidden="true"
+            data-ui-slot="glass"
+            className={cn(styles.glass(), ui?.glass)}
+          >
+            <span
+              aria-hidden="true"
+              data-ui-slot="overlay"
+              className={cn(styles.overlay(), ui?.overlay)}
+            />
+          </span>
           {typeof children === "function" ? children(state) : children}
         </>
       )}
@@ -129,12 +124,10 @@ function DialogContent({
   );
 }
 
-type DialogTitleSDKProps = React.ComponentProps<typeof UIDialogTitle>;
-type DialogTitleProps = Omit<DialogTitleSDKProps, "className" | "style"> & {
-  className?: StateClassName<
-    StateOfClassName<DialogTitleSDKProps["className"]>
-  >;
-  style?: DialogTitleSDKProps["style"];
+type UIDialogTitleProps = React.ComponentProps<typeof UIDialogTitle>;
+type DialogTitleProps = Omit<UIDialogTitleProps, "className" | "style"> & {
+  className?: ClassValue;
+  style?: UIDialogTitleProps["style"];
 };
 
 function DialogTitle({ className, style, ...props }: DialogTitleProps) {
@@ -144,22 +137,20 @@ function DialogTitle({ className, style, ...props }: DialogTitleProps) {
     <UIDialogTitle
       {...props}
       style={style}
-      className={resolveClassName(styles.title(), className)}
+      className={cn(styles.title(), className)}
     />
   );
 }
 
-type DialogDescriptionSDKProps = React.ComponentProps<
+type UIDialogDescriptionProps = React.ComponentProps<
   typeof UIDialogDescription
 >;
 type DialogDescriptionProps = Omit<
-  DialogDescriptionSDKProps,
+  UIDialogDescriptionProps,
   "className" | "style"
 > & {
-  className?: StateClassName<
-    StateOfClassName<DialogDescriptionSDKProps["className"]>
-  >;
-  style?: DialogDescriptionSDKProps["style"];
+  className?: ClassValue;
+  style?: UIDialogDescriptionProps["style"];
 };
 
 function DialogDescription({
@@ -173,7 +164,7 @@ function DialogDescription({
     <UIDialogDescription
       {...props}
       style={style}
-      className={resolveClassName(styles.description(), className)}
+      className={cn(styles.description(), className)}
     />
   );
 }
@@ -185,15 +176,21 @@ function DialogButtonSurface({
 }: {
   children?: React.ReactNode;
   styles: ReturnType<typeof buttonTheme>;
-  ui?: GlassDecorationUI;
+  ui?: GlassUI;
 }) {
   return (
     <span data-ui-slot="base" className={styles.base()}>
-      <GlassLayers
-        glass={styles.glass()}
-        overlay={styles.overlay()}
-        ui={ui}
-      />
+      <span
+        aria-hidden="true"
+        data-ui-slot="glass"
+        className={cn(styles.glass(), ui?.glass)}
+      >
+        <span
+          aria-hidden="true"
+          data-ui-slot="overlay"
+          className={cn(styles.overlay(), ui?.overlay)}
+        />
+      </span>
       {children !== undefined && children !== null && children !== false ? (
         <span data-ui-slot="label" className={styles.label()}>
           {children}
@@ -203,18 +200,16 @@ function DialogButtonSurface({
   );
 }
 
-type DialogTriggerSDKProps = React.ComponentProps<typeof UIDialogTrigger>;
+type UIDialogTriggerProps = React.ComponentProps<typeof UIDialogTrigger>;
 type DialogTriggerProps = Omit<
-  DialogTriggerSDKProps,
+  UIDialogTriggerProps,
   "children" | "className" | "style"
 > & {
-  children?: DialogTriggerSDKProps["children"];
-  className?: StateClassName<
-    StateOfClassName<DialogTriggerSDKProps["className"]>
-  >;
-  style?: DialogTriggerSDKProps["style"];
+  children?: UIDialogTriggerProps["children"];
+  className?: ClassValue;
+  style?: UIDialogTriggerProps["style"];
   size?: ButtonSize;
-  ui?: GlassDecorationUI;
+  ui?: GlassUI;
 };
 
 function DialogTrigger({
@@ -231,7 +226,7 @@ function DialogTrigger({
     <UIDialogTrigger
       {...props}
       style={style}
-      className={resolveClassName(styles.root(), className)}
+      className={cn(styles.root(), className)}
     >
       {(state) => (
         <DialogButtonSurface styles={styles} ui={ui}>
@@ -242,18 +237,16 @@ function DialogTrigger({
   );
 }
 
-type DialogCloseSDKProps = React.ComponentProps<typeof UIDialogClose>;
+type UIDialogCloseProps = React.ComponentProps<typeof UIDialogClose>;
 type DialogCloseProps = Omit<
-  DialogCloseSDKProps,
+  UIDialogCloseProps,
   "children" | "className" | "style"
 > & {
-  children?: DialogCloseSDKProps["children"];
-  className?: StateClassName<
-    StateOfClassName<DialogCloseSDKProps["className"]>
-  >;
-  style?: DialogCloseSDKProps["style"];
+  children?: UIDialogCloseProps["children"];
+  className?: ClassValue;
+  style?: UIDialogCloseProps["style"];
   size?: ButtonSize;
-  ui?: GlassDecorationUI;
+  ui?: GlassUI;
 };
 
 function DialogClose({
@@ -270,7 +263,7 @@ function DialogClose({
     <UIDialogClose
       {...props}
       style={style}
-      className={resolveClassName(styles.root(), className)}
+      className={cn(styles.root(), className)}
     >
       {(state) => (
         <DialogButtonSurface styles={styles} ui={ui}>
@@ -281,15 +274,13 @@ function DialogClose({
   );
 }
 
-type DialogShortcutSDKProps = React.ComponentProps<typeof UIDialogShortcut>;
+type UIDialogShortcutProps = React.ComponentProps<typeof UIDialogShortcut>;
 type DialogShortcutProps = Omit<
-  DialogShortcutSDKProps,
+  UIDialogShortcutProps,
   "className" | "style"
 > & {
-  className?: StateClassName<
-    StateOfClassName<DialogShortcutSDKProps["className"]>
-  >;
-  style?: DialogShortcutSDKProps["style"];
+  className?: ClassValue;
+  style?: UIDialogShortcutProps["style"];
 };
 
 function DialogShortcut({
@@ -301,7 +292,7 @@ function DialogShortcut({
     <UIDialogShortcut
       {...props}
       style={style}
-      className={resolveClassName("text-xs opacity-60", className)}
+      className={cn("text-xs opacity-60", className)}
     />
   );
 }
