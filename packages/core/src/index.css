@@ -1,5 +1,7 @@
 /* Scan the shipped component files so consumers only need to import this stylesheet. */
 @source "./**/*.mjs";
+@source "../react/**/*.mjs";
+@source "../vue/**/*.mjs";
 
 /*
  * Global tokens and the shared glass material.
@@ -11,10 +13,7 @@
  *   balances transparency against text contrast. `--ui-glass-overlay-surface`
  *   is the stronger veil for text-bearing overlays; `.ui-glass-overlay`
  *   selects it.
- * - The optional plugin stylesheet offers opt-in
- *   `data-glass="thin | soft | regular | thick"` overrides for the shared
- *   material.
- *   Components compose the `.ui-glass*` primitives and keep radius, layout, and
+ * - Components compose the `.ui-glass*` primitives and keep radius, layout, and
  *   overflow in their own recipes.
  * - `.light`/`[data-theme="light"]` re-applies light inside a dark ancestor.
  *   The `ui-light`/`ui-dark` variants mirror those selectors for utilities.
@@ -72,7 +71,6 @@
     --ui-glass-inner-border: rgb(0 0 0 / 0.9);
     --ui-glass-rim: rgb(255 255 255 / 0.2);
     --ui-glass-highlight: rgb(255 255 255 / 0.8);
-    --ui-glass-glare-stop: 15%;
     --ui-glass-tone: brightness(0.98);
     --ui-glass-contrast: 1.05;
     --ui-drop-shadow-label: drop-shadow(0 25px 3px rgb(102 102 102 / 0.15));
@@ -101,6 +99,7 @@
     --ui-glass-blur: 4px;
     --ui-glass-saturate: 150%;
     --ui-glass-chip-blur: 8px;
+    --ui-glass-glare-stop: 15%;
     --ui-glass-inner-inset: 8px;
     --ui-glass-inner-offset: 1px;
     --ui-glass-inner-blur: 8px;
