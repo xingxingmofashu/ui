@@ -17,31 +17,31 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "style": "./dist/index.css",
-      "import": "./dist/index.mjs",
-      "default": "./dist/index.mjs"
+      "types": "./dist/core/index.d.ts",
+      "style": "./dist/core/index.css",
+      "import": "./dist/core/index.mjs",
+      "default": "./dist/core/index.mjs"
     },
-    "./index.css": "./dist/index.css",
+    "./index.css": "./dist/core/index.css",
     "./theme": {
-      "types": "./dist/theme/index.d.ts",
-      "import": "./dist/theme/index.mjs",
-      "default": "./dist/theme/index.mjs"
+      "types": "./dist/core/theme/index.d.ts",
+      "import": "./dist/core/theme/index.mjs",
+      "default": "./dist/core/theme/index.mjs"
     },
     "./theme/*": {
-      "types": "./dist/theme/*.d.ts",
-      "import": "./dist/theme/*.mjs",
-      "default": "./dist/theme/*.mjs"
+      "types": "./dist/core/theme/*.d.ts",
+      "import": "./dist/core/theme/*.mjs",
+      "default": "./dist/core/theme/*.mjs"
     },
     "./utils": {
-      "types": "./dist/utils/index.d.ts",
-      "import": "./dist/utils/index.mjs",
-      "default": "./dist/utils/index.mjs"
+      "types": "./dist/core/utils/index.d.ts",
+      "import": "./dist/core/utils/index.mjs",
+      "default": "./dist/core/utils/index.mjs"
     },
     "./utils/tv": {
-      "types": "./dist/utils/tv.d.ts",
-      "import": "./dist/utils/tv.mjs",
-      "default": "./dist/utils/tv.mjs"
+      "types": "./dist/core/utils/tv.d.ts",
+      "import": "./dist/core/utils/tv.mjs",
+      "default": "./dist/core/utils/tv.mjs"
     },
     "./react": {
       "types": "./dist/react/index.d.ts",
@@ -85,10 +85,10 @@
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.mjs",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
-  "style": "./dist/index.css",
+  "main": "./dist/core/index.mjs",
+  "module": "./dist/core/index.mjs",
+  "types": "./dist/core/index.d.ts",
+  "style": "./dist/core/index.css",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xingxingmofashu/ui.git"

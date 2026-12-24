@@ -61,7 +61,7 @@ export default defineBuildConfig({
     {
       builder: "mkdist",
       input: "packages/core/src",
-      outDir: "dist",
+      outDir: "dist/core",
       declaration: true,
       format: "esm",
       ext: "mjs",
