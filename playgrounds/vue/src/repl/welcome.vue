@@ -25,7 +25,7 @@ const count = ref(0);
 <template>
   <section
     data-testid="repl-welcome"
-    class="dark flex w-full max-w-2xl flex-col gap-6 rounded-[2rem] border border-white/15 bg-[#0a0a0a] p-6 text-ui-ink shadow-2xl"
+    class="flex w-full max-w-2xl flex-col gap-6 rounded-[2rem] border border-ui-glass-border bg-ui-surface p-6 text-ui-ink shadow-2xl"
   >
     <div class="flex flex-wrap items-center gap-3">
       <Button @click="count += 1">Add one</Button>
