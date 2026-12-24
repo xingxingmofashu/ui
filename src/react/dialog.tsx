@@ -225,13 +225,13 @@ function DialogTrigger({
 }: DialogTriggerProps) {
   const styles = buttonTheme({ size });
 
-  if (render !== undefined) {
+  if (render) {
     return (
       <UIDialogTrigger
         {...props}
         render={render}
         style={style}
-        className={className === undefined ? undefined : cn(className)}
+        className={className ? cn(className) : undefined}
       >
         {children}
       </UIDialogTrigger>
@@ -276,13 +276,13 @@ function DialogClose({
 }: DialogCloseProps) {
   const styles = buttonTheme({ size });
 
-  if (render !== undefined) {
+  if (render) {
     return (
       <UIDialogClose
         {...props}
         render={render}
         style={style}
-        className={className === undefined ? undefined : cn(className)}
+        className={className ? cn(className) : undefined}
       >
         {children}
       </UIDialogClose>
