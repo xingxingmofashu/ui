@@ -13,11 +13,11 @@
     "resolveJsonModule": true,
     "types": ["vite/client", "node"],
     "paths": {
-      "@xingxingmofashu/ui": ["../../packages/ui/src/index.ts"],
-      "@xingxingmofashu/ui/theme/*": ["../../packages/ui/src/theme/*"],
-      "@xingxingmofashu/ui/shared/tv": ["../../packages/ui/src/shared/tv.ts"],
-      "@xingxingmofashu/ui-react": ["../../packages/react/src/index.ts"],
-      "@xingxingmofashu/ui-react/*": ["../../packages/react/src/components/*"]
+      "@xingxingmofashu/ui": ["../../packages/core/src/index.ts"],
+      "@xingxingmofashu/ui/theme/*": ["../../packages/core/src/theme/*"],
+      "@xingxingmofashu/ui/utils/tv": ["../../packages/core/src/utils/tv.ts"],
+      "@xingxingmofashu/ui/react": ["../../packages/react/src/index.ts"],
+      "@xingxingmofashu/ui/react/*": ["../../packages/react/src/components/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],

@@ -11,7 +11,6 @@
     "@ui-sdk/react": "catalog:",
     "@xingxingmofashu/playground-repl": "workspace:*",
     "@xingxingmofashu/ui": "workspace:*",
-    "@xingxingmofashu/ui-react": "workspace:*",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

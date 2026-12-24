@@ -2,7 +2,7 @@ import { mount, enableAutoUnmount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { h, nextTick } from "vue";
 
-import { Button } from "@xingxingmofashu/ui-vue/button";
+import { Button } from "@xingxingmofashu/ui/vue/button";
 
 enableAutoUnmount(afterEach);
 

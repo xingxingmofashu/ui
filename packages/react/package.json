@@ -1,6 +1,7 @@
 {
-  "name": "@xingxingmofashu/ui-react",
-  "version": "1.1.0",
+  "name": "@xingxingmofashu/ui/react",
+  "version": "2.0.0",
+  "private": true,
   "description": "React 19 parts for @xingxingmofashu/ui, built on UI SDK behaviors.",
   "license": "MIT",
   "author": "xingxingmofashu",
@@ -16,19 +17,19 @@
       "default": "./dist/index.mjs"
     },
     "./accordion": {
-      "types": "./dist/components/accordion.d.ts",
-      "import": "./dist/components/accordion.mjs",
-      "default": "./dist/components/accordion.mjs"
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.mjs",
+      "default": "./dist/accordion.mjs"
     },
     "./button": {
-      "types": "./dist/components/button.d.ts",
-      "import": "./dist/components/button.mjs",
-      "default": "./dist/components/button.mjs"
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.mjs",
+      "default": "./dist/button.mjs"
     },
     "./dialog": {
-      "types": "./dist/components/dialog.d.ts",
-      "import": "./dist/components/dialog.mjs",
-      "default": "./dist/components/dialog.mjs"
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.mjs",
+      "default": "./dist/dialog.mjs"
     },
     "./package.json": "./package.json"
   },
@@ -62,11 +63,12 @@
     "access": "public"
   },
   "scripts": {
-    "build": "unbuild"
+    "build": "unbuild && node ../../scripts/flatten-dist.mjs"
   },
   "dependencies": {
     "@xingxingmofashu/ui": "workspace:*",
     "cn": "catalog:",
+    "lucide-react": "catalog:",
     "tailwind-variants": "catalog:"
   },
   "peerDependencies": {

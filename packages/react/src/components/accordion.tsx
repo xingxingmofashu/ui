@@ -9,10 +9,11 @@ import {
   createAccordionController,
 } from "@ui-sdk/react/accordion";
 import { cn, type ClassValue } from "cn";
+import { Plus } from "lucide-react";
 import * as React from "react";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "@xingxingmofashu/ui/shared/tv";
+import { type ComponentConfig } from "@xingxingmofashu/ui/utils/tv";
 import theme from "@xingxingmofashu/ui/theme/accordion";
 
 type GlassUI = {
@@ -187,11 +188,10 @@ function AccordionTrigger({
                 className={cn(styles.indicator(), ui?.indicator)}
               >
                 {indicator === undefined ? (
-                  <span
+                  <Plus
                     aria-hidden="true"
                     data-ui-slot="indicator-icon"
                     className={cn(
-                      "ui-icon-plus",
                       styles.indicatorIcon(),
                       ui?.indicatorIcon,
                     )}

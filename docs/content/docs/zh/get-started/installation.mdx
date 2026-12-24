@@ -9,14 +9,14 @@ description: "安装 @xingxingmofashu/ui v2、UI SDK 适配器与共享样式。
 
 ## 安装
 
-安装共享包、对应框架包、UI SDK core 与适配器：
+安装主包、UI SDK core、对应框架适配器与图标库：
 
 ```bash
 # React
-pnpm add @xingxingmofashu/ui @xingxingmofashu/ui-react @ui-sdk/core@0.1.0-beta.26 @ui-sdk/react@0.1.0-beta.26
+pnpm add @xingxingmofashu/ui @ui-sdk/core@0.1.0-beta.26 @ui-sdk/react@0.1.0-beta.26 lucide-react
 
 # Vue
-pnpm add @xingxingmofashu/ui @xingxingmofashu/ui-vue @ui-sdk/core@0.1.0-beta.26 @ui-sdk/vue@0.1.0-beta.26
+pnpm add @xingxingmofashu/ui @ui-sdk/core@0.1.0-beta.26 @ui-sdk/vue@0.1.0-beta.26 @lucide/vue
 ```
 
 ## 样式
@@ -32,7 +32,7 @@ pnpm add @xingxingmofashu/ui @xingxingmofashu/ui-vue @ui-sdk/core@0.1.0-beta.26 
 ## 导入部件
 
 ```tsx
-import { Button } from "@xingxingmofashu/ui-react/button";
+import { Button } from "@xingxingmofashu/ui/react/button";
 
 export function Example() {
   return <Button>Continue</Button>;

@@ -17,4 +17,5 @@ export default defineBuildConfig({
     },
   ],
   clean: true,
+  failOnWarn: false,
 });

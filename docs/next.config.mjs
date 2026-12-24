@@ -13,11 +13,7 @@ const config = {
     unoptimized: true,
   },
   reactStrictMode: true,
-  transpilePackages: [
-    "@xingxingmofashu/ui",
-    "@xingxingmofashu/ui-react",
-    "@xingxingmofashu/ui-vue",
-  ],
+  transpilePackages: ["@xingxingmofashu/ui"],
   turbopack: {
     rules: {
       "*.tsx": {

@@ -1,6 +1,6 @@
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
-@import "../../../packages/ui/src/index.css";
+@import "../../../packages/core/src/index.css";
 
 @source "../../react/index.html";
 @source "../../react/src/**/*.{ts,tsx}";

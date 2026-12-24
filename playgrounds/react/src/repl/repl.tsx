@@ -16,7 +16,7 @@ import {
   type ImperativePanelHandle,
 } from "react-resizable-panels";
 
-import { Button } from "@xingxingmofashu/ui-react/button";
+import { Button } from "@xingxingmofashu/ui/react/button";
 import type { ReplAdapter } from "@xingxingmofashu/playground-repl/adapter";
 import {
   appendEntry,

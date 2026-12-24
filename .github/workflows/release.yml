@@ -32,16 +32,19 @@ jobs:
 
       - name: Check tag matches package version
         run: |
-          version="$(node -p "require('./package.json').version")"
+          version="$(node -p "require('./packages/core/package.json').version")"
 
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version."
+            echo "::error::Tag $GITHUB_REF_NAME does not match packages/core/package.json version $version."
             exit 1
           fi
 
+      - name: Build packages
+        run: pnpm build
+
       - name: Publish to npm
         run: |
-          version="$(node -p "require('./package.json').version")"
+          version="$(node -p "require('./packages/core/package.json').version")"
 
           if [[ "$version" == *-* ]]; then
             dist_tag="${version#*-}"
@@ -50,10 +53,10 @@ jobs:
             dist_tag="latest"
           fi
 
-          pnpm publish --tag "$dist_tag" --no-git-checks --provenance
+          (cd packages/core && pnpm publish --tag "$dist_tag" --no-git-checks --provenance)
 
       - name: Pack release asset
-        run: pnpm pack
+        run: (cd packages/core && pnpm pack)
 
       - name: Upload release asset
         env:
@@ -61,7 +64,7 @@ jobs:
         run: |
           for attempt in {1..30}; do
             if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-              gh release upload "$GITHUB_REF_NAME" ./*.tgz --clobber
+              gh release upload "$GITHUB_REF_NAME" ./packages/core/*.tgz --clobber
               exit 0
             fi
 

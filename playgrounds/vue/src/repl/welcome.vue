@@ -7,8 +7,8 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui-vue/accordion";
-import { Button } from "@xingxingmofashu/ui-vue/button";
+} from "@xingxingmofashu/ui/vue/accordion";
+import { Button } from "@xingxingmofashu/ui/vue/button";
 import {
   Dialog,
   DialogBackdrop,
@@ -17,7 +17,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@xingxingmofashu/ui-vue/dialog";
+} from "@xingxingmofashu/ui/vue/dialog";
 
 const count = ref(0);
 </script>

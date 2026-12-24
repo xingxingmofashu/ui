@@ -5,18 +5,18 @@ Liquid Glass UI components built on headless [UI SDK](https://ui-sdk.dev/) behav
 v2 is an active rewrite. The package currently ships:
 
 - `@xingxingmofashu/ui` — framework-agnostic theme recipes and shared CSS
-- `@xingxingmofashu/ui-react` — React 19 parts built on `@ui-sdk/react`
-- `@xingxingmofashu/ui-vue` — Vue 3.5 parts built on `@ui-sdk/vue`
+- `@xingxingmofashu/ui/react` — React 19 parts built on `@ui-sdk/react`
+- `@xingxingmofashu/ui/vue` — Vue 3.5 parts built on `@ui-sdk/vue`
 - Button, Dialog, and Accordion parts in both frameworks
 
 ## Install
 
 ```bash
 # React
-pnpm add @xingxingmofashu/ui @xingxingmofashu/ui-react @ui-sdk/core@0.1.0-beta.26 @ui-sdk/react@0.1.0-beta.26
+pnpm add @xingxingmofashu/ui @ui-sdk/core@0.1.0-beta.26 @ui-sdk/react@0.1.0-beta.26 lucide-react
 
 # Vue
-pnpm add @xingxingmofashu/ui @xingxingmofashu/ui-vue @ui-sdk/core@0.1.0-beta.26 @ui-sdk/vue@0.1.0-beta.26
+pnpm add @xingxingmofashu/ui @ui-sdk/core@0.1.0-beta.26 @ui-sdk/vue@0.1.0-beta.26 @lucide/vue
 ```
 
 ## Styles
@@ -30,7 +30,7 @@ pnpm add @xingxingmofashu/ui @xingxingmofashu/ui-vue @ui-sdk/core@0.1.0-beta.26 
 ## Usage
 
 ```tsx
-import { Button } from "@xingxingmofashu/ui-react/button";
+import { Button } from "@xingxingmofashu/ui/react/button";
 
 export function Example() {
   return <Button>Continue</Button>;
@@ -46,7 +46,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from "@xingxingmofashu/ui-react/accordion";
+} from "@xingxingmofashu/ui/react/accordion";
 ```
 
 ## Development

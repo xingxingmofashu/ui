@@ -7,6 +7,7 @@ import {
   createAccordionController,
 } from "@ui-sdk/vue/accordion";
 import { cn, type ClassValue } from "cn";
+import { Plus } from "@lucide/vue";
 import {
   defineComponent,
   h,
@@ -17,7 +18,7 @@ import {
 } from "vue";
 import { type VariantProps } from "tailwind-variants";
 
-import { type ComponentConfig } from "@xingxingmofashu/ui/shared/tv";
+import { type ComponentConfig } from "@xingxingmofashu/ui/utils/tv";
 import theme from "@xingxingmofashu/ui/theme/accordion";
 
 type AccordionTheme = ComponentConfig<typeof theme>;
@@ -165,11 +166,10 @@ const AccordionTrigger = defineComponent({
               },
               props.indicator === undefined
                 ? [
-                    h("span", {
+                    h(Plus, {
                       "aria-hidden": "true",
                       "data-ui-slot": "indicator-icon",
                       class: cn(
-                        "ui-icon-plus",
                         styles.indicatorIcon(),
                         props.ui?.indicatorIcon,
                       ),

@@ -22,32 +22,32 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^@xingxingmofashu\/ui-vue$/,
+        find: /^@xingxingmofashu\/ui\/vue$/,
         replacement: packagePath("../../packages/vue/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui-vue\/(accordion|button|dialog)$/,
+        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|dialog)$/,
         replacement: packagePath("../../packages/vue/src/index.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui$/,
-        replacement: packagePath("../../packages/ui/src/index.ts"),
+        replacement: packagePath("../../packages/core/src/index.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui\/theme\/accordion$/,
-        replacement: packagePath("../../packages/ui/src/theme/accordion.ts"),
+        replacement: packagePath("../../packages/core/src/theme/accordion.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui\/theme\/button$/,
-        replacement: packagePath("../../packages/ui/src/theme/button.ts"),
+        replacement: packagePath("../../packages/core/src/theme/button.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui\/theme\/dialog$/,
-        replacement: packagePath("../../packages/ui/src/theme/dialog.ts"),
+        replacement: packagePath("../../packages/core/src/theme/dialog.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/shared\/tv$/,
-        replacement: packagePath("../../packages/ui/src/shared/tv.ts"),
+        find: /^@xingxingmofashu\/ui\/utils\/tv$/,
+        replacement: packagePath("../../packages/core/src/utils/tv.ts"),
       },
     ],
     dedupe: ["vue"],

@@ -24,7 +24,7 @@ const reactPlayground: ReplAdapter = {
   helpImports: [
     "react",
     "@xingxingmofashu/ui",
-    "@xingxingmofashu/ui-react",
+    "@xingxingmofashu/ui/react",
     "lucide-react",
   ],
   resolveOutput: resolveReactOutput,

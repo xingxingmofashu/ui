@@ -1,8 +1,8 @@
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 
-import * as Shared from "@xingxingmofashu/ui";
-import * as ReactUI from "@xingxingmofashu/ui-react";
+import * as Utils from "@xingxingmofashu/ui";
+import * as ReactUI from "@xingxingmofashu/ui/react";
 
 import { createIconModule } from "./icons";
 
@@ -14,8 +14,8 @@ const reactJsxRuntimeModule = Object.assign(
   ReactJsxRuntime,
   { default: ReactJsxRuntime },
 );
-const sharedModule = Object.assign(Object.create(null), Shared, {
-  default: Shared,
+const utilsModule = Object.assign(Object.create(null), Utils, {
+  default: Utils,
 });
 const reactUIModule = Object.assign(Object.create(null), ReactUI, {
   default: ReactUI,
@@ -24,11 +24,11 @@ const reactUIModule = Object.assign(Object.create(null), ReactUI, {
 const replModules = {
   react: reactModule,
   "react/jsx-runtime": reactJsxRuntimeModule,
-  "@xingxingmofashu/ui": sharedModule,
-  "@xingxingmofashu/ui-react": reactUIModule,
-  "@xingxingmofashu/ui-react/accordion": reactUIModule,
-  "@xingxingmofashu/ui-react/button": reactUIModule,
-  "@xingxingmofashu/ui-react/dialog": reactUIModule,
+  "@xingxingmofashu/ui": utilsModule,
+  "@xingxingmofashu/ui/react": reactUIModule,
+  "@xingxingmofashu/ui/react/accordion": reactUIModule,
+  "@xingxingmofashu/ui/react/button": reactUIModule,
+  "@xingxingmofashu/ui/react/dialog": reactUIModule,
   "lucide-react": createIconModule(),
 };
 

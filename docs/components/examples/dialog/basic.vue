@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "@xingxingmofashu/ui-vue/button";
+import { Button } from "@xingxingmofashu/ui/vue/button";
 import {
   Dialog,
   DialogBackdrop,
@@ -8,7 +8,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@xingxingmofashu/ui-vue/dialog";
+} from "@xingxingmofashu/ui/vue/dialog";
 </script>
 
 <template>

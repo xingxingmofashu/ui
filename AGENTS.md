@@ -1,6 +1,6 @@
 # UI Workspace (v2)
 
-Packages: `@xingxingmofashu/ui`, `@xingxingmofashu/ui-react`, `@xingxingmofashu/ui-vue`
+Packages: `@xingxingmofashu/ui`, `@xingxingmofashu/ui/react`, `@xingxingmofashu/ui/vue`
 
 Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/react`, `@ui-sdk/vue`).
 
@@ -16,9 +16,9 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 
 ## Structure
 
-- `packages/ui/` — `@xingxingmofashu/ui`, framework-agnostic shared layer (`src/theme/*`, `src/shared/*`, `src/index.css`).
-- `packages/react/` — `@xingxingmofashu/ui-react`, React parts (`src/components/*`, `src/index.ts`).
-- `packages/vue/` — `@xingxingmofashu/ui-vue`, Vue parts (`src/components/*`, `src/index.ts`).
+- `packages/core/` — `@xingxingmofashu/ui`, framework-agnostic shared layer (`src/theme/*`, `src/shared/*`, `src/index.css`).
+- `packages/react/` — `@xingxingmofashu/ui/react`, React parts (`src/components/*`, `src/index.ts`).
+- `packages/vue/` — `@xingxingmofashu/ui/vue`, Vue parts (`src/components/*`, `src/index.ts`).
 - `test/react`, `test/vue`, `test/support` — Vitest suites and jsdom shims for UI SDK popups.
 - `playgrounds/repl/` — shared framework-agnostic REPL core (`src/core/*`, shared styles, adapter contract).
 - `playgrounds/react/` — React REPL shell (`src/repl/`, `src/components/`, React adapter/runtime).
@@ -32,7 +32,7 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 - `className` / Vue `class` merges theme classes via `cn`; React `className` is `ClassValue` (no state function form).
 - Props types derive from SDK part props with `UI...Props` names (e.g. `UIAccordionProps`); don't redeclare behavior props.
 - React wrappers that contain SDK parts use `"use client"`.
-- Icons live as SVG files in `packages/ui/src/shared/icons/` and are referenced through CSS masks in `packages/ui/src/index.css`.
+- Icons in React/Vue components come directly from `lucide-react` and `@lucide/vue`; shared theme/CSS keeps no icon assets.
 - `packages/vue/src/components/dialog.ts`, `accordion.ts`, `button.ts` keep local typed wrappers; no shared Vue styled helper files.
 - Theme recipes stay framework-agnostic; light is the default, dark switches through `.dark` / `data-theme="dark"`, nested `.light` wins.
 - Playground files use kebab-case names and folder layers: `repl/` for REPL shell parts, `components/` for reusable UI, `core/` for framework-agnostic logic.

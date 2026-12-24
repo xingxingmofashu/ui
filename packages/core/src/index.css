@@ -239,12 +239,3 @@
     }
   }
 }
-
-@layer components {
-  /* Shared SVG icon rendered through a CSS mask so it follows currentColor. */
-  .ui-icon-plus {
-    background-color: currentColor;
-    -webkit-mask: url("./shared/icons/plus.svg") center / contain no-repeat;
-    mask: url("./shared/icons/plus.svg") center / contain no-repeat;
-  }
-}
