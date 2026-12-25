@@ -35,7 +35,7 @@ export default tv({
       "box-border h-[var(--ui-input-height)] gap-[var(--ui-input-gap)] rounded-[var(--ui-input-radius)] px-[var(--ui-input-padding)]",
       "text-[length:var(--ui-input-font-size)] text-ui-ink",
       "outline-none transition-[border-color,background-color,box-shadow] duration-200 ease-out",
-      "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ui-glass-focus",
+      "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ui-glass-focus",
       "data-disabled:cursor-not-allowed data-disabled:opacity-60",
       "data-readonly:cursor-default",
       "[&>*]:relative [&>*]:z-10",
