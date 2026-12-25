@@ -300,8 +300,10 @@ const pagePriority: Record<string, number> = {
   "get-started/installation": 1,
   "components/button": 2,
   "components/input": 3,
-  "components/dialog": 4,
-  "components/accordion": 5,
+  "components/textarea": 4,
+  "components/field": 5,
+  "components/dialog": 6,
+  "components/accordion": 7,
 };
 
 function pageRank(page: DocPage) {

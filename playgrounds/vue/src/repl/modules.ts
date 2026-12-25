@@ -3,6 +3,8 @@ import * as Vue from "vue";
 import * as Utils from "@xingxingmofashu/ui";
 import * as UIVue from "@xingxingmofashu/ui/vue";
 
+import { createIconModule } from "./icons";
+
 const vueModule = Object.assign(Object.create(null), Vue, { default: Vue });
 const utilsModule = Object.assign(Object.create(null), Utils, {
   default: Utils,
@@ -18,7 +20,10 @@ const vueModules = {
   "@xingxingmofashu/ui/vue/accordion": uiVueModule,
   "@xingxingmofashu/ui/vue/button": uiVueModule,
   "@xingxingmofashu/ui/vue/dialog": uiVueModule,
+  "@xingxingmofashu/ui/vue/field": uiVueModule,
   "@xingxingmofashu/ui/vue/input": uiVueModule,
+  "@xingxingmofashu/ui/vue/textarea": uiVueModule,
+  "@lucide/vue": createIconModule(),
 };
 
 const vueGlobals = { Vue };

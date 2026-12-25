@@ -63,10 +63,20 @@
       "import": "./dist/react/dialog.mjs",
       "default": "./dist/react/dialog.mjs"
     },
+    "./react/field": {
+      "types": "./dist/react/field.d.ts",
+      "import": "./dist/react/field.mjs",
+      "default": "./dist/react/field.mjs"
+    },
     "./react/input": {
       "types": "./dist/react/input.d.ts",
       "import": "./dist/react/input.mjs",
       "default": "./dist/react/input.mjs"
+    },
+    "./react/textarea": {
+      "types": "./dist/react/textarea.d.ts",
+      "import": "./dist/react/textarea.mjs",
+      "default": "./dist/react/textarea.mjs"
     },
     "./vue": {
       "types": "./dist/vue/index.d.ts",
@@ -88,10 +98,20 @@
       "import": "./dist/vue/dialog.mjs",
       "default": "./dist/vue/dialog.mjs"
     },
+    "./vue/field": {
+      "types": "./dist/vue/field.d.ts",
+      "import": "./dist/vue/field.mjs",
+      "default": "./dist/vue/field.mjs"
+    },
     "./vue/input": {
       "types": "./dist/vue/input.d.ts",
       "import": "./dist/vue/input.mjs",
       "default": "./dist/vue/input.mjs"
+    },
+    "./vue/textarea": {
+      "types": "./dist/vue/textarea.d.ts",
+      "import": "./dist/vue/textarea.mjs",
+      "default": "./dist/vue/textarea.mjs"
     },
     "./package.json": "./package.json"
   },

@@ -21,13 +21,23 @@ describe("v2 Vue Input", () => {
         class: "consumer-class",
         style: "margin-top: 4px",
       },
+      attachTo: document.body,
     });
 
-    const input = wrapper.element as HTMLInputElement;
-    expect(input.tagName).toBe("INPUT");
+    const root = wrapper.element as HTMLElement;
+    expect(root.tagName).toBe("SPAN");
+    expect(root.className).toContain("--ui-input-height:32px");
+    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "ui-glass",
+      "ui-glass-highlight",
+    );
+    expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
+      "ui-glass-rim",
+    );
+
+    const input = wrapper.find("input").element as HTMLInputElement;
     expect(input).toHaveAttribute("data-slot", "input");
-    expect(input).toHaveClass("ui-glass", "consumer-class");
-    expect(input.className).toContain("--ui-input-height:32px");
+    expect(input).toHaveClass("consumer-class");
     expect(input).toHaveAttribute("placeholder", "you@example.com");
     expect(input).toHaveStyle({ marginTop: "4px" });
   });
@@ -68,9 +78,13 @@ describe("v2 Vue Input", () => {
     const wrapper = mount(Demo, { attachTo: document.body });
     const group = wrapper.find('[data-testid="group"]');
     expect(group.attributes("data-slot")).toBe("input-group");
-    expect(group.classes()).toContain("ui-glass");
     expect(group.classes()).toContain("group-class");
     expect(group.attributes("class")).toContain("--ui-input-height:40px");
+    const glass = group.find('[data-ui-slot="glass"]');
+    expect(glass.classes()).toContain("ui-glass");
+    expect(glass.find('[data-ui-slot="overlay"]').classes()).toContain(
+      "ui-glass-rim",
+    );
 
     const input = wrapper.find("input");
     expect((input.element as HTMLInputElement).value).toBe("hello");
@@ -86,16 +100,28 @@ describe("v2 Vue Input", () => {
     expect(value.value).toBe("");
   });
 
-  it("supports disabled state and default values", () => {
+  it("supports disabled state, default values, and decoration overrides", () => {
     const wrapper = mount(Input, {
+      props: {
+        ui: { glass: "custom-glass", overlay: "custom-overlay" },
+      },
       attrs: {
         "aria-label": "Name",
         defaultValue: "Ada",
         disabled: true,
       },
+      attachTo: document.body,
     });
 
-    const input = wrapper.element as HTMLInputElement;
+    const root = wrapper.element as HTMLElement;
+    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "custom-glass",
+    );
+    expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
+      "custom-overlay",
+    );
+
+    const input = wrapper.find("input").element as HTMLInputElement;
     expect(input.value).toBe("Ada");
     expect(input).toBeDisabled();
     expect(input).toHaveAttribute("data-disabled");

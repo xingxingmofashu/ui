@@ -34,7 +34,7 @@ Visual style: Liquid Glass. Behavior layer: UI SDK (`@ui-sdk/core`, `@ui-sdk/rea
 - Props types derive from SDK part props with `UI...Props` names (e.g. `UIAccordionProps`); don't redeclare behavior props.
 - React wrappers that contain SDK parts use `"use client"`.
 - Icons in React/Vue components come directly from `lucide-react` and `@lucide/vue`; shared theme/CSS keeps no icon assets.
-- `packages/vue/src/components/dialog.ts`, `accordion.ts`, `button.ts`, `input.ts` keep local typed wrappers; no shared Vue styled helper files.
+- `packages/vue/src/components/dialog.ts`, `accordion.ts`, `button.ts`, `field.ts`, `input.ts`, `textarea.ts` keep local typed wrappers; no shared Vue styled helper files.
 - Theme recipes stay framework-agnostic; light is the default, dark switches through `.dark` / `data-theme="dark"`, nested `.light` wins.
 - Playground files use kebab-case names and folder layers: `repl/` for REPL shell parts, `components/` for reusable UI, `core/` for framework-agnostic logic.
 - Keep React and Vue playground shells framework-native; share only framework-agnostic code through `playgrounds/repl/`.

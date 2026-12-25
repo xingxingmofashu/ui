@@ -26,7 +26,7 @@ export default defineConfig({
         replacement: packagePath("../../packages/vue/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|dialog|input)$/,
+        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|dialog|field|input|textarea)$/,
         replacement: packagePath("../../packages/vue/src/index.ts"),
       },
       {
@@ -46,8 +46,16 @@ export default defineConfig({
         replacement: packagePath("../../packages/core/src/theme/dialog.ts"),
       },
       {
+        find: /^@xingxingmofashu\/ui\/theme\/field$/,
+        replacement: packagePath("../../packages/core/src/theme/field.ts"),
+      },
+      {
         find: /^@xingxingmofashu\/ui\/theme\/input$/,
         replacement: packagePath("../../packages/core/src/theme/input.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/textarea$/,
+        replacement: packagePath("../../packages/core/src/theme/textarea.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui\/utils\/tv$/,

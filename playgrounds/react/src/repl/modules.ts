@@ -29,7 +29,9 @@ const replModules = {
   "@xingxingmofashu/ui/react/accordion": reactUIModule,
   "@xingxingmofashu/ui/react/button": reactUIModule,
   "@xingxingmofashu/ui/react/dialog": reactUIModule,
+  "@xingxingmofashu/ui/react/field": reactUIModule,
   "@xingxingmofashu/ui/react/input": reactUIModule,
+  "@xingxingmofashu/ui/react/textarea": reactUIModule,
   "lucide-react": createIconModule(),
 };
 

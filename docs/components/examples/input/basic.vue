@@ -3,6 +3,11 @@ import { Mail, X } from "@lucide/vue";
 import { ref } from "vue";
 
 import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@xingxingmofashu/ui/vue/field";
+import {
   Input,
   InputClear,
   InputGroup,
@@ -12,9 +17,9 @@ const value = ref("hello@example.com");
 </script>
 
 <template>
-  <div class="flex w-full max-w-sm flex-col gap-3">
-    <label class="flex flex-col gap-1.5 text-sm text-ui-ink">
-      Email
+  <div class="flex w-full max-w-sm flex-col gap-4">
+    <Field>
+      <FieldLabel>Email</FieldLabel>
       <InputGroup>
         <Mail aria-hidden="true" class="size-4 opacity-60" />
         <Input v-model="value" placeholder="you@example.com" />
@@ -22,8 +27,12 @@ const value = ref("hello@example.com");
           <X aria-hidden="true" />
         </InputClear>
       </InputGroup>
-    </label>
-    <Input size="sm" aria-label="Small input" placeholder="Small input" />
+      <FieldDescription>We only use it for sign-in.</FieldDescription>
+    </Field>
+    <Field>
+      <FieldLabel>Small input</FieldLabel>
+      <Input size="sm" placeholder="Small input" />
+    </Field>
     <p aria-live="polite" class="text-sm text-ui-ink/70">
       Value: {{ value || "empty" }}
     </p>

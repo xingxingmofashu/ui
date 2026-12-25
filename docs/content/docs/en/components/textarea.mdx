@@ -1,0 +1,76 @@
+---
+title: "Textarea"
+description: "Multi-line text fields with Liquid Glass surfaces, auto resize, and form integration."
+---
+
+<Example name="textarea/basic" />
+
+## Parts
+
+- `Textarea` — native `<textarea>` with a Liquid Glass surface.
+- `createInputController` — imperative value, focus, and clear actions re-exported from the textarea entry.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@xingxingmofashu/ui/react/field";
+import { Textarea } from "@xingxingmofashu/ui/react/textarea";
+
+<Field name="message">
+  <FieldLabel>Message</FieldLabel>
+  <Textarea placeholder="Type your message…" rows={4} />
+  <FieldDescription>We usually reply within a day.</FieldDescription>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@xingxingmofashu/ui/vue/field";
+import { Textarea } from "@xingxingmofashu/ui/vue/textarea";
+</script>
+
+<template>
+  <Field name="message">
+    <FieldLabel>Message</FieldLabel>
+    <Textarea placeholder="Type your message…" :rows="4" />
+    <FieldDescription>We usually reply within a day.</FieldDescription>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Auto resize
+
+Set `autoResize` to grow and shrink with the text. Bound the height with `min-h-*` / `max-h-*` utilities and add `resize-none` to hide the manual resize handle; past the maximum height the textarea scrolls.
+
+```tsx
+<Textarea autoResize className="max-h-48 resize-none" placeholder="Add notes" />
+```
+
+## Size
+
+| Size | Min height | Description |
+| --- | --- | --- |
+| `xs` | 64px | Compact notes. |
+| `sm` | 72px | Dense forms. |
+| `md` | 92px | Default textarea. |
+| `lg` | 104px | Emphasized content. |
+| `xl` | 116px | Large writing areas. |
+
+Native textarea props, `value` / `defaultValue` / `onValueChange`, `autoResize`, `submitShortcut`, `onSubmit`, and controllers are forwarded to the underlying UI SDK textarea.

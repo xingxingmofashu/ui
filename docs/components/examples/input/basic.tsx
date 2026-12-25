@@ -4,6 +4,11 @@ import { Mail, X } from "lucide-react";
 import { useState } from "react";
 
 import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@xingxingmofashu/ui/react/field";
+import {
   Input,
   InputClear,
   InputGroup,
@@ -13,9 +18,9 @@ export default function InputBasicDemo() {
   const [value, setValue] = useState("hello@example.com");
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3">
-      <label className="flex flex-col gap-1.5 text-sm text-ui-ink">
-        Email
+    <div className="flex w-full max-w-sm flex-col gap-4">
+      <Field>
+        <FieldLabel>Email</FieldLabel>
         <InputGroup>
           <Mail aria-hidden="true" className="size-4 opacity-60" />
           <Input
@@ -27,8 +32,12 @@ export default function InputBasicDemo() {
             <X aria-hidden="true" />
           </InputClear>
         </InputGroup>
-      </label>
-      <Input size="sm" aria-label="Small input" placeholder="Small input" />
+        <FieldDescription>We only use it for sign-in.</FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel>Small input</FieldLabel>
+        <Input size="sm" placeholder="Small input" />
+      </Field>
       <p aria-live="polite" className="text-sm text-ui-ink/70">
         Value: {value || "empty"}
       </p>

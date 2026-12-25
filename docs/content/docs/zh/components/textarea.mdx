@@ -1,0 +1,76 @@
+---
+title: "Textarea"
+description: "带 Liquid Glass 表面、自动伸缩与表单集成的多行文本框。"
+---
+
+<Example name="textarea/basic" />
+
+## 部件
+
+- `Textarea` — 原生 `<textarea>`，带有 Liquid Glass 表面。
+- `createInputController` — 从 textarea 入口重导出的命令式取值、聚焦与清空控制器。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@xingxingmofashu/ui/react/field";
+import { Textarea } from "@xingxingmofashu/ui/react/textarea";
+
+<Field name="message">
+  <FieldLabel>留言</FieldLabel>
+  <Textarea placeholder="请输入留言…" rows={4} />
+  <FieldDescription>我们通常会在一天内回复。</FieldDescription>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@xingxingmofashu/ui/vue/field";
+import { Textarea } from "@xingxingmofashu/ui/vue/textarea";
+</script>
+
+<template>
+  <Field name="message">
+    <FieldLabel>留言</FieldLabel>
+    <Textarea placeholder="请输入留言…" :rows="4" />
+    <FieldDescription>我们通常会在一天内回复。</FieldDescription>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 自动伸缩
+
+设置 `autoResize` 让文本框随内容增高或收缩。可使用 `min-h-*` / `max-h-*` 工具类限制高度，并添加 `resize-none` 隐藏手动缩放手柄；超过最大高度后在内部滚动。
+
+```tsx
+<Textarea autoResize className="max-h-48 resize-none" placeholder="Add notes" />
+```
+
+## 尺寸
+
+| 尺寸 | 最小高度 | 说明 |
+| --- | --- | --- |
+| `xs` | 64px | 紧凑备注。 |
+| `sm` | 72px | 密集表单。 |
+| `md` | 92px | 默认多行输入。 |
+| `lg` | 104px | 强调内容。 |
+| `xl` | 116px | 大文本区域。 |
+
+原生 textarea 属性、`value` / `defaultValue` / `onValueChange`、`autoResize`、`submitShortcut`、`onSubmit` 与控制器都会透传给底层 UI SDK textarea。

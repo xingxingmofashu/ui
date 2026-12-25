@@ -1,0 +1,111 @@
+---
+title: "Field"
+description: "Connect controls to labels, descriptions, validation errors, and field sets with Liquid Glass typography."
+---
+
+<Example name="field/basic" />
+
+## Parts
+
+- `Field` — root container that wires a control to its label, description, and errors.
+- `FieldLabel` — labels the control and marks required fields.
+- `FieldDescription` — helper text linked through `aria-describedby`.
+- `FieldError` — validation message; matches native validity keys or custom `invalid` state.
+- `FieldControl` — native control (defaults to `<input>`) wired to the field.
+- `FieldSet` / `FieldLegend` — native `<fieldset>` group and its legend.
+- `FieldGroup` — stacks related fields inside a field set.
+- `useFieldControl` — hook for wiring a custom control into the surrounding field.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@xingxingmofashu/ui/react/field";
+import { Input } from "@xingxingmofashu/ui/react/input";
+
+<Field name="email" invalid={emailTaken ? true : undefined}>
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required placeholder="you@example.com" />
+  <FieldDescription>Used only for sign-in.</FieldDescription>
+  <FieldError match="valueMissing">Enter your email address.</FieldError>
+  {emailTaken ? <FieldError match>That email is already in use.</FieldError> : null}
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@xingxingmofashu/ui/vue/field";
+import { Input } from "@xingxingmofashu/ui/vue/input";
+</script>
+
+<template>
+  <Field name="email" :invalid="emailTaken ? true : undefined">
+    <FieldLabel>Email</FieldLabel>
+    <Input type="email" required placeholder="you@example.com" />
+    <FieldDescription>Used only for sign-in.</FieldDescription>
+    <FieldError match="valueMissing">Enter your email address.</FieldError>
+    <FieldError v-if="emailTaken" match>That email is already in use.</FieldError>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Validation
+
+Set `invalid` on `Field` when validation is decided by your app. `true` shows errors immediately, `false` hides them, and leaving it out shows native validation after a submit attempt. `FieldError` accepts a native validity key such as `valueMissing` or `typeMismatch` through `match`; omit `match` to show it for any problem, or render it without children to display the browser message.
+
+## Field sets
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+<FieldSet>
+  <FieldLegend>Address</FieldLegend>
+  <FieldDescription>Used to deliver your order.</FieldDescription>
+  <FieldGroup>
+    <Field name="street">
+      <FieldLabel>Street address</FieldLabel>
+      <Input autoComplete="street-address" />
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<FieldSet>
+  <FieldLegend>Address</FieldLegend>
+  <FieldDescription>Used to deliver your order.</FieldDescription>
+  <FieldGroup>
+    <Field name="street">
+      <FieldLabel>Street address</FieldLabel>
+      <Input auto-complete="street-address" />
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+</Tab>
+</Tabs>
+
+Disabling a `Field` or `FieldSet` marks its parts with `data-disabled`, dims the label and description, and disables the control. Native attributes, `value` / `defaultValue` / `onValueChange`, controllers, `render` props, and Vue state/render slots are forwarded to the UI SDK parts.

@@ -34,6 +34,25 @@ export {
   type DialogViewportProps,
 } from "./components/dialog";
 export {
+  Field,
+  FieldControl,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  useFieldControl,
+  type FieldControlProps,
+  type FieldDescriptionProps,
+  type FieldErrorProps,
+  type FieldGroupProps,
+  type FieldLabelProps,
+  type FieldLegendProps,
+  type FieldProps,
+  type FieldSetProps,
+} from "./components/field";
+export {
   Input,
   InputClear,
   InputGroup,
@@ -41,4 +60,12 @@ export {
   type InputClearProps,
   type InputGroupProps,
   type InputProps,
+  type InputSize,
+  type InputUI,
 } from "./components/input";
+export {
+  Textarea,
+  type TextareaProps,
+  type TextareaSize,
+  type TextareaUI,
+} from "./components/textarea";

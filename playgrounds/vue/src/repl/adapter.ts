@@ -27,6 +27,7 @@ const vuePlayground: ReplAdapter = {
     "vue",
     "@xingxingmofashu/ui/vue",
     "@xingxingmofashu/ui",
+    "@lucide/vue",
   ],
   resolveOutput: resolveVueOutput,
 };

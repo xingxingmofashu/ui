@@ -40,9 +40,16 @@ describe("v2 Input", () => {
     );
 
     const input = screen.getByRole("textbox", { name: "Email" });
+    const root = input.parentElement!;
+    expect(root).toHaveClass("relative", "block", "w-full");
+    expect(root.className).toContain("--ui-input-height:36px");
+    const glass = root.querySelector('[data-ui-slot="glass"]');
+    expect(glass).toHaveClass("ui-glass", "ui-glass-highlight");
+    expect(glass?.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
+      "ui-glass-rim",
+    );
     expect(input).toHaveAttribute("data-slot", "input");
-    expect(input).toHaveClass("ui-glass", "consumer-class");
-    expect(input.className).toContain("--ui-input-height:36px");
+    expect(input).toHaveClass("consumer-class");
     expect(input).toHaveAttribute("placeholder", "you@example.com");
   });
 
@@ -61,7 +68,7 @@ describe("v2 Input", () => {
     expect(input).toHaveValue("Ada");
     expect(input).toBeDisabled();
     expect(input).toHaveAttribute("data-disabled");
-    expect(input.className).toContain("--ui-input-height:32px");
+    expect(input.parentElement?.className).toContain("--ui-input-height:32px");
     expect(input).toHaveStyle({ color: "rgb(255, 0, 0)" });
   });
 
@@ -71,8 +78,13 @@ describe("v2 Input", () => {
 
     const group = screen.getByTestId("group");
     expect(group).toHaveAttribute("data-slot", "input-group");
-    expect(group).toHaveClass("ui-glass", "group-class");
+    expect(group).toHaveClass("group-class");
     expect(group.className).toContain("--ui-input-height:40px");
+    const glass = group.querySelector(':scope > [data-ui-slot="glass"]');
+    expect(glass).toHaveClass("ui-glass", "ui-glass-highlight");
+    expect(glass?.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
+      "ui-glass-rim",
+    );
 
     const input = screen.getByRole("textbox", { name: "Website" });
     expect(input).toHaveValue("hello");
@@ -81,11 +93,25 @@ describe("v2 Input", () => {
     await waitFor(() => expect(input).toHaveValue(""));
   });
 
-  it("forwards refs and supports controllers", () => {
+  it("forwards refs, decoration overrides, and supports controllers", () => {
     const ref = createRef<HTMLInputElement>();
-    render(<Input ref={ref} aria-label="Email" />);
+    render(
+      <Input
+        ref={ref}
+        aria-label="Email"
+        ui={{ glass: "custom-glass", overlay: "custom-overlay" }}
+      />,
+    );
 
-    expect(ref.current).toBe(screen.getByRole("textbox", { name: "Email" }));
+    const input = screen.getByRole("textbox", { name: "Email" });
+    const root = input.parentElement!;
+    expect(ref.current).toBe(input);
+    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "custom-glass",
+    );
+    expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
+      "custom-overlay",
+    );
     expect(typeof createInputController).toBe("function");
   });
 });

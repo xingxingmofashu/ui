@@ -1,0 +1,111 @@
+---
+title: "Field"
+description: "把控件与标签、说明、校验错误和字段组连接起来，并应用 Liquid Glass 排版。"
+---
+
+<Example name="field/basic" />
+
+## 部件
+
+- `Field` — 根容器，把控件与标签、说明和错误信息连接起来。
+- `FieldLabel` — 为控件提供标签，并为必填字段显示标记。
+- `FieldDescription` — 通过 `aria-describedby` 关联的帮助文字。
+- `FieldError` — 校验错误信息，可按原生校验键或自定义 `invalid` 状态显示。
+- `FieldControl` — 接入字段的原生控件，默认渲染 `<input>`。
+- `FieldSet` / `FieldLegend` — 原生 `<fieldset>` 分组与标题。
+- `FieldGroup` — 在字段组中纵向排列多个字段。
+- `useFieldControl` — 将自定义控件接入外层字段的 hook。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@xingxingmofashu/ui/react/field";
+import { Input } from "@xingxingmofashu/ui/react/input";
+
+<Field name="email" invalid={emailTaken ? true : undefined}>
+  <FieldLabel>邮箱</FieldLabel>
+  <Input type="email" required placeholder="you@example.com" />
+  <FieldDescription>仅用于登录。</FieldDescription>
+  <FieldError match="valueMissing">请输入邮箱地址。</FieldError>
+  {emailTaken ? <FieldError match>该邮箱已被使用。</FieldError> : null}
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@xingxingmofashu/ui/vue/field";
+import { Input } from "@xingxingmofashu/ui/vue/input";
+</script>
+
+<template>
+  <Field name="email" :invalid="emailTaken ? true : undefined">
+    <FieldLabel>邮箱</FieldLabel>
+    <Input type="email" required placeholder="you@example.com" />
+    <FieldDescription>仅用于登录。</FieldDescription>
+    <FieldError match="valueMissing">请输入邮箱地址。</FieldError>
+    <FieldError v-if="emailTaken" match>该邮箱已被使用。</FieldError>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 校验
+
+当错误由应用逻辑决定时，在 `Field` 上设置 `invalid`：`true` 立即显示错误，`false` 隐藏错误，不传则在表单提交后显示原生校验错误。`FieldError` 可通过 `match` 接收 `valueMissing`、`typeMismatch` 等原生校验键；省略 `match` 表示任意问题都显示，不传子内容则显示浏览器提示。
+
+## 字段组
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+<FieldSet>
+  <FieldLegend>收货地址</FieldLegend>
+  <FieldDescription>用于配送订单。</FieldDescription>
+  <FieldGroup>
+    <Field name="street">
+      <FieldLabel>街道地址</FieldLabel>
+      <Input autoComplete="street-address" />
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<FieldSet>
+  <FieldLegend>收货地址</FieldLegend>
+  <FieldDescription>用于配送订单。</FieldDescription>
+  <FieldGroup>
+    <Field name="street">
+      <FieldLabel>街道地址</FieldLabel>
+      <Input auto-complete="street-address" />
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+</Tab>
+</Tabs>
+
+禁用 `Field` 或 `FieldSet` 会为部件标记 `data-disabled`，降低标签与说明的透明度，并禁用控件。原生属性、`value` / `defaultValue` / `onValueChange`、控制器、`render` props 以及 Vue 的状态/渲染插槽都会透传给底层 UI SDK 部件。

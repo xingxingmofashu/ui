@@ -7,6 +7,7 @@
     "dev": "vite --port 3003"
   },
   "dependencies": {
+    "@lucide/vue": "catalog:",
     "@ui-sdk/core": "catalog:",
     "@ui-sdk/vue": "catalog:",
     "@xingxingmofashu/playground-repl": "workspace:*",
