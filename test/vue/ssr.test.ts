@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@xingxingmofashu/ui/vue/accordion";
 import { Button } from "@xingxingmofashu/ui/vue/button";
+import { Input } from "@xingxingmofashu/ui/vue/input";
 
 describe("v2 Vue SSR", () => {
   it("renders Button decoration and state attributes on the server", async () => {
@@ -60,5 +61,20 @@ describe("v2 Vue SSR", () => {
     expect(html).toContain('data-ui-slot="glass"');
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain("Arrives in five days.");
+  });
+
+  it("renders Input with its glass class on the server", async () => {
+    const app = createSSRApp({
+      render: () =>
+        h(Input, {
+          "aria-label": "Email",
+          defaultValue: "hello@example.com",
+        }),
+    });
+    const html = await renderToString(app);
+
+    expect(html).toContain('data-slot="input"');
+    expect(html).toContain("ui-glass");
+    expect(html).toContain("hello@example.com");
   });
 });

@@ -299,8 +299,9 @@ const pagePriority: Record<string, number> = {
   "get-started/introduction": 0,
   "get-started/installation": 1,
   "components/button": 2,
-  "components/dialog": 3,
-  "components/accordion": 4,
+  "components/input": 3,
+  "components/dialog": 4,
+  "components/accordion": 5,
 };
 
 function pageRank(page: DocPage) {

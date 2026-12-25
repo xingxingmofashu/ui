@@ -1,4 +1,4 @@
 {
   "title": "Components",
-  "pages": ["button", "dialog", "accordion"]
+  "pages": ["button", "input", "dialog", "accordion"]
 }

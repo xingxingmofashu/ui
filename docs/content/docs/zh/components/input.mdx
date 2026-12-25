@@ -1,0 +1,67 @@
+---
+title: "Input"
+description: "带 Liquid Glass 表面、输入组与清除操作的文本输入框部件。"
+---
+
+<Example name="input/basic" />
+
+## 部件
+
+- `Input` — 原生文本输入框，直接在元素上应用玻璃表面。
+- `InputGroup` — 输入框的玻璃容器，可放置 `Input`、前后缀内容与 `InputClear`。
+- `InputClear` — 清空按钮，清空组内输入并恢复焦点。
+
+需要命令式取值、聚焦或清空时，可使用 `createInputController`。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Mail, X } from "lucide-react";
+import { Input, InputClear, InputGroup } from "@xingxingmofashu/ui/react/input";
+
+<InputGroup>
+  <Mail aria-hidden="true" />
+  <Input aria-label="邮箱" defaultValue="hello@example.com" />
+  <InputClear aria-label="清空邮箱">
+    <X aria-hidden="true" />
+  </InputClear>
+</InputGroup>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Mail, X } from "@lucide/vue";
+import { Input, InputClear, InputGroup } from "@xingxingmofashu/ui/vue/input";
+</script>
+
+<template>
+  <InputGroup>
+    <Mail aria-hidden="true" />
+    <Input aria-label="邮箱" default-value="hello@example.com" />
+    <InputClear aria-label="清空邮箱">
+      <X aria-hidden="true" />
+    </InputClear>
+  </InputGroup>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 尺寸
+
+| 尺寸 | 高度 | 说明 |
+| --- | --- | --- |
+| `xs` | 28px | 紧凑的行内输入。 |
+| `sm` | 32px | 密集工具栏与筛选。 |
+| `md` | 36px | 默认表单输入。 |
+| `lg` | 40px | 强调的表单输入。 |
+| `xl` | 44px | 大尺寸输入。 |
+
+单独使用 `Input` 时传入 `size`；组合输入组时传给 `InputGroup`。原生输入属性以及 `value` / `defaultValue` / `onValueChange` 会透传给底层 UI SDK Input。

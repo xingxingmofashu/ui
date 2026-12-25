@@ -26,7 +26,7 @@ export default defineConfig({
         replacement: packagePath("../../packages/vue/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|dialog)$/,
+        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|dialog|input)$/,
         replacement: packagePath("../../packages/vue/src/index.ts"),
       },
       {
@@ -44,6 +44,10 @@ export default defineConfig({
       {
         find: /^@xingxingmofashu\/ui\/theme\/dialog$/,
         replacement: packagePath("../../packages/core/src/theme/dialog.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/input$/,
+        replacement: packagePath("../../packages/core/src/theme/input.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui\/utils\/tv$/,

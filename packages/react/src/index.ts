@@ -33,3 +33,12 @@ export {
   type DialogTriggerProps,
   type DialogViewportProps,
 } from "./components/dialog";
+export {
+  Input,
+  InputClear,
+  InputGroup,
+  createInputController,
+  type InputClearProps,
+  type InputGroupProps,
+  type InputProps,
+} from "./components/input";

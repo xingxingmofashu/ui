@@ -26,6 +26,10 @@ export default defineConfig({
         replacement: packagePath("./packages/core/src/theme/dialog.ts"),
       },
       {
+        find: /^@xingxingmofashu\/ui\/theme\/input$/,
+        replacement: packagePath("./packages/core/src/theme/input.ts"),
+      },
+      {
         find: /^@xingxingmofashu\/ui\/utils\/tv$/,
         replacement: packagePath("./packages/core/src/utils/tv.ts"),
       },
@@ -34,7 +38,7 @@ export default defineConfig({
         replacement: packagePath("./packages/react/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|dialog)$/,
+        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|dialog|input)$/,
         replacement: packagePath("./packages/react/src/index.ts"),
       },
       {
@@ -42,7 +46,7 @@ export default defineConfig({
         replacement: packagePath("./packages/vue/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|dialog)$/,
+        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|dialog|input)$/,
         replacement: packagePath("./packages/vue/src/index.ts"),
       },
     ],

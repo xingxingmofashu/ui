@@ -1,0 +1,67 @@
+---
+title: "Input"
+description: "Text input parts with Liquid Glass surfaces, input groups, and clear actions."
+---
+
+<Example name="input/basic" />
+
+## Parts
+
+- `Input` — native text input with the glass surface applied directly.
+- `InputGroup` — glass container for `Input`, prefix/suffix content, and `InputClear`.
+- `InputClear` — clear button that empties the grouped input and returns focus.
+
+Use `createInputController` for imperative value, focus, and clear actions.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Mail, X } from "lucide-react";
+import { Input, InputClear, InputGroup } from "@xingxingmofashu/ui/react/input";
+
+<InputGroup>
+  <Mail aria-hidden="true" />
+  <Input aria-label="Email" defaultValue="hello@example.com" />
+  <InputClear aria-label="Clear email">
+    <X aria-hidden="true" />
+  </InputClear>
+</InputGroup>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Mail, X } from "@lucide/vue";
+import { Input, InputClear, InputGroup } from "@xingxingmofashu/ui/vue/input";
+</script>
+
+<template>
+  <InputGroup>
+    <Mail aria-hidden="true" />
+    <Input aria-label="Email" default-value="hello@example.com" />
+    <InputClear aria-label="Clear email">
+      <X aria-hidden="true" />
+    </InputClear>
+  </InputGroup>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Size
+
+| Size | Height | Description |
+| --- | --- | --- |
+| `xs` | 28px | Compact inline fields. |
+| `sm` | 32px | Dense toolbars and filters. |
+| `md` | 36px | Default form fields. |
+| `lg` | 40px | Emphasized form fields. |
+| `xl` | 44px | Large hero inputs. |
+
+Pass `size` to `Input` when used alone, or to `InputGroup` when composing grouped controls. Native input props and `value` / `defaultValue` / `onValueChange` are forwarded to the underlying UI SDK input.

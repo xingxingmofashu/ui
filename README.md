@@ -7,7 +7,7 @@ v2 is an active rewrite. The package currently ships:
 - `@xingxingmofashu/ui` — framework-agnostic theme recipes and shared CSS
 - `@xingxingmofashu/ui/react` — React 19 parts built on `@ui-sdk/react`
 - `@xingxingmofashu/ui/vue` — Vue 3.5 parts built on `@ui-sdk/vue`
-- Button, Dialog, and Accordion parts in both frameworks
+- Button, Input, Dialog, and Accordion parts in both frameworks
 
 ## Install
 

@@ -19,3 +19,9 @@ export {
   DialogViewport,
   createDialogController,
 } from "./components/dialog";
+export {
+  Input,
+  InputClear,
+  InputGroup,
+  createInputController,
+} from "./components/input";

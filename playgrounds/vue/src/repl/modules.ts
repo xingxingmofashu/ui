@@ -18,6 +18,7 @@ const vueModules = {
   "@xingxingmofashu/ui/vue/accordion": uiVueModule,
   "@xingxingmofashu/ui/vue/button": uiVueModule,
   "@xingxingmofashu/ui/vue/dialog": uiVueModule,
+  "@xingxingmofashu/ui/vue/input": uiVueModule,
 };
 
 const vueGlobals = { Vue };

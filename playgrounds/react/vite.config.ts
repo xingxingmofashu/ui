@@ -30,7 +30,7 @@ export default defineConfig({
         replacement: packagePath("../../packages/react/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|dialog)$/,
+        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|dialog|input)$/,
         replacement: packagePath("../../packages/react/src/index.ts"),
       },
       {
@@ -48,6 +48,10 @@ export default defineConfig({
       {
         find: /^@xingxingmofashu\/ui\/theme\/dialog$/,
         replacement: packagePath("../../packages/core/src/theme/dialog.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/input$/,
+        replacement: packagePath("../../packages/core/src/theme/input.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui\/utils\/tv$/,

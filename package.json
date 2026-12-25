@@ -63,6 +63,11 @@
       "import": "./dist/react/dialog.mjs",
       "default": "./dist/react/dialog.mjs"
     },
+    "./react/input": {
+      "types": "./dist/react/input.d.ts",
+      "import": "./dist/react/input.mjs",
+      "default": "./dist/react/input.mjs"
+    },
     "./vue": {
       "types": "./dist/vue/index.d.ts",
       "import": "./dist/vue/index.mjs",
@@ -82,6 +87,11 @@
       "types": "./dist/vue/dialog.d.ts",
       "import": "./dist/vue/dialog.mjs",
       "default": "./dist/vue/dialog.mjs"
+    },
+    "./vue/input": {
+      "types": "./dist/vue/input.d.ts",
+      "import": "./dist/vue/input.mjs",
+      "default": "./dist/vue/input.mjs"
     },
     "./package.json": "./package.json"
   },
