@@ -13,6 +13,10 @@ const config = {
     unoptimized: true,
   },
   reactStrictMode: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   transpilePackages: ["@xingxingmofashu/ui"],
   turbopack: {
     rules: {
