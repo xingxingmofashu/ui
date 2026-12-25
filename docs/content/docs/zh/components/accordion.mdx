@@ -1,0 +1,24 @@
+---
+title: "Accordion"
+description: "可组合的手风琴部件，带 Liquid Glass 样式与展开动画。"
+---
+
+<Example name="accordion/basic" />
+
+## 部件
+
+- `Accordion` — 根容器。
+- `AccordionItem` — 单个可折叠区块。
+- `AccordionHeader` — 触发器标题容器。
+- `AccordionTrigger` — 切换面板的按钮。
+- `AccordionPanel` — 可折叠内容面板。
+
+## 属性
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 控制触发器高度、指示器尺寸与面板排版。 |
+| `indicator` | `ReactNode \| false` | 加号图标 | `AccordionTrigger` 上替换默认图标；设为 `false` 可隐藏。 |
+| `ui` | `{ indicator?: ClassValue; indicatorIcon?: ClassValue }` | — | 触发器指示器装饰的 Tailwind 覆盖类。 |
+
+`Accordion` 支持 UI SDK 的 `defaultValue` 等属性；受控场景可使用导出的 `createAccordionController`。

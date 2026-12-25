@@ -1,0 +1,46 @@
+---
+title: "Button"
+description: "Liquid Glass button for primary and secondary actions."
+---
+
+<Example name="button/basic" />
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Button } from "@xingxingmofashu/ui/react/button";
+
+export function Example() {
+  return <Button onClick={() => console.log("clicked")}>Continue</Button>;
+}
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button } from "@xingxingmofashu/ui/vue/button";
+</script>
+
+<template>
+  <Button @click="console.log('clicked')">Continue</Button>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Button size and typography scale. |
+| `leadingIcon` | `ReactNode` | — | React: decorative icon before the label. Vue uses the `leading` slot. |
+| `trailingIcon` | `ReactNode` | — | React: decorative icon after the label. Vue uses the `trailing` slot. |
+| `ui` | `{ glass?: ClassValue; overlay?: ClassValue }` | — | Tailwind overrides for internal decoration slots. |
+
+Behavior props (`disabled`, `type`, `onClick`, etc.) are forwarded to the underlying UI SDK button part.

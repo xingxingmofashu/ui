@@ -20,6 +20,10 @@ const config = {
         condition: { query: "?raw" },
         type: "text",
       },
+      "*.vue": {
+        condition: { query: "?raw" },
+        type: "text",
+      },
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",

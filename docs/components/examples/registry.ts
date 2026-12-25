@@ -8,8 +8,13 @@ const sourceLoaders = import.meta.glob<{ default: string }>("./*/*.tsx", {
   query: "?raw",
 });
 
+const vueSourceLoaders = import.meta.glob<{ default: string }>("./*/*.vue", {
+  query: "?raw",
+});
+
 const demoCache = new Map<string, Promise<ComponentType>>();
 const sourceCache = new Map<string, Promise<string>>();
+const vueSourceCache = new Map<string, Promise<string>>();
 
 function toPath(name: string) {
   return `./${name}.tsx`;
@@ -75,5 +80,28 @@ function loadExampleSource(name: ExampleName) {
   });
 }
 
-export { loadExampleDemo, loadExampleSource };
+/** Loads one Vue example's raw SFC source on demand. */
+function loadVueExampleSource(name: ExampleName) {
+  return cached(vueSourceCache, name, async () => {
+    const loader = vueSourceLoaders[`./${name}.vue`];
+
+    if (!loader) {
+      throw new Error(
+        `Unknown Vue example "${name}". Expected docs/components/examples/${name}.vue.`,
+      );
+    }
+
+    const source = (await loader()).default;
+
+    if (typeof source !== "string") {
+      throw new Error(
+        `Missing raw Vue source for example "${name}.vue".`,
+      );
+    }
+
+    return source;
+  });
+}
+
+export { loadExampleDemo, loadExampleSource, loadVueExampleSource };
 export type { ExampleName };

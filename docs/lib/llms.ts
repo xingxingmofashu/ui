@@ -298,11 +298,15 @@ function stripMdx(body: string) {
 const pagePriority: Record<string, number> = {
   "get-started/introduction": 0,
   "get-started/installation": 1,
+  "components/button": 2,
+  "components/dialog": 3,
+  "components/accordion": 4,
 };
 
 function pageRank(page: DocPage) {
   const [group] = page.slug.split("/");
-  const groupOrder = group === "get-started" ? 0 : group === "guides" ? 1 : 2;
+  const groupOrder =
+    group === "get-started" ? 0 : group === "components" ? 1 : group === "guides" ? 2 : 3;
   const priority = pagePriority[page.slug];
 
   if (priority !== undefined) {

@@ -1,0 +1,43 @@
+---
+title: "Dialog"
+description: "Accessible modal dialog with Liquid Glass surfaces and composable parts."
+---
+
+<Example name="dialog/basic" />
+
+## Parts
+
+- `Dialog` — root component that manages open state and focus behavior.
+- `DialogTrigger` — button that opens the dialog.
+- `DialogBackdrop` — backdrop layer behind the dialog.
+- `DialogContent` — modal surface.
+- `DialogTitle` / `DialogDescription` — accessible title and description.
+- `DialogClose` — button that closes the dialog.
+- `DialogViewport` / `DialogShortcut` — optional layout and shortcut helpers.
+
+## Custom trigger
+
+React uses `render`, while Vue uses the `render` slot:
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+<DialogTrigger render={<Button size="sm" />}>Open settings</DialogTrigger>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<DialogTrigger>
+  <template #render="{ props }">
+    <Button v-bind="props" size="sm">Open settings</Button>
+  </template>
+</DialogTrigger>
+```
+
+</Tab>
+</Tabs>
+
+`createDialogController` is exported for controlled dialog flows.

@@ -1,0 +1,46 @@
+---
+title: "Button"
+description: "用于主要与次要操作的 Liquid Glass 按钮。"
+---
+
+<Example name="button/basic" />
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Button } from "@xingxingmofashu/ui/react/button";
+
+export function Example() {
+  return <Button onClick={() => console.log("clicked")}>继续</Button>;
+}
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button } from "@xingxingmofashu/ui/vue/button";
+</script>
+
+<template>
+  <Button @click="console.log('clicked')">继续</Button>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 属性
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 按钮尺寸与字体大小。 |
+| `leadingIcon` | `ReactNode` | — | React：标签前的装饰图标；Vue 使用 `leading` 插槽。 |
+| `trailingIcon` | `ReactNode` | — | React：标签后的装饰图标；Vue 使用 `trailing` 插槽。 |
+| `ui` | `{ glass?: ClassValue; overlay?: ClassValue }` | — | 内部装饰槽的 Tailwind 覆盖类。 |
+
+行为属性（`disabled`、`type`、`onClick` 等）会透传给底层 UI SDK Button 部件。

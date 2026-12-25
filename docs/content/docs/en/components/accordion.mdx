@@ -1,0 +1,24 @@
+---
+title: "Accordion"
+description: "Composable accordion parts with Liquid Glass styling and animated panels."
+---
+
+<Example name="accordion/basic" />
+
+## Parts
+
+- `Accordion` — root container.
+- `AccordionItem` — one collapsible section.
+- `AccordionHeader` — heading wrapper for a trigger.
+- `AccordionTrigger` — button that toggles the panel.
+- `AccordionPanel` — collapsible content panel.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Controls trigger height, indicator size, and panel typography. |
+| `indicator` | `ReactNode \| false` | plus icon | Replaces the default trigger icon on `AccordionTrigger`; `false` hides it. |
+| `ui` | `{ indicator?: ClassValue; indicatorIcon?: ClassValue }` | — | Tailwind overrides for trigger indicator decoration. |
+
+`Accordion` accepts UI SDK accordion props such as `defaultValue`, and `createAccordionController` is exported for controlled usage.

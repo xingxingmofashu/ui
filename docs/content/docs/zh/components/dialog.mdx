@@ -1,0 +1,43 @@
+---
+title: "Dialog"
+description: "支持无障碍访问的模态对话框，由 Liquid Glass 部件组合而成。"
+---
+
+<Example name="dialog/basic" />
+
+## 部件
+
+- `Dialog` — 根组件，管理打开状态与焦点行为。
+- `DialogTrigger` — 打开对话框的按钮。
+- `DialogBackdrop` — 对话框背后的遮罩层。
+- `DialogContent` — 对话框表面。
+- `DialogTitle` / `DialogDescription` — 无障碍标题与描述。
+- `DialogClose` — 关闭对话框的按钮。
+- `DialogViewport` / `DialogShortcut` — 可选的布局与快捷键辅助部件。
+
+## 自定义触发器
+
+React 使用 `render`，Vue 使用 `render` 插槽：
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+<DialogTrigger render={<Button size="sm" />}>打开设置</DialogTrigger>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<DialogTrigger>
+  <template #render="{ props }">
+    <Button v-bind="props" size="sm">打开设置</Button>
+  </template>
+</DialogTrigger>
+```
+
+</Tab>
+</Tabs>
+
+需要受控状态时可使用导出的 `createDialogController`。

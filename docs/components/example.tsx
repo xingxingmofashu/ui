@@ -15,6 +15,7 @@ import { DemoStage } from "@/components/demo-stage";
 import {
   loadExampleDemo,
   loadExampleSource,
+  loadVueExampleSource,
   type ExampleName,
 } from "@/components/examples/registry";
 
@@ -50,8 +51,12 @@ export function Example({
   const { locale } = useI18n();
   const isZh = locale === "zh";
   const [open, setOpen] = useState(false);
+  const [codeTab, setCodeTab] = useState<"react" | "vue">("react");
   const [demoState, setDemoState] = useState<DemoState | null>(null);
   const [sourceState, setSourceState] = useState<SourceState | null>(null);
+  const [vueSourceState, setVueSourceState] = useState<SourceState | null>(
+    null,
+  );
   const codeId = useId();
 
   useEffect(() => {
@@ -95,6 +100,19 @@ export function Example({
       },
     );
 
+    loadVueExampleSource(name).then(
+      (source) => {
+        if (active) {
+          setVueSourceState({ name, source });
+        }
+      },
+      (error: unknown) => {
+        if (active) {
+          setVueSourceState({ name, error: errorMessage(error) });
+        }
+      },
+    );
+
     return () => {
       active = false;
     };
@@ -105,6 +123,13 @@ export function Example({
   const source = sourceState?.name === name ? sourceState.source : undefined;
   const sourceError =
     sourceState?.name === name ? sourceState.error : undefined;
+  const vueSource =
+    vueSourceState?.name === name ? vueSourceState.source : undefined;
+  const vueSourceError =
+    vueSourceState?.name === name ? vueSourceState.error : undefined;
+  const activeSource = codeTab === "react" ? source : vueSource;
+  const activeSourceError =
+    codeTab === "react" ? sourceError : vueSourceError;
   const loadingLabel = isZh ? "正在加载示例…" : "Loading example…";
   const codeLoadingLabel = isZh ? "正在加载代码…" : "Loading code…";
   const codeErrorLabel = isZh ? "无法加载代码。" : "Unable to load code.";
@@ -136,21 +161,43 @@ export function Example({
             </button>
             <div id={codeId} hidden={!open}>
               {open ? (
-                <Suspense
-                  fallback={
-                    <p className="px-4 py-3 text-xs text-fd-muted-foreground">
-                      {codeLoadingLabel}
-                    </p>
-                  }
-                >
-                  {source !== undefined ? (
-                    <DynamicCodeBlock lang="tsx" code={source} />
-                  ) : (
-                    <p className="px-4 py-3 text-xs text-fd-muted-foreground">
-                      {sourceError ? codeErrorLabel : codeLoadingLabel}
-                    </p>
-                  )}
-                </Suspense>
+                <div>
+                  <div className="flex gap-1 border-b border-fd-border px-4 py-2">
+                    {(["react", "vue"] as const).map((tab) => (
+                      <button
+                        key={tab}
+                        type="button"
+                        aria-pressed={codeTab === tab}
+                        onClick={() => setCodeTab(tab)}
+                        className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
+                          codeTab === tab
+                            ? "bg-fd-muted text-fd-foreground"
+                            : "text-fd-muted-foreground hover:text-fd-foreground"
+                        }`}
+                      >
+                        {tab === "react" ? "React" : "Vue"}
+                      </button>
+                    ))}
+                  </div>
+                  <Suspense
+                    fallback={
+                      <p className="px-4 py-3 text-xs text-fd-muted-foreground">
+                        {codeLoadingLabel}
+                      </p>
+                    }
+                  >
+                    {activeSource !== undefined ? (
+                      <DynamicCodeBlock
+                        lang={codeTab === "vue" ? "vue" : "tsx"}
+                        code={activeSource}
+                      />
+                    ) : (
+                      <p className="px-4 py-3 text-xs text-fd-muted-foreground">
+                        {activeSourceError ? codeErrorLabel : codeLoadingLabel}
+                      </p>
+                    )}
+                  </Suspense>
+                </div>
               ) : null}
             </div>
           </div>
