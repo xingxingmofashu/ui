@@ -32,6 +32,9 @@ dist/
 # opencode project config (local only)
 .opencode/
 
+# local scratch files
+/temp/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
