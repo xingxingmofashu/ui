@@ -16,7 +16,7 @@ From the repository root:
 - Chinese: `content/docs/zh/get-started/*.mdx`
 - Navigation: per-locale `meta.json`.
 
-The v2 docs currently cover installation and the parts-based API for Button, Dialog, and Accordion. More component pages will be added as components migrate from `main`.
+The v2 docs cover installation and the parts-based API for Button, Input, Textarea, Field, Dialog, and Accordion. More component pages will be added as components migrate from `main`.
 
 ## Examples
 
@@ -26,3 +26,17 @@ The v2 docs currently cover installation and the parts-based API for Button, Dia
 - Keep demos standalone: React demos import from `@xingxingmofashu/ui/react/*`, Vue demos from `@xingxingmofashu/ui/vue/*`, plus their framework runtime.
 
 The site is served at `https://ui.xingxingmofashu.com/` through the Cloudflare Worker `ui`.
+
+Workers Builds builds the docs and both playgrounds into `docs/out`:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm docs:build
+VITE_BASE_PATH=/playground/ pnpm --filter @xingxingmofashu/playground-react exec vite build
+VITE_BASE_PATH=/playground/vue/ pnpm --filter @xingxingmofashu/playground-vue exec vite build
+mkdir -p docs/out/playground/vue
+cp -R playgrounds/react/dist/. docs/out/playground/
+cp -R playgrounds/vue/dist/. docs/out/playground/vue/
+```
+
+Preview branches deploy with `npx cf previews deploy ./docs/out`.
