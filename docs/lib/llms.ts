@@ -302,8 +302,11 @@ const pagePriority: Record<string, number> = {
   "components/input": 3,
   "components/textarea": 4,
   "components/field": 5,
-  "components/dialog": 6,
-  "components/accordion": 7,
+  "components/checkbox": 6,
+  "components/switch": 7,
+  "components/radio": 8,
+  "components/dialog": 9,
+  "components/accordion": 10,
 };
 
 function pageRank(page: DocPage) {

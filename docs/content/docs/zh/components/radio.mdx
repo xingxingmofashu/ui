@@ -1,0 +1,93 @@
+---
+title: "Radio"
+description: "带 Liquid Glass 圆形表面与键盘导航的单选框组、单选框与指示器部件。"
+---
+
+<Example name="radio/basic" />
+
+## 部件
+
+- `RadioGroup` — 管理单个选中值、统一 Tab 焦点并支持方向键切换。
+- `Radio` — 带 Liquid Glass 圆形表面的单选框按钮，并包含用于表单的原生隐藏单选框。
+- `RadioIndicator` — 选中时显示的墨色圆点，可使用 `data-checked` / `data-unchecked` 自定义或动画。
+- `createRadioGroupController` — 单选框组的命令式取值与聚焦控制器。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Field, FieldLabel } from "@xingxingmofashu/ui/react/field";
+import { Radio, RadioGroup, RadioIndicator } from "@xingxingmofashu/ui/react/radio";
+
+<Field>
+  <FieldLabel>配送速度</FieldLabel>
+  <RadioGroup defaultValue="standard" name="shipping">
+    <label className="flex items-center gap-3 text-sm text-ui-ink">
+      <Radio value="standard">
+        <RadioIndicator />
+      </Radio>
+      标准配送
+    </label>
+    <label className="flex items-center gap-3 text-sm text-ui-ink">
+      <Radio value="express">
+        <RadioIndicator />
+      </Radio>
+      加急配送
+    </label>
+  </RadioGroup>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Field, FieldLabel } from "@xingxingmofashu/ui/vue/field";
+import { Radio, RadioGroup, RadioIndicator } from "@xingxingmofashu/ui/vue/radio";
+</script>
+
+<template>
+  <Field>
+    <FieldLabel>配送速度</FieldLabel>
+    <RadioGroup default-value="standard" name="shipping">
+      <label class="flex items-center gap-3 text-sm text-ui-ink">
+        <Radio value="standard">
+          <RadioIndicator />
+        </Radio>
+        标准配送
+      </label>
+      <label class="flex items-center gap-3 text-sm text-ui-ink">
+        <Radio value="express">
+          <RadioIndicator />
+        </Radio>
+        加急配送
+      </label>
+    </RadioGroup>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 状态
+
+- `value` / `defaultValue` / `onValueChange`（Vue 使用 `v-model:value`）控制选中值；`null` 表示未选中任何项。
+- `disabled` 会让单选框跳过焦点与方向键导航；`readOnly` 保留焦点与表单提交，但禁止更改。
+- `required` 配合 `FieldError` 启用表单校验；`loop={false}` 会在首尾停止方向键循环。
+- 向 `RadioIndicator` 传入 `keepMounted`，可在未选中时保留圆点以做悬停预览或退出动画。
+
+## 尺寸
+
+| 尺寸 | 圆形大小 | 说明 |
+| --- | --- | --- |
+| `xs` | 16px | 紧凑筛选与密集列表。 |
+| `sm` | 18px | 密集表单与工具栏。 |
+| `md` | 20px | 默认单选框尺寸。 |
+| `lg` | 24px | 强调选项。 |
+| `xl` | 28px | 大尺寸触控目标。 |
+
+原生表单属性、控制器、`render` 属性以及 Vue 状态/渲染插槽都会透传给底层 UI SDK 单选框部件。

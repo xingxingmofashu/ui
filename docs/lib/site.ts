@@ -8,9 +8,9 @@ const pathPrefix =
 export const siteUrl = `${siteOrigin}${pathPrefix}`;
 export const siteName = "@xingxingmofashu/ui";
 export const siteDescription =
-  "React components with a CSS-only Liquid Glass visual style, built with Tailwind CSS 4 and Tailwind Variants.";
+  "Liquid Glass components for React and Vue built on UI SDK behaviors, with Tailwind CSS 4 and Tailwind Variants.";
 export const siteDescriptionZh =
-  "@xingxingmofashu/ui 是一套采用纯 CSS Liquid Glass 视觉风格的 React 组件库，使用 Tailwind CSS 4 与 Tailwind Variants 构建。";
+  "@xingxingmofashu/ui 是一套建立在 UI SDK 行为层之上的 React 与 Vue Liquid Glass 组件库，使用 Tailwind CSS 4 与 Tailwind Variants 构建。";
 export const githubUrl = "https://github.com/xingxingmofashu/ui";
 export const npmUrl = "https://www.npmjs.com/package/@xingxingmofashu/ui";
 

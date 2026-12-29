@@ -8,6 +8,13 @@ export {
 } from "./components/accordion";
 export { Button } from "./components/button";
 export {
+  Checkbox,
+  CheckboxGroup,
+  CheckboxIndicator,
+  createCheckboxController,
+  createCheckboxGroupController,
+} from "./components/checkbox";
+export {
   Dialog,
   DialogBackdrop,
   DialogClose,
@@ -37,4 +44,11 @@ export {
   InputGroup,
   createInputController,
 } from "./components/input";
+export {
+  Radio,
+  RadioGroup,
+  RadioIndicator,
+  createRadioGroupController,
+} from "./components/radio";
+export { Switch, SwitchThumb, createSwitchController } from "./components/switch";
 export { Textarea } from "./components/textarea";

@@ -13,6 +13,17 @@ export {
 } from "./components/accordion";
 export { Button, type ButtonProps } from "./components/button";
 export {
+  Checkbox,
+  CheckboxGroup,
+  CheckboxIndicator,
+  createCheckboxController,
+  createCheckboxGroupController,
+  type CheckboxGroupProps,
+  type CheckboxIndicatorProps,
+  type CheckboxProps,
+  type CheckboxSize,
+} from "./components/checkbox";
+export {
   Dialog,
   DialogBackdrop,
   DialogClose,
@@ -63,6 +74,24 @@ export {
   type InputSize,
   type InputUI,
 } from "./components/input";
+export {
+  Radio,
+  RadioGroup,
+  RadioIndicator,
+  createRadioGroupController,
+  type RadioGroupProps,
+  type RadioIndicatorProps,
+  type RadioProps,
+  type RadioSize,
+} from "./components/radio";
+export {
+  Switch,
+  SwitchThumb,
+  createSwitchController,
+  type SwitchProps,
+  type SwitchSize,
+  type SwitchThumbProps,
+} from "./components/switch";
 export {
   Textarea,
   type TextareaProps,

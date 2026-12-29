@@ -1,0 +1,82 @@
+---
+title: "Switch"
+description: "Liquid Glass toggle switch for settings that take effect immediately."
+---
+
+<Example name="switch/basic" />
+
+## Parts
+
+- `Switch` — on/off button with a Liquid Glass track.
+- `SwitchThumb` — sliding thumb with `data-checked` / `data-unchecked` state and room for custom content.
+- `createSwitchController` — imperative on/off actions from anywhere.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/react/field";
+import { Switch, SwitchThumb } from "@xingxingmofashu/ui/react/switch";
+
+<Field>
+  <div className="flex items-center justify-between gap-4">
+    <div className="flex flex-col gap-1.5">
+      <FieldLabel>Weekly digest</FieldLabel>
+      <FieldDescription>A summary of your week, every Monday.</FieldDescription>
+    </div>
+    <Switch defaultChecked name="digest">
+      <SwitchThumb />
+    </Switch>
+  </div>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/vue/field";
+import { Switch, SwitchThumb } from "@xingxingmofashu/ui/vue/switch";
+</script>
+
+<template>
+  <Field>
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-col gap-1.5">
+        <FieldLabel>Weekly digest</FieldLabel>
+        <FieldDescription>A summary of your week, every Monday.</FieldDescription>
+      </div>
+      <Switch default-checked name="digest">
+        <SwitchThumb />
+      </Switch>
+    </div>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## States
+
+- `checked` / `defaultChecked` / `onCheckedChange` (Vue `v-model:checked`) control the value.
+- `disabled` dims the switch and removes it from focus and form submission; `readOnly` keeps focus and submission but blocks changes.
+- `required` blocks form submission until switched on; an invalid `Field` marks it with `data-invalid`.
+- Call `details.cancel()` in `onCheckedChange` and commit with the controller's `setChecked(next, { reason: "imperative" })` to save asynchronously.
+
+`SwitchThumb` stays mounted in both states and accepts custom children such as a loading spinner.
+
+## Size
+
+| Size | Track | Description |
+| --- | --- | --- |
+| `xs` | 32 × 18px | Compact inline settings. |
+| `sm` | 36 × 22px | Dense forms and toolbars. |
+| `md` | 44 × 26px | Default switch size. |
+| `lg` | 52 × 30px | Emphasized settings. |
+| `xl` | 60 × 34px | Large touch targets. |
+
+Native form props, `render` props, and Vue state/render slots are forwarded to the UI SDK switch parts.

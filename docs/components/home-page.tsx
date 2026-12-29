@@ -10,8 +10,8 @@ function HomePageContent() {
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-fd-muted-foreground">
           Liquid Glass components built on UI SDK behaviors for React and Vue.
-          Button, Input, Textarea, Field, Dialog, and Accordion parts are
-          available now; more components are being migrated.
+          Button, Input, Textarea, Field, Checkbox, Switch, Radio, Dialog, and
+          Accordion parts are available now; more components are being migrated.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a

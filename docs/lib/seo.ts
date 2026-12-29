@@ -54,9 +54,11 @@ export function docsPageMetadata({
     description: summary,
     keywords: [
       "React",
+      "Vue",
       "Tailwind CSS",
       "Liquid Glass",
       "React component library",
+      "Vue component library",
       title,
     ],
     alternates: {
@@ -125,7 +127,7 @@ export function docsArticleJsonLd({
 
 export function marketingMetadata(): Metadata {
   const canonical = absoluteUrl("/");
-  const marketingTitle = `${siteName} — Liquid Glass React components`;
+  const marketingTitle = `${siteName} — Liquid Glass components for React and Vue`;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -141,9 +143,10 @@ export function marketingMetadata(): Metadata {
     category: "technology",
     keywords: [
       "React",
+      "Vue",
       "Tailwind CSS",
       "Liquid Glass",
-      "React component library",
+      "component library",
       siteName,
     ],
     alternates: {

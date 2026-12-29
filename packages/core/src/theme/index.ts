@@ -1,6 +1,9 @@
 export { default as accordion } from "./accordion";
 export { default as button } from "./button";
+export { default as checkbox } from "./checkbox";
 export { default as dialog } from "./dialog";
 export { default as field } from "./field";
 export { default as input } from "./input";
+export { default as radio } from "./radio";
+export { default as switch } from "./switch";
 export { default as textarea } from "./textarea";

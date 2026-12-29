@@ -1,0 +1,93 @@
+---
+title: "Checkbox"
+description: "Checkbox, indicator, and group parts with Liquid Glass surfaces for single choices or multiple values."
+---
+
+<Example name="checkbox/basic" />
+
+## Parts
+
+- `Checkbox` — toggle control with a Liquid Glass tile and a built-in check icon.
+- `CheckboxIndicator` — check mark shown while checked or indeterminate; defaults to `Check` / `Minus` icons from Lucide.
+- `CheckboxGroup` — manages one list of checked values and supports a `parent` checkbox for select-all.
+- `createCheckboxController` / `createCheckboxGroupController` — imperative actions for a checkbox or group.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Checkbox, CheckboxIndicator } from "@xingxingmofashu/ui/react/checkbox";
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/react/field";
+
+<Field>
+  <Checkbox name="terms" required>
+    <CheckboxIndicator />
+  </Checkbox>
+  <div className="flex flex-col gap-1.5">
+    <FieldLabel>Accept terms and conditions</FieldLabel>
+    <FieldDescription>You agree to our Terms of Service.</FieldDescription>
+  </div>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Checkbox, CheckboxIndicator } from "@xingxingmofashu/ui/vue/checkbox";
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/vue/field";
+</script>
+
+<template>
+  <Field>
+    <Checkbox name="terms" required>
+      <CheckboxIndicator />
+    </Checkbox>
+    <div class="flex flex-col gap-1.5">
+      <FieldLabel>Accept terms and conditions</FieldLabel>
+      <FieldDescription>You agree to our Terms of Service.</FieldDescription>
+    </div>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Groups and parent checkboxes
+
+`CheckboxGroup` controls a list of checked values. Add a `parent` checkbox to select or clear every option; it derives checked, unchecked, and mixed states from the group. Pass `allValues` so the parent renders its state on the server.
+
+```tsx
+<CheckboxGroup defaultValue={["email"]} allValues={["email", "sms"]}>
+  <label>
+    <Checkbox parent>
+      <CheckboxIndicator />
+    </Checkbox>
+    Select all
+  </label>
+  <label>
+    <Checkbox value="email">
+      <CheckboxIndicator />
+    </Checkbox>
+    Email
+  </label>
+</CheckboxGroup>
+```
+
+For a custom icon, pass children or a render function to `CheckboxIndicator`; it receives the checkbox state, including `checked` and `indeterminate`.
+
+## Size
+
+| Size | Box | Description |
+| --- | --- | --- |
+| `xs` | 16px | Compact filters and dense lists. |
+| `sm` | 18px | Dense forms and toolbars. |
+| `md` | 20px | Default checkbox size. |
+| `lg` | 24px | Emphasized choices. |
+| `xl` | 28px | Large touch targets. |
+
+Native form props, `checked` / `defaultChecked` / `onCheckedChange`, `disabled`, `readOnly`, `parent`, controllers, and `render` props are forwarded to the UI SDK checkbox parts.

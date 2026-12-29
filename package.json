@@ -58,6 +58,11 @@
       "import": "./dist/react/button.mjs",
       "default": "./dist/react/button.mjs"
     },
+    "./react/checkbox": {
+      "types": "./dist/react/checkbox.d.ts",
+      "import": "./dist/react/checkbox.mjs",
+      "default": "./dist/react/checkbox.mjs"
+    },
     "./react/dialog": {
       "types": "./dist/react/dialog.d.ts",
       "import": "./dist/react/dialog.mjs",
@@ -72,6 +77,16 @@
       "types": "./dist/react/input.d.ts",
       "import": "./dist/react/input.mjs",
       "default": "./dist/react/input.mjs"
+    },
+    "./react/radio": {
+      "types": "./dist/react/radio.d.ts",
+      "import": "./dist/react/radio.mjs",
+      "default": "./dist/react/radio.mjs"
+    },
+    "./react/switch": {
+      "types": "./dist/react/switch.d.ts",
+      "import": "./dist/react/switch.mjs",
+      "default": "./dist/react/switch.mjs"
     },
     "./react/textarea": {
       "types": "./dist/react/textarea.d.ts",
@@ -93,6 +108,11 @@
       "import": "./dist/vue/button.mjs",
       "default": "./dist/vue/button.mjs"
     },
+    "./vue/checkbox": {
+      "types": "./dist/vue/checkbox.d.ts",
+      "import": "./dist/vue/checkbox.mjs",
+      "default": "./dist/vue/checkbox.mjs"
+    },
     "./vue/dialog": {
       "types": "./dist/vue/dialog.d.ts",
       "import": "./dist/vue/dialog.mjs",
@@ -107,6 +127,16 @@
       "types": "./dist/vue/input.d.ts",
       "import": "./dist/vue/input.mjs",
       "default": "./dist/vue/input.mjs"
+    },
+    "./vue/radio": {
+      "types": "./dist/vue/radio.d.ts",
+      "import": "./dist/vue/radio.mjs",
+      "default": "./dist/vue/radio.mjs"
+    },
+    "./vue/switch": {
+      "types": "./dist/vue/switch.d.ts",
+      "import": "./dist/vue/switch.mjs",
+      "default": "./dist/vue/switch.mjs"
     },
     "./vue/textarea": {
       "types": "./dist/vue/textarea.d.ts",

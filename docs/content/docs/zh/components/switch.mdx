@@ -1,0 +1,82 @@
+---
+title: "Switch"
+description: "用于立即生效设置的 Liquid Glass 开关控件。"
+---
+
+<Example name="switch/basic" />
+
+## 部件
+
+- `Switch` — 带 Liquid Glass 轨道的开关按钮。
+- `SwitchThumb` — 可滑动的滑块，带 `data-checked` / `data-unchecked` 状态，可放置自定义内容。
+- `createSwitchController` — 可在任意位置切换开关的命令式控制器。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/react/field";
+import { Switch, SwitchThumb } from "@xingxingmofashu/ui/react/switch";
+
+<Field>
+  <div className="flex items-center justify-between gap-4">
+    <div className="flex flex-col gap-1.5">
+      <FieldLabel>每周摘要</FieldLabel>
+      <FieldDescription>每周一发送上周内容摘要。</FieldDescription>
+    </div>
+    <Switch defaultChecked name="digest">
+      <SwitchThumb />
+    </Switch>
+  </div>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/vue/field";
+import { Switch, SwitchThumb } from "@xingxingmofashu/ui/vue/switch";
+</script>
+
+<template>
+  <Field>
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-col gap-1.5">
+        <FieldLabel>每周摘要</FieldLabel>
+        <FieldDescription>每周一发送上周内容摘要。</FieldDescription>
+      </div>
+      <Switch default-checked name="digest">
+        <SwitchThumb />
+      </Switch>
+    </div>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 状态
+
+- `checked` / `defaultChecked` / `onCheckedChange`（Vue 使用 `v-model:checked`）控制开关状态。
+- `disabled` 会降低透明度，并使开关退出焦点顺序与表单提交；`readOnly` 保留焦点与提交，但禁止更改。
+- `required` 会阻止表单在开启前提交；处于无效 `Field` 中时会获得 `data-invalid`。
+- 异步保存时，可在 `onCheckedChange` 中调用 `details.cancel()`，保存完成后通过控制器的 `setChecked(next, { reason: "imperative" })` 提交。
+
+`SwitchThumb` 在两种状态下都保持挂载，可放置加载动画等自定义内容。
+
+## 尺寸
+
+| 尺寸 | 轨道 | 说明 |
+| --- | --- | --- |
+| `xs` | 32 × 18px | 紧凑行内设置。 |
+| `sm` | 36 × 22px | 密集表单与工具栏。 |
+| `md` | 44 × 26px | 默认开关尺寸。 |
+| `lg` | 52 × 30px | 强调设置。 |
+| `xl` | 60 × 34px | 大尺寸触控目标。 |
+
+原生表单属性、`render` 属性以及 Vue 状态/渲染插槽都会透传给底层 UI SDK 开关部件。

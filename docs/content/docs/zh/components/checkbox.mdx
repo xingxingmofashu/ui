@@ -1,0 +1,93 @@
+---
+title: "Checkbox"
+description: "带 Liquid Glass 表面的复选框、指示器与分组部件，适用于单项或多项选择。"
+---
+
+<Example name="checkbox/basic" />
+
+## 部件
+
+- `Checkbox` — 带 Liquid Glass 方形表面与内置勾选图标的切换控件。
+- `CheckboxIndicator` — 选中或半选时显示的指示器，默认使用 Lucide 的 `Check` / `Minus` 图标。
+- `CheckboxGroup` — 管理一组选中值，并支持通过 `parent` 复选框实现全选。
+- `createCheckboxController` / `createCheckboxGroupController` — 复选框与分组的命令式控制器。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Checkbox, CheckboxIndicator } from "@xingxingmofashu/ui/react/checkbox";
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/react/field";
+
+<Field>
+  <Checkbox name="terms" required>
+    <CheckboxIndicator />
+  </Checkbox>
+  <div className="flex flex-col gap-1.5">
+    <FieldLabel>同意条款与条件</FieldLabel>
+    <FieldDescription>即表示您同意我们的服务条款。</FieldDescription>
+  </div>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Checkbox, CheckboxIndicator } from "@xingxingmofashu/ui/vue/checkbox";
+import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/vue/field";
+</script>
+
+<template>
+  <Field>
+    <Checkbox name="terms" required>
+      <CheckboxIndicator />
+    </Checkbox>
+    <div class="flex flex-col gap-1.5">
+      <FieldLabel>同意条款与条件</FieldLabel>
+      <FieldDescription>即表示您同意我们的服务条款。</FieldDescription>
+    </div>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 分组与父级复选框
+
+`CheckboxGroup` 管理一组选中值。添加 `parent` 复选框即可全选或取消全部选项，它会自动推导选中、未选中和半选状态。传入 `allValues` 可让父级复选框在服务端渲染时即得到正确状态。
+
+```tsx
+<CheckboxGroup defaultValue={["email"]} allValues={["email", "sms"]}>
+  <label>
+    <Checkbox parent>
+      <CheckboxIndicator />
+    </Checkbox>
+    全选
+  </label>
+  <label>
+    <Checkbox value="email">
+      <CheckboxIndicator />
+    </Checkbox>
+    邮件
+  </label>
+</CheckboxGroup>
+```
+
+需要自定义图标时，可向 `CheckboxIndicator` 传入子内容或渲染函数；它会接收包含 `checked` 与 `indeterminate` 的状态。
+
+## 尺寸
+
+| 尺寸 | 大小 | 说明 |
+| --- | --- | --- |
+| `xs` | 16px | 紧凑筛选与密集列表。 |
+| `sm` | 18px | 密集表单与工具栏。 |
+| `md` | 20px | 默认复选框尺寸。 |
+| `lg` | 24px | 强调选项。 |
+| `xl` | 28px | 大尺寸触控目标。 |
+
+原生表单属性、`checked` / `defaultChecked` / `onCheckedChange`、`disabled`、`readOnly`、`parent`、控制器与 `render` 属性都会透传给底层 UI SDK 复选框部件。

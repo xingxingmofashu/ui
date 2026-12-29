@@ -30,7 +30,7 @@ export default defineConfig({
         replacement: packagePath("../../packages/react/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|dialog|field|input|textarea)$/,
+        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|checkbox|dialog|field|input|radio|switch|textarea)$/,
         replacement: packagePath("../../packages/react/src/index.ts"),
       },
       {
@@ -46,6 +46,10 @@ export default defineConfig({
         replacement: packagePath("../../packages/core/src/theme/button.ts"),
       },
       {
+        find: /^@xingxingmofashu\/ui\/theme\/checkbox$/,
+        replacement: packagePath("../../packages/core/src/theme/checkbox.ts"),
+      },
+      {
         find: /^@xingxingmofashu\/ui\/theme\/dialog$/,
         replacement: packagePath("../../packages/core/src/theme/dialog.ts"),
       },
@@ -56,6 +60,14 @@ export default defineConfig({
       {
         find: /^@xingxingmofashu\/ui\/theme\/input$/,
         replacement: packagePath("../../packages/core/src/theme/input.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/radio$/,
+        replacement: packagePath("../../packages/core/src/theme/radio.ts"),
+      },
+      {
+        find: /^@xingxingmofashu\/ui\/theme\/switch$/,
+        replacement: packagePath("../../packages/core/src/theme/switch.ts"),
       },
       {
         find: /^@xingxingmofashu\/ui\/theme\/textarea$/,

@@ -10,12 +10,18 @@ import {
 } from "@xingxingmofashu/ui/react/accordion";
 import { Button } from "@xingxingmofashu/ui/react/button";
 import {
+  Checkbox,
+  CheckboxIndicator,
+} from "@xingxingmofashu/ui/react/checkbox";
+import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
 } from "@xingxingmofashu/ui/react/field";
 import { Input } from "@xingxingmofashu/ui/react/input";
+import { Radio, RadioGroup, RadioIndicator } from "@xingxingmofashu/ui/react/radio";
+import { Switch, SwitchThumb } from "@xingxingmofashu/ui/react/switch";
 import { Textarea } from "@xingxingmofashu/ui/react/textarea";
 
 describe("v2 React SSR", () => {
@@ -73,5 +79,35 @@ describe("v2 React SSR", () => {
     expect(html).toContain("ui-glass");
     expect(html).toContain("Hello");
     expect(html).toContain("Write a longer bio.");
+  });
+
+  it("renders Checkbox, Switch, and Radio on the server", () => {
+    const html = renderToString(
+      <Field>
+        <FieldLabel>Choices</FieldLabel>
+        <Checkbox defaultChecked aria-label="Accept">
+          <CheckboxIndicator />
+        </Checkbox>
+        <Checkbox aria-label="Mixed" defaultChecked="indeterminate">
+          <CheckboxIndicator />
+        </Checkbox>
+        <Switch defaultChecked aria-label="Weekly">
+          <SwitchThumb />
+        </Switch>
+        <RadioGroup defaultValue="a" aria-label="Plan">
+          <Radio value="a" aria-label="Plan A">
+            <RadioIndicator />
+          </Radio>
+        </RadioGroup>
+      </Field>,
+    );
+
+    expect(html).toContain('data-slot="checkbox"');
+    expect(html).toContain('data-slot="checkbox-indicator"');
+    expect(html).toContain('data-slot="switch"');
+    expect(html).toContain('data-slot="switch-thumb"');
+    expect(html).toContain('data-slot="radio-group"');
+    expect(html).toContain('data-slot="radio"');
+    expect(html).toContain('data-slot="radio-indicator"');
   });
 });

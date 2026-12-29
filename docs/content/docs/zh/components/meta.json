@@ -1,4 +1,4 @@
 {
   "title": "组件",
-  "pages": ["button", "input", "textarea", "field", "dialog", "accordion"]
+  "pages": ["button", "input", "textarea", "field", "checkbox", "switch", "radio", "dialog", "accordion"]
 }

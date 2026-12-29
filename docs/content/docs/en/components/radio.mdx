@@ -1,0 +1,93 @@
+---
+title: "Radio"
+description: "Radio group, radio, and indicator parts with Liquid Glass circles and keyboard navigation."
+---
+
+<Example name="radio/basic" />
+
+## Parts
+
+- `RadioGroup` — manages one checked value, a single tab stop, and arrow-key navigation.
+- `Radio` — radio button with a Liquid Glass circle and hidden native radio for forms.
+- `RadioIndicator` — ink dot shown while the radio is checked; style or animate it with `data-checked` / `data-unchecked`.
+- `createRadioGroupController` — imperative value and focus control for a group.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import { Field, FieldLabel } from "@xingxingmofashu/ui/react/field";
+import { Radio, RadioGroup, RadioIndicator } from "@xingxingmofashu/ui/react/radio";
+
+<Field>
+  <FieldLabel>Shipping speed</FieldLabel>
+  <RadioGroup defaultValue="standard" name="shipping">
+    <label className="flex items-center gap-3 text-sm text-ui-ink">
+      <Radio value="standard">
+        <RadioIndicator />
+      </Radio>
+      Standard
+    </label>
+    <label className="flex items-center gap-3 text-sm text-ui-ink">
+      <Radio value="express">
+        <RadioIndicator />
+      </Radio>
+      Express
+    </label>
+  </RadioGroup>
+</Field>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import { Field, FieldLabel } from "@xingxingmofashu/ui/vue/field";
+import { Radio, RadioGroup, RadioIndicator } from "@xingxingmofashu/ui/vue/radio";
+</script>
+
+<template>
+  <Field>
+    <FieldLabel>Shipping speed</FieldLabel>
+    <RadioGroup default-value="standard" name="shipping">
+      <label class="flex items-center gap-3 text-sm text-ui-ink">
+        <Radio value="standard">
+          <RadioIndicator />
+        </Radio>
+        Standard
+      </label>
+      <label class="flex items-center gap-3 text-sm text-ui-ink">
+        <Radio value="express">
+          <RadioIndicator />
+        </Radio>
+        Express
+      </label>
+    </RadioGroup>
+  </Field>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## States
+
+- `value` / `defaultValue` / `onValueChange` (Vue `v-model:value`) control the group; `null` means nothing is checked.
+- `disabled` skips radios in focus and arrow navigation; `readOnly` keeps focus and form submission but blocks changes.
+- `required` enables form validation with `FieldError`; `loop={false}` stops arrow navigation at the ends.
+- Pass `keepMounted` to `RadioIndicator` to animate or hover-preview the dot while unchecked.
+
+## Size
+
+| Size | Circle | Description |
+| --- | --- | --- |
+| `xs` | 16px | Compact filters and dense lists. |
+| `sm` | 18px | Dense forms and toolbars. |
+| `md` | 20px | Default radio size. |
+| `lg` | 24px | Emphasized choices. |
+| `xl` | 28px | Large touch targets. |
+
+Native form props, controllers, `render` props, and Vue state/render slots are forwarded to the UI SDK radio parts.

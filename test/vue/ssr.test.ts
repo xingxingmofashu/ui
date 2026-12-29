@@ -11,12 +11,18 @@ import {
 } from "@xingxingmofashu/ui/vue/accordion";
 import { Button } from "@xingxingmofashu/ui/vue/button";
 import {
+  Checkbox,
+  CheckboxIndicator,
+} from "@xingxingmofashu/ui/vue/checkbox";
+import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
 } from "@xingxingmofashu/ui/vue/field";
 import { Input } from "@xingxingmofashu/ui/vue/input";
+import { Radio, RadioGroup, RadioIndicator } from "@xingxingmofashu/ui/vue/radio";
+import { Switch, SwitchThumb } from "@xingxingmofashu/ui/vue/switch";
 import { Textarea } from "@xingxingmofashu/ui/vue/textarea";
 
 describe("v2 Vue SSR", () => {
@@ -112,5 +118,34 @@ describe("v2 Vue SSR", () => {
     expect(html).toContain("ui-glass");
     expect(html).toContain("Hello");
     expect(html).toContain("Write a longer bio.");
+  });
+
+  it("renders Checkbox, Switch, and Radio on the server", async () => {
+    const app = createSSRApp({
+      render: () =>
+        h("div", [
+          h(Checkbox, { defaultChecked: true, "aria-label": "Accept" }, {
+            default: () => h(CheckboxIndicator),
+          }),
+          h(Switch, { defaultChecked: true, "aria-label": "Weekly" }, {
+            default: () => h(SwitchThumb),
+          }),
+          h(RadioGroup, { defaultValue: "a", "aria-label": "Plan" }, {
+            default: () =>
+              h(Radio, { value: "a", "aria-label": "Plan A" }, {
+                default: () => h(RadioIndicator),
+              }),
+          }),
+        ]),
+    });
+    const html = await renderToString(app);
+
+    expect(html).toContain('data-slot="checkbox"');
+    expect(html).toContain('data-slot="checkbox-indicator"');
+    expect(html).toContain('data-slot="switch"');
+    expect(html).toContain('data-slot="switch-thumb"');
+    expect(html).toContain('data-slot="radio-group"');
+    expect(html).toContain('data-slot="radio"');
+    expect(html).toContain('data-slot="radio-indicator"');
   });
 });

@@ -19,9 +19,12 @@ const vueModules = {
   "@xingxingmofashu/ui/vue": uiVueModule,
   "@xingxingmofashu/ui/vue/accordion": uiVueModule,
   "@xingxingmofashu/ui/vue/button": uiVueModule,
+  "@xingxingmofashu/ui/vue/checkbox": uiVueModule,
   "@xingxingmofashu/ui/vue/dialog": uiVueModule,
   "@xingxingmofashu/ui/vue/field": uiVueModule,
   "@xingxingmofashu/ui/vue/input": uiVueModule,
+  "@xingxingmofashu/ui/vue/radio": uiVueModule,
+  "@xingxingmofashu/ui/vue/switch": uiVueModule,
   "@xingxingmofashu/ui/vue/textarea": uiVueModule,
   "@lucide/vue": createIconModule(),
 };
