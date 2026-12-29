@@ -21,10 +21,6 @@ import buttonTheme from "@xingxingmofashu/ui/theme/button";
 import theme from "@xingxingmofashu/ui/theme/tooltip";
 
 type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
-type TooltipUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
 type ButtonUI = {
   glass?: ClassValue;
   overlay?: ClassValue;
@@ -156,42 +152,9 @@ const TooltipTrigger = defineComponent({
 const TooltipContent = defineComponent({
   name: "TooltipContent",
   inheritAttrs: false,
-  props: {
-    ui: {
-      type: Object as PropType<TooltipUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
       const styles = theme();
-      const { default: defaultSlot, ...otherSlots } = slots;
-
-      const mergedSlots = {
-        ...otherSlots,
-        default: (slotProps: SlotProps): VNode[] => [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.glass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.overlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
-          h(
-            "div",
-            { "data-ui-slot": "content", class: styles.content() },
-            defaultSlot?.(slotProps) ?? [],
-          ),
-        ],
-      };
 
       return h(
         UITooltipContent,
@@ -199,11 +162,11 @@ const TooltipContent = defineComponent({
           ...attrs,
           class: cn(styles.popup(), normalizeClass(attrs.class)),
         },
-        mergedSlots,
+        slots,
       );
     };
   },
-}) as unknown as StyledComponent<typeof UITooltipContent, { ui?: TooltipUI }>;
+}) as unknown as StyledComponent<typeof UITooltipContent, {}>;
 
 export {
   Tooltip,
@@ -213,4 +176,4 @@ export {
   TooltipTrigger,
   createTooltipController,
 };
-export type { TooltipUI, ButtonUI };
+export type { ButtonUI };

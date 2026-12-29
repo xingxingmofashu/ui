@@ -113,14 +113,12 @@ type TooltipContentProps = Omit<
   children?: UITooltipContentProps["children"];
   className?: ClassValue;
   style?: UITooltipContentProps["style"];
-  ui?: GlassUI;
 };
 
 function TooltipContent({
   children,
   className,
   style,
-  ui,
   ...props
 }: TooltipContentProps) {
   const styles = theme();
@@ -131,24 +129,7 @@ function TooltipContent({
       style={style}
       className={cn(styles.popup(), className)}
     >
-      {(state) => (
-        <>
-          <span
-            aria-hidden="true"
-            data-ui-slot="glass"
-            className={cn(styles.glass(), ui?.glass)}
-          >
-            <span
-              aria-hidden="true"
-              data-ui-slot="overlay"
-              className={cn(styles.overlay(), ui?.overlay)}
-            />
-          </span>
-          <div data-ui-slot="content" className={styles.content()}>
-            {typeof children === "function" ? children(state) : children}
-          </div>
-        </>
-      )}
+      {children}
     </UITooltipContent>
   );
 }

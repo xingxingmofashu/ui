@@ -35,7 +35,7 @@ describe("v2 Vue Tooltip", () => {
               ),
               h(
                 TooltipContent,
-                { class: "content-class", ui: { glass: "glass-class" } },
+                { class: "content-class" },
                 {
                   default: () => [
                     h(TooltipArrow, { "data-testid": "arrow" }),
@@ -61,21 +61,16 @@ describe("v2 Vue Tooltip", () => {
     )!;
 
     expect(tooltip).toHaveAttribute("data-slot", "tooltip-content");
-    expect(tooltip).toHaveClass("rounded-full", "content-class");
-    expect(tooltip.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "ui-glass",
-      "glass-class",
+    expect(tooltip).toHaveClass(
+      "rounded-full",
+      "bg-ui-ink",
+      "text-ui-surface",
+      "content-class",
     );
-    expect(tooltip.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "ui-glass-rim",
-    );
-    expect(tooltip.querySelector('[data-ui-slot="content"]')).toHaveClass(
-      "px-3",
-      "py-1.5",
-    );
+    expect(tooltip.querySelector('[data-ui-slot="content"]')).toBeNull();
     expect(
       document.body.querySelector('[data-testid="arrow"]'),
-    ).toHaveClass("rotate-45");
+    ).toHaveClass("rotate-45", "bg-ui-ink");
     expect(trigger).toHaveClass("rounded-full");
     expect(trigger.querySelector('[data-ui-slot="label"]')).toHaveTextContent(
       "Add to library",
