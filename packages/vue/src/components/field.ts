@@ -7,116 +7,163 @@ import {
   FieldLabel as UIFieldLabel,
   FieldLegend as UIFieldLegend,
   FieldSet as UIFieldSet,
-  useFieldControl,
 } from "@ui-sdk/vue/field";
-import { cn, type ClassValue } from "cn";
-import {
-  defineComponent,
-  h,
-  normalizeClass,
-  type Component,
-  type PropType,
-} from "vue";
+import { cn } from "cn";
+import { defineComponent, h, normalizeClass } from "vue";
 
 import theme from "@xingxingmofashu/ui/theme/field";
 
-type FieldControlUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
-
-type StyledComponent<C, ExtraProps> = C extends abstract new (
-  ...args: any[]
-) => infer Instance
-  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
-      $props: (Instance extends { $props: infer Props } ? Props : {}) &
-        ExtraProps;
-      $slots: Instance extends { $slots: infer Slots } ? Slots : {};
-    }
-  : C;
-
-function styledPart<C extends Component>(
-  name: string,
-  component: C,
-  getTheme: () => string,
-) {
-  return defineComponent({
-    name,
-    inheritAttrs: false,
-    setup(_, { attrs, slots }) {
-      return () =>
-        h(
-          component,
-          {
-            ...attrs,
-            class: cn(getTheme(), normalizeClass(attrs.class)),
-          },
-          slots,
-        );
-    },
-  }) as unknown as C;
-}
-
-const Field = styledPart("Field", UIField, () => theme().root());
-const FieldLabel = styledPart("FieldLabel", UIFieldLabel, () => theme().label());
-const FieldDescription = styledPart(
-  "FieldDescription",
-  UIFieldDescription,
-  () => theme().description(),
-);
-const FieldError = styledPart("FieldError", UIFieldError, () => theme().error());
-const FieldSet = styledPart("FieldSet", UIFieldSet, () => theme().set());
-const FieldLegend = styledPart(
-  "FieldLegend",
-  UIFieldLegend,
-  () => theme().legend(),
-);
-const FieldGroup = styledPart("FieldGroup", UIFieldGroup, () => theme().group());
-
-const FieldControl = defineComponent({
-  name: "FieldControl",
+const Field = defineComponent<typeof UIField>({
+  name: "Field",
   inheritAttrs: false,
-  props: {
-    ui: {
-      type: Object as PropType<FieldControlUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
       const styles = theme();
 
-      return h("span", { class: styles.controlRoot() }, [
-        h(
-          "span",
-          {
-            "aria-hidden": "true",
-            "data-ui-slot": "glass",
-            class: cn(styles.controlGlass(), props.ui?.glass),
-          },
-          [
-            h("span", {
-              "aria-hidden": "true",
-              "data-ui-slot": "overlay",
-              class: cn(styles.controlOverlay(), props.ui?.overlay),
-            }),
-          ],
-        ),
-        h(
-          UIFieldControl,
-          {
-            ...attrs,
-            class: cn(styles.control(), normalizeClass(attrs.class)),
-          },
-          slots,
-        ),
-      ]);
+      return h(
+        UIField,
+        {
+          ...attrs,
+          class: cn(styles.root(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
     };
   },
-}) as unknown as StyledComponent<
-  typeof UIFieldControl,
-  { ui?: FieldControlUI }
->;
+});
+
+const FieldLabel = defineComponent<typeof UIFieldLabel>({
+  name: "FieldLabel",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIFieldLabel,
+        {
+          ...attrs,
+          class: cn(styles.label(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+const FieldDescription = defineComponent<typeof UIFieldDescription>({
+  name: "FieldDescription",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIFieldDescription,
+        {
+          ...attrs,
+          class: cn(styles.description(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+const FieldError = defineComponent<typeof UIFieldError>({
+  name: "FieldError",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIFieldError,
+        {
+          ...attrs,
+          class: cn(styles.error(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+const FieldControl = defineComponent<typeof UIFieldControl>({
+  name: "FieldControl",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIFieldControl,
+        {
+          ...attrs,
+          class: cn(styles.control(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+const FieldSet = defineComponent<typeof UIFieldSet>({
+  name: "FieldSet",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIFieldSet,
+        {
+          ...attrs,
+          class: cn(styles.set(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+const FieldLegend = defineComponent<typeof UIFieldLegend>({
+  name: "FieldLegend",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIFieldLegend,
+        {
+          ...attrs,
+          class: cn(styles.legend(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+const FieldGroup = defineComponent<typeof UIFieldGroup>({
+  name: "FieldGroup",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIFieldGroup,
+        {
+          ...attrs,
+          class: cn(styles.group(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
 
 export {
   Field,
@@ -127,6 +174,5 @@ export {
   FieldLabel,
   FieldLegend,
   FieldSet,
-  useFieldControl,
 };
-export type { FieldControlUI };
+export * from "@ui-sdk/vue/field";

@@ -4,85 +4,19 @@ import {
   AccordionItem as UIAccordionItem,
   AccordionPanel as UIAccordionPanel,
   AccordionTrigger as UIAccordionTrigger,
-  createAccordionController,
 } from "@ui-sdk/vue/accordion";
-import { cn, type ClassValue } from "cn";
-import { Plus } from "@lucide/vue";
-import {
-  defineComponent,
-  h,
-  normalizeClass,
-  type PropType,
-  type VNode,
-  type VNodeChild,
-} from "vue";
-import { type VariantProps } from "tailwind-variants";
+import { cn } from "cn";
+import { defineComponent, h, normalizeClass } from "vue";
 
-import { type ComponentConfig } from "@xingxingmofashu/ui/utils/tv";
 import theme from "@xingxingmofashu/ui/theme/accordion";
 
-type AccordionTheme = ComponentConfig<typeof theme>;
-type AccordionSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type AccordionUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
-type TriggerUI = Partial<
-  Pick<AccordionTheme["slots"], "indicator" | "indicatorIcon">
->;
-
-type StyledComponent<C, ExtraProps, ExtraSlots = {}> = C extends abstract new (
-  ...args: any[]
-) => infer Instance
-  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
-      $props: (Instance extends { $props: infer Props } ? Props : {}) &
-        ExtraProps;
-      $slots: (Instance extends { $slots: infer Slots } ? Slots : {}) &
-        ExtraSlots;
-    }
-  : C;
-
-type SlotProps = Record<string, unknown>;
-
-const Accordion = defineComponent({
+const Accordion = defineComponent<typeof UIAccordion>({
   name: "Accordion",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<AccordionSize>,
-      default: undefined,
-    },
-    ui: {
-      type: Object as PropType<AccordionUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = theme({ size: props.size });
+      const styles = theme();
       const { default: defaultSlot, ...otherSlots } = slots;
-
-      const mergedSlots = {
-        ...otherSlots,
-        default: (slotProps: SlotProps): VNode[] => [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.glass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.overlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
-          ...(defaultSlot?.(slotProps) ?? []),
-        ],
-      };
 
       return h(
         UIAccordion,
@@ -90,16 +24,33 @@ const Accordion = defineComponent({
           ...attrs,
           class: cn(styles.root(), normalizeClass(attrs.class)),
         },
-        mergedSlots,
+        {
+          ...otherSlots,
+          default: (slotProps: Record<string, unknown>) => [
+            h(
+              "span",
+              {
+                "aria-hidden": "true",
+                "data-ui-slot": "glass",
+                class: styles.glass(),
+              },
+              [
+                h("span", {
+                  "aria-hidden": "true",
+                  "data-ui-slot": "overlay",
+                  class: styles.overlay(),
+                }),
+              ],
+            ),
+            defaultSlot?.(slotProps),
+          ],
+        },
       );
     };
   },
-}) as unknown as StyledComponent<
-  typeof UIAccordion,
-  { size?: AccordionSize; ui?: AccordionUI }
->;
+});
 
-const AccordionItem = defineComponent({
+const AccordionItem = defineComponent<typeof UIAccordionItem>({
   name: "AccordionItem",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
@@ -116,9 +67,9 @@ const AccordionItem = defineComponent({
       );
     };
   },
-}) as unknown as typeof UIAccordionItem;
+});
 
-const AccordionHeader = defineComponent({
+const AccordionHeader = defineComponent<typeof UIAccordionHeader>({
   name: "AccordionHeader",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
@@ -135,68 +86,14 @@ const AccordionHeader = defineComponent({
       );
     };
   },
-}) as unknown as typeof UIAccordionHeader;
+});
 
-const AccordionTrigger = defineComponent({
+const AccordionTrigger = defineComponent<typeof UIAccordionTrigger>({
   name: "AccordionTrigger",
   inheritAttrs: false,
-  props: {
-    indicator: {
-      default: undefined,
-    },
-    ui: {
-      type: Object as PropType<TriggerUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
       const styles = theme();
-      const { default: defaultSlot, ...otherSlots } = slots;
-
-      const indicator =
-        props.indicator === false
-          ? null
-          : h(
-              "span",
-              {
-                "aria-hidden": "true",
-                "data-ui-slot": "indicator",
-                class: cn(styles.indicator(), props.ui?.indicator),
-              },
-              props.indicator === undefined
-                ? [
-                    h(Plus, {
-                      "aria-hidden": "true",
-                      "data-ui-slot": "indicator-icon",
-                      class: cn(
-                        styles.indicatorIcon(),
-                        props.ui?.indicatorIcon,
-                      ),
-                    }),
-                  ]
-                : [props.indicator as VNodeChild],
-            );
-
-      const mergedSlots = {
-        ...otherSlots,
-        default: (slotProps: SlotProps): VNode[] => {
-          const content = defaultSlot?.(slotProps) ?? [];
-
-          return [
-            ...(content.length > 0
-              ? [
-                  h(
-                    "span",
-                    { "data-ui-slot": "title", class: styles.title() },
-                    content,
-                  ),
-                ]
-              : []),
-            ...(indicator ? [indicator] : []),
-          ];
-        },
-      };
 
       return h(
         UIAccordionTrigger,
@@ -204,33 +101,18 @@ const AccordionTrigger = defineComponent({
           ...attrs,
           class: cn(styles.trigger(), normalizeClass(attrs.class)),
         },
-        mergedSlots,
+        slots,
       );
     };
   },
-}) as unknown as StyledComponent<
-  typeof UIAccordionTrigger,
-  { indicator?: VNodeChild | false; ui?: TriggerUI }
->;
+});
 
-const AccordionPanel = defineComponent({
+const AccordionPanel = defineComponent<typeof UIAccordionPanel>({
   name: "AccordionPanel",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
     return () => {
       const styles = theme();
-      const { default: defaultSlot, ...otherSlots } = slots;
-
-      const mergedSlots = {
-        ...otherSlots,
-        default: (slotProps: SlotProps): VNode[] => [
-          h(
-            "div",
-            { "data-ui-slot": "panel-content", class: styles.panelContent() },
-            defaultSlot?.(slotProps) ?? [],
-          ),
-        ],
-      };
 
       return h(
         UIAccordionPanel,
@@ -238,11 +120,11 @@ const AccordionPanel = defineComponent({
           ...attrs,
           class: cn(styles.panel(), normalizeClass(attrs.class)),
         },
-        mergedSlots,
+        slots,
       );
     };
   },
-}) as unknown as typeof UIAccordionPanel;
+});
 
 export {
   Accordion,
@@ -250,6 +132,5 @@ export {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-  createAccordionController,
 };
-export type { AccordionSize, AccordionUI, TriggerUI };
+export * from "@ui-sdk/vue/accordion";

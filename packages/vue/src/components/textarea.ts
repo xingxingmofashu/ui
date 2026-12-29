@@ -1,51 +1,15 @@
-import {
-  Textarea as UITextarea,
-  createInputController,
-} from "@ui-sdk/vue/textarea";
-import { cn, type ClassValue } from "cn";
-import {
-  defineComponent,
-  h,
-  normalizeClass,
-  type PropType,
-} from "vue";
-import { type VariantProps } from "tailwind-variants";
+import { Textarea as UITextarea } from "@ui-sdk/vue/textarea";
+import { cn } from "cn";
+import { defineComponent, h, normalizeClass } from "vue";
 
 import theme from "@xingxingmofashu/ui/theme/textarea";
 
-type TextareaSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type TextareaUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
-
-type StyledComponent<C, ExtraProps, ExtraSlots = {}> = C extends abstract new (
-  ...args: any[]
-) => infer Instance
-  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
-      $props: (Instance extends { $props: infer Props } ? Props : {}) &
-        ExtraProps;
-      $slots: (Instance extends { $slots: infer Slots } ? Slots : {}) &
-        ExtraSlots;
-    }
-  : C;
-
-const Textarea = defineComponent({
+const Textarea = defineComponent<typeof UITextarea>({
   name: "Textarea",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<TextareaSize>,
-      default: undefined,
-    },
-    ui: {
-      type: Object as PropType<TextareaUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = theme({ size: props.size });
+      const styles = theme();
 
       return h("span", { class: styles.root() }, [
         h(
@@ -53,13 +17,13 @@ const Textarea = defineComponent({
           {
             "aria-hidden": "true",
             "data-ui-slot": "glass",
-            class: cn(styles.glass(), props.ui?.glass),
+            class: styles.glass(),
           },
           [
             h("span", {
               "aria-hidden": "true",
               "data-ui-slot": "overlay",
-              class: cn(styles.overlay(), props.ui?.overlay),
+              class: styles.overlay(),
             }),
           ],
         ),
@@ -74,10 +38,7 @@ const Textarea = defineComponent({
       ]);
     };
   },
-}) as unknown as StyledComponent<
-  typeof UITextarea,
-  { size?: TextareaSize; ui?: TextareaUI }
->;
+});
 
-export { Textarea, createInputController };
-export type { TextareaSize, TextareaUI };
+export { Textarea };
+export * from "@ui-sdk/vue/textarea";

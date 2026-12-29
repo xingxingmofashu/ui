@@ -2,70 +2,19 @@ import {
   Checkbox as UICheckbox,
   CheckboxGroup as UICheckboxGroup,
   CheckboxIndicator as UICheckboxIndicator,
-  createCheckboxController,
-  createCheckboxGroupController,
 } from "@ui-sdk/vue/checkbox";
 import { cn } from "cn";
-import { Check, Minus } from "@lucide/vue";
-import {
-  defineComponent,
-  h,
-  normalizeClass,
-  type Component,
-  type PropType,
-} from "vue";
-import { type VariantProps } from "tailwind-variants";
+import { defineComponent, h, normalizeClass } from "vue";
 
 import theme from "@xingxingmofashu/ui/theme/checkbox";
 
-type CheckboxSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type SlotProps = Record<string, unknown>;
-
-type StyledComponent<C, ExtraProps, ExtraSlots = {}> = C extends abstract new (
-  ...args: any[]
-) => infer Instance
-  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
-      $props: (Instance extends { $props: infer Props } ? Props : {}) &
-        ExtraProps;
-      $slots: (Instance extends { $slots: infer Slots } ? Slots : {}) &
-        ExtraSlots;
-    }
-  : C;
-
-function styledPart<C extends Component>(
-  name: string,
-  component: C,
-  getTheme: () => string,
-) {
-  return defineComponent({
-    name,
-    inheritAttrs: false,
-    setup(_, { attrs, slots }) {
-      return () =>
-        h(
-          component,
-          {
-            ...attrs,
-            class: cn(getTheme(), normalizeClass(attrs.class)),
-          },
-          slots,
-        );
-    },
-  }) as unknown as C;
-}
-
-const Checkbox = defineComponent({
+const Checkbox = defineComponent<typeof UICheckbox>({
   name: "Checkbox",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<CheckboxSize>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = theme({ size: props.size });
+      const styles = theme();
+      const { default: defaultSlot, ...otherSlots } = slots;
 
       return h(
         UICheckbox,
@@ -73,33 +22,57 @@ const Checkbox = defineComponent({
           ...attrs,
           class: cn(styles.root(), normalizeClass(attrs.class)),
         },
+        {
+          ...otherSlots,
+          default: (slotProps: Record<string, unknown>) => [
+            h(
+              "span",
+              {
+                "aria-hidden": "true",
+                "data-ui-slot": "glass",
+                class: styles.glass(),
+              },
+              [
+                h("span", {
+                  "aria-hidden": "true",
+                  "data-ui-slot": "overlay",
+                  class: styles.overlay(),
+                }),
+              ],
+            ),
+            defaultSlot?.(slotProps),
+          ],
+        },
+      );
+    };
+  },
+});
+
+const CheckboxGroup = defineComponent<typeof UICheckboxGroup>({
+  name: "CheckboxGroup",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UICheckboxGroup,
+        {
+          ...attrs,
+          class: cn(styles.group(), normalizeClass(attrs.class)),
+        },
         slots,
       );
     };
   },
-}) as unknown as StyledComponent<typeof UICheckbox, { size?: CheckboxSize }>;
+});
 
-const CheckboxIndicator = defineComponent({
+const CheckboxIndicator = defineComponent<typeof UICheckboxIndicator>({
   name: "CheckboxIndicator",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
     return () => {
       const styles = theme();
-      const { default: defaultSlot, ...otherSlots } = slots;
-
-      const mergedSlots = defaultSlot
-        ? slots
-        : {
-            ...otherSlots,
-            default: (slotProps: SlotProps) => {
-              const state = slotProps.state as
-                | { indeterminate?: boolean }
-                | undefined;
-              const Icon = state?.indeterminate ? Minus : Check;
-
-              return h(Icon, { "aria-hidden": "true" });
-            },
-          };
 
       return h(
         UICheckboxIndicator,
@@ -107,23 +80,11 @@ const CheckboxIndicator = defineComponent({
           ...attrs,
           class: cn(styles.indicator(), normalizeClass(attrs.class)),
         },
-        mergedSlots,
+        slots,
       );
     };
   },
-}) as unknown as StyledComponent<typeof UICheckboxIndicator, {}>;
+});
 
-const CheckboxGroup = styledPart(
-  "CheckboxGroup",
-  UICheckboxGroup,
-  () => theme().group(),
-);
-
-export {
-  Checkbox,
-  CheckboxGroup,
-  CheckboxIndicator,
-  createCheckboxController,
-  createCheckboxGroupController,
-};
-export type { CheckboxSize };
+export { Checkbox, CheckboxGroup, CheckboxIndicator };
+export * from "@ui-sdk/vue/checkbox";

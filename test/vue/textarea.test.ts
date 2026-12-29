@@ -12,7 +12,6 @@ enableAutoUnmount(afterEach);
 describe("v2 Vue Textarea", () => {
   it("renders a styled textarea and merges attrs", () => {
     const wrapper = mount(Textarea, {
-      props: { size: "sm" },
       attrs: {
         "aria-label": "Message",
         placeholder: "Write a message",
@@ -25,7 +24,6 @@ describe("v2 Vue Textarea", () => {
 
     const root = wrapper.element as HTMLElement;
     expect(root.tagName).toBe("SPAN");
-    expect(root.className).toContain("--ui-textarea-min-height:72px");
     expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
       "ui-glass",
       "ui-glass-highlight",
@@ -37,6 +35,7 @@ describe("v2 Vue Textarea", () => {
     const textarea = wrapper.find("textarea").element as HTMLTextAreaElement;
     expect(textarea).toHaveAttribute("data-slot", "textarea");
     expect(textarea).toHaveClass("consumer-class");
+    expect(textarea.className).toContain("--ui-background:transparent");
     expect(textarea).toHaveAttribute("placeholder", "Write a message");
     expect(textarea).toHaveAttribute("rows", "4");
     expect(textarea).toHaveStyle({ marginTop: "4px" });
@@ -68,11 +67,8 @@ describe("v2 Vue Textarea", () => {
     expect(value.value).toBe("hello!");
   });
 
-  it("supports disabled, readOnly, decoration overrides, and default values", () => {
+  it("supports disabled, readOnly, and default values", () => {
     const disabled = mount(Textarea, {
-      props: {
-        ui: { glass: "custom-glass", overlay: "custom-overlay" },
-      },
       attrs: {
         "aria-label": "Disabled",
         defaultValue: "Draft",
@@ -82,10 +78,7 @@ describe("v2 Vue Textarea", () => {
     });
     const disabledRoot = disabled.element as HTMLElement;
     expect(disabledRoot.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "custom-glass",
-    );
-    expect(disabledRoot.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "custom-overlay",
+      "ui-glass",
     );
     const disabledEl = disabled.find("textarea")
       .element as HTMLTextAreaElement;

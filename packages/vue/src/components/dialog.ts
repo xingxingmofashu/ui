@@ -1,5 +1,5 @@
 import {
-  Dialog as UIDialog,
+  Dialog,
   DialogBackdrop as UIDialogBackdrop,
   DialogClose as UIDialogClose,
   DialogContent as UIDialogContent,
@@ -8,136 +8,58 @@ import {
   DialogTitle as UIDialogTitle,
   DialogTrigger as UIDialogTrigger,
   DialogViewport as UIDialogViewport,
-  createDialogController,
 } from "@ui-sdk/vue/dialog";
-import { cn, type ClassValue } from "cn";
-import {
-  defineComponent,
-  h,
-  normalizeClass,
-  type Component,
-  type PropType,
-  type VNode,
-} from "vue";
-import { type VariantProps } from "tailwind-variants";
+import { cn } from "cn";
+import { defineComponent, h, normalizeClass } from "vue";
 
 import buttonTheme from "@xingxingmofashu/ui/theme/button";
 import theme from "@xingxingmofashu/ui/theme/dialog";
 
-type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
-type DialogUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
-type ButtonUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
+const DialogBackdrop = defineComponent<typeof UIDialogBackdrop>({
+  name: "DialogBackdrop",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
 
-type StyledComponent<C, ExtraProps> = C extends abstract new (
-  ...args: any[]
-) => infer Instance
-  ? new (...args: any[]) => Omit<Instance, "$props"> & {
-      $props: (Instance extends { $props: infer Props } ? Props : {}) &
-        ExtraProps;
-    }
-  : C;
+      return h(
+        UIDialogBackdrop,
+        {
+          ...attrs,
+          class: cn(styles.backdrop(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
 
-type SlotProps = Record<string, unknown>;
+const DialogViewport = defineComponent<typeof UIDialogViewport>({
+  name: "DialogViewport",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
 
-function styledPart<C extends Component>(
-  name: string,
-  component: C,
-  getTheme: () => string,
-) {
-  return defineComponent({
-    name,
-    inheritAttrs: false,
-    setup(_, { attrs, slots }) {
-      return () =>
-        h(
-          component,
-          {
-            ...attrs,
-            class: cn(getTheme(), normalizeClass(attrs.class)),
-          },
-          slots,
-        );
-    },
-  }) as unknown as C;
-}
+      return h(
+        UIDialogViewport,
+        {
+          ...attrs,
+          class: cn(styles.viewport(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
 
-const Dialog = UIDialog;
-
-const DialogBackdrop = styledPart(
-  "DialogBackdrop",
-  UIDialogBackdrop,
-  () => theme().backdrop(),
-);
-
-const DialogViewport = styledPart(
-  "DialogViewport",
-  UIDialogViewport,
-  () => theme().viewport(),
-);
-
-const DialogTitle = styledPart(
-  "DialogTitle",
-  UIDialogTitle,
-  () => theme().title(),
-);
-
-const DialogDescription = styledPart(
-  "DialogDescription",
-  UIDialogDescription,
-  () => theme().description(),
-);
-
-const DialogShortcut = styledPart(
-  "DialogShortcut",
-  UIDialogShortcut,
-  () => theme().shortcut(),
-);
-
-const DialogContent = defineComponent({
+const DialogContent = defineComponent<typeof UIDialogContent>({
   name: "DialogContent",
   inheritAttrs: false,
-  props: {
-    ui: {
-      type: Object as PropType<DialogUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
       const styles = theme();
       const { default: defaultSlot, ...otherSlots } = slots;
-
-      const mergedSlots = {
-        ...otherSlots,
-        default: (slotProps: SlotProps): VNode[] => [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.glass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.overlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
-          h(
-            "div",
-            { "data-ui-slot": "content", class: styles.content() },
-            defaultSlot?.(slotProps) ?? [],
-          ),
-        ],
-      };
 
       return h(
         UIDialogContent,
@@ -145,74 +67,82 @@ const DialogContent = defineComponent({
           ...attrs,
           class: cn(styles.popup(), normalizeClass(attrs.class)),
         },
-        mergedSlots,
+        {
+          ...otherSlots,
+          default: (slotProps: Record<string, unknown>) => [
+            h(
+              "span",
+              {
+                "aria-hidden": "true",
+                "data-ui-slot": "glass",
+                class: styles.glass(),
+              },
+              [
+                h("span", {
+                  "aria-hidden": "true",
+                  "data-ui-slot": "overlay",
+                  class: styles.overlay(),
+                }),
+              ],
+            ),
+            defaultSlot?.(slotProps),
+          ],
+        },
       );
     };
   },
-}) as unknown as StyledComponent<typeof UIDialogContent, { ui?: DialogUI }>;
+});
 
-function buttonSlots(
-  slots: Record<string, ((props?: SlotProps) => VNode[]) | undefined>,
-  props: { size?: ButtonSize; ui?: ButtonUI },
-) {
-  const styles = buttonTheme({ size: props.size });
-  const { default: defaultSlot, ...otherSlots } = slots;
+const DialogTitle = defineComponent<typeof UIDialogTitle>({
+  name: "DialogTitle",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
 
-  return {
-    ...otherSlots,
-    default: (slotProps: SlotProps): VNode[] => {
-      const content = defaultSlot?.(slotProps) ?? [];
+      return h(
+        UIDialogTitle,
+        {
+          ...attrs,
+          class: cn(styles.title(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
 
-      return [
-        h("span", { "data-ui-slot": "base", class: styles.base() }, [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.glass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.overlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
-          content.length > 0
-            ? h(
-                "span",
-                { "data-ui-slot": "label", class: styles.label() },
-                content,
-              )
-            : null,
-        ]),
-      ];
-    },
-  };
-}
+const DialogDescription = defineComponent<typeof UIDialogDescription>({
+  name: "DialogDescription",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
 
-const DialogTrigger = defineComponent({
+      return h(
+        UIDialogDescription,
+        {
+          ...attrs,
+          class: cn(styles.description(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+const DialogTrigger = defineComponent<typeof UIDialogTrigger>({
   name: "DialogTrigger",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<ButtonSize>,
-      default: undefined,
-    },
-    ui: {
-      type: Object as PropType<ButtonUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = buttonTheme({ size: props.size });
+      const styles = buttonTheme();
 
       if (slots.render) {
         return h(UIDialogTrigger, attrs, slots);
       }
+
+      const { default: defaultSlot, ...otherSlots } = slots;
 
       return h(
         UIDialogTrigger,
@@ -220,35 +150,44 @@ const DialogTrigger = defineComponent({
           ...attrs,
           class: cn(styles.root(), normalizeClass(attrs.class)),
         },
-        buttonSlots(slots, props),
+        {
+          ...otherSlots,
+          default: (slotProps: Record<string, unknown>) => [
+            h(
+              "span",
+              {
+                "aria-hidden": "true",
+                "data-ui-slot": "glass",
+                class: styles.glass(),
+              },
+              [
+                h("span", {
+                  "aria-hidden": "true",
+                  "data-ui-slot": "overlay",
+                  class: styles.overlay(),
+                }),
+              ],
+            ),
+            defaultSlot?.(slotProps),
+          ],
+        },
       );
     };
   },
-}) as unknown as StyledComponent<
-  typeof UIDialogTrigger,
-  { size?: ButtonSize; ui?: ButtonUI }
->;
+});
 
-const DialogClose = defineComponent({
+const DialogClose = defineComponent<typeof UIDialogClose>({
   name: "DialogClose",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<ButtonSize>,
-      default: undefined,
-    },
-    ui: {
-      type: Object as PropType<ButtonUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = buttonTheme({ size: props.size });
+      const styles = buttonTheme();
 
       if (slots.render) {
         return h(UIDialogClose, attrs, slots);
       }
+
+      const { default: defaultSlot, ...otherSlots } = slots;
 
       return h(
         UIDialogClose,
@@ -256,14 +195,50 @@ const DialogClose = defineComponent({
           ...attrs,
           class: cn(styles.root(), normalizeClass(attrs.class)),
         },
-        buttonSlots(slots, props),
+        {
+          ...otherSlots,
+          default: (slotProps: Record<string, unknown>) => [
+            h(
+              "span",
+              {
+                "aria-hidden": "true",
+                "data-ui-slot": "glass",
+                class: styles.glass(),
+              },
+              [
+                h("span", {
+                  "aria-hidden": "true",
+                  "data-ui-slot": "overlay",
+                  class: styles.overlay(),
+                }),
+              ],
+            ),
+            defaultSlot?.(slotProps),
+          ],
+        },
       );
     };
   },
-}) as unknown as StyledComponent<
-  typeof UIDialogClose,
-  { size?: ButtonSize; ui?: ButtonUI }
->;
+});
+
+const DialogShortcut = defineComponent<typeof UIDialogShortcut>({
+  name: "DialogShortcut",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
+
+      return h(
+        UIDialogShortcut,
+        {
+          ...attrs,
+          class: cn(styles.shortcut(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
 
 export {
   Dialog,
@@ -275,6 +250,5 @@ export {
   DialogTitle,
   DialogTrigger,
   DialogViewport,
-  createDialogController,
 };
-export type { DialogUI, ButtonUI };
+export * from "@ui-sdk/vue/dialog";

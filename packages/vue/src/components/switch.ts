@@ -1,67 +1,18 @@
 import {
   Switch as UISwitch,
   SwitchThumb as UISwitchThumb,
-  createSwitchController,
 } from "@ui-sdk/vue/switch";
 import { cn } from "cn";
-import {
-  defineComponent,
-  h,
-  normalizeClass,
-  type Component,
-  type PropType,
-} from "vue";
-import { type VariantProps } from "tailwind-variants";
+import { defineComponent, h, normalizeClass } from "vue";
 
 import theme from "@xingxingmofashu/ui/theme/switch";
 
-type SwitchSize = NonNullable<VariantProps<typeof theme>["size"]>;
-
-type StyledComponent<C, ExtraProps, ExtraSlots = {}> = C extends abstract new (
-  ...args: any[]
-) => infer Instance
-  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
-      $props: (Instance extends { $props: infer Props } ? Props : {}) &
-        ExtraProps;
-      $slots: (Instance extends { $slots: infer Slots } ? Slots : {}) &
-        ExtraSlots;
-    }
-  : C;
-
-function styledPart<C extends Component>(
-  name: string,
-  component: C,
-  getTheme: () => string,
-) {
-  return defineComponent({
-    name,
-    inheritAttrs: false,
-    setup(_, { attrs, slots }) {
-      return () =>
-        h(
-          component,
-          {
-            ...attrs,
-            class: cn(getTheme(), normalizeClass(attrs.class)),
-          },
-          slots,
-        );
-    },
-  }) as unknown as C;
-}
-
-const Switch = defineComponent({
+const Switch = defineComponent<typeof UISwitch>({
   name: "Switch",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<SwitchSize>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = theme({ size: props.size });
+      const styles = theme();
 
       return h(
         UISwitch,
@@ -73,13 +24,26 @@ const Switch = defineComponent({
       );
     };
   },
-}) as unknown as StyledComponent<typeof UISwitch, { size?: SwitchSize }>;
+});
 
-const SwitchThumb = styledPart(
-  "SwitchThumb",
-  UISwitchThumb,
-  () => theme().thumb(),
-);
+const SwitchThumb = defineComponent<typeof UISwitchThumb>({
+  name: "SwitchThumb",
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    return () => {
+      const styles = theme();
 
-export { Switch, SwitchThumb, createSwitchController };
-export type { SwitchSize };
+      return h(
+        UISwitchThumb,
+        {
+          ...attrs,
+          class: cn(styles.thumb(), normalizeClass(attrs.class)),
+        },
+        slots,
+      );
+    };
+  },
+});
+
+export { Switch, SwitchThumb };
+export * from "@ui-sdk/vue/switch";

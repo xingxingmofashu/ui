@@ -18,7 +18,6 @@ describe("v2 Vue Switch", () => {
           h("label", [
             h(Switch, {
               "aria-label": "Airplane mode",
-              size: "lg",
               class: "consumer-class",
             }, { default: () => h(SwitchThumb) }),
             " Airplane mode",
@@ -29,12 +28,13 @@ describe("v2 Vue Switch", () => {
 
     const control = wrapper.find('[data-slot="switch"]');
     expect(control.exists()).toBe(true);
-    expect(control.classes()).toContain("ui-glass");
     expect(control.classes()).toContain("consumer-class");
-    expect(control.attributes("class")).toContain("--ui-switch-width:52px");
+    expect(control.classes()).toContain("relative");
+    expect(control.attributes("class")).toContain("--ui-input:transparent");
     const thumb = wrapper.find('[data-slot="switch-thumb"]');
     expect(thumb.exists()).toBe(true);
     expect(thumb.classes()).toContain("bg-ui-surface");
+    expect(thumb.attributes("class")).toContain("box-shadow");
 
     await control.trigger("click");
     await nextTick();

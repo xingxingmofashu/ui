@@ -21,7 +21,7 @@ import {
           Anyone with the link can view it.
         </PopoverDescription>
         <div class="mt-3 flex justify-end">
-          <PopoverClose size="sm">Done</PopoverClose>
+          <PopoverClose>Done</PopoverClose>
         </div>
       </PopoverContent>
     </Popover>

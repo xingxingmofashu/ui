@@ -26,24 +26,16 @@ describe("v2 Vue Tooltip", () => {
         render: () =>
           h(Tooltip, { defaultOpen: true, shortcut: "mod+k" }, {
             default: () => [
-              h(
-                TooltipTrigger,
-                { size: "sm" },
-                {
-                  default: () => "Add to library",
-                },
-              ),
-              h(
-                TooltipContent,
-                { class: "content-class" },
-                {
-                  default: () => [
-                    h(TooltipArrow, { "data-testid": "arrow" }),
-                    "Add to library",
-                    h(TooltipShortcut),
-                  ],
-                },
-              ),
+              h(TooltipTrigger, null, {
+                default: () => "Add to library",
+              }),
+              h(TooltipContent, { class: "content-class" }, {
+                default: () => [
+                  h(TooltipArrow, { "data-testid": "arrow" }),
+                  "Add to library",
+                  h(TooltipShortcut),
+                ],
+              }),
             ],
           }),
       },
@@ -61,20 +53,26 @@ describe("v2 Vue Tooltip", () => {
     )!;
 
     expect(tooltip).toHaveAttribute("data-slot", "tooltip-content");
-    expect(tooltip).toHaveClass(
-      "rounded-full",
-      "bg-ui-ink",
-      "text-ui-surface",
-      "content-class",
+    expect(tooltip).toHaveClass("text-ui-ink", "content-class");
+    expect(tooltip.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "ui-glass",
+      "ui-glass-overlay",
+    );
+    expect(tooltip.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
+      "ui-glass-rim",
     );
     expect(tooltip.querySelector('[data-ui-slot="content"]')).toBeNull();
-    expect(
-      document.body.querySelector('[data-testid="arrow"]'),
-    ).toHaveClass("rotate-45", "bg-ui-ink");
-    expect(trigger).toHaveClass("rounded-full");
-    expect(trigger.querySelector('[data-ui-slot="label"]')).toHaveTextContent(
-      "Add to library",
+    const arrow = document.body.querySelector('[data-testid="arrow"]')!;
+    expect(arrow).toHaveClass(
+      "border-ui-glass-border",
+      "bg-ui-glass-overlay-surface",
     );
+    expect(trigger).toHaveAttribute("data-slot", "tooltip-trigger");
+    expect(trigger).toHaveTextContent("Add to library");
+    expect(trigger.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "ui-glass",
+    );
+    expect(tooltip).toHaveTextContent("Add to library");
     expect(findSlot(tooltip, "tooltip-shortcut")).toBeTruthy();
     expect(typeof createTooltipController).toBe("function");
   });

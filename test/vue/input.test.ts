@@ -14,7 +14,6 @@ enableAutoUnmount(afterEach);
 describe("v2 Vue Input", () => {
   it("renders a styled input and merges attrs", () => {
     const wrapper = mount(Input, {
-      props: { size: "sm" },
       attrs: {
         "aria-label": "Email",
         placeholder: "you@example.com",
@@ -26,7 +25,6 @@ describe("v2 Vue Input", () => {
 
     const root = wrapper.element as HTMLElement;
     expect(root.tagName).toBe("SPAN");
-    expect(root.className).toContain("--ui-input-height:32px");
     expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
       "ui-glass",
       "ui-glass-highlight",
@@ -38,6 +36,7 @@ describe("v2 Vue Input", () => {
     const input = wrapper.find("input").element as HTMLInputElement;
     expect(input).toHaveAttribute("data-slot", "input");
     expect(input).toHaveClass("consumer-class");
+    expect(input.className).toContain("--ui-background:transparent");
     expect(input).toHaveAttribute("placeholder", "you@example.com");
     expect(input).toHaveStyle({ marginTop: "4px" });
   });
@@ -50,7 +49,6 @@ describe("v2 Vue Input", () => {
           h(
             InputGroup,
             {
-              size: "lg",
               class: "group-class",
               "data-testid": "group",
             },
@@ -79,9 +77,9 @@ describe("v2 Vue Input", () => {
     const group = wrapper.find('[data-testid="group"]');
     expect(group.attributes("data-slot")).toBe("input-group");
     expect(group.classes()).toContain("group-class");
-    expect(group.attributes("class")).toContain("--ui-input-height:40px");
     const glass = group.find('[data-ui-slot="glass"]');
     expect(glass.classes()).toContain("ui-glass");
+    expect(glass.classes()).toContain("ui-glass-highlight");
     expect(glass.find('[data-ui-slot="overlay"]').classes()).toContain(
       "ui-glass-rim",
     );
@@ -100,11 +98,8 @@ describe("v2 Vue Input", () => {
     expect(value.value).toBe("");
   });
 
-  it("supports disabled state, default values, and decoration overrides", () => {
+  it("supports disabled state and default values", () => {
     const wrapper = mount(Input, {
-      props: {
-        ui: { glass: "custom-glass", overlay: "custom-overlay" },
-      },
       attrs: {
         "aria-label": "Name",
         defaultValue: "Ada",
@@ -114,12 +109,7 @@ describe("v2 Vue Input", () => {
     });
 
     const root = wrapper.element as HTMLElement;
-    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "custom-glass",
-    );
-    expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "custom-overlay",
-    );
+    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass("ui-glass");
 
     const input = wrapper.find("input").element as HTMLInputElement;
     expect(input.value).toBe("Ada");

@@ -2,54 +2,18 @@ import {
   Input as UIInput,
   InputClear as UIInputClear,
   InputGroup as UIInputGroup,
-  createInputController,
 } from "@ui-sdk/vue/input";
-import { cn, type ClassValue } from "cn";
-import {
-  defineComponent,
-  h,
-  normalizeClass,
-  type PropType,
-  type VNode,
-} from "vue";
-import { type VariantProps } from "tailwind-variants";
+import { cn } from "cn";
+import { defineComponent, h, normalizeClass } from "vue";
 
 import theme from "@xingxingmofashu/ui/theme/input";
 
-type InputSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type InputUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
-type SlotProps = Record<string, unknown>;
-
-type StyledComponent<C, ExtraProps, ExtraSlots = {}> = C extends abstract new (
-  ...args: any[]
-) => infer Instance
-  ? new (...args: any[]) => Omit<Instance, "$props" | "$slots"> & {
-      $props: (Instance extends { $props: infer Props } ? Props : {}) &
-        ExtraProps;
-      $slots: (Instance extends { $slots: infer Slots } ? Slots : {}) &
-        ExtraSlots;
-    }
-  : C;
-
-const Input = defineComponent({
+const Input = defineComponent<typeof UIInput>({
   name: "Input",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<InputSize>,
-      default: undefined,
-    },
-    ui: {
-      type: Object as PropType<InputUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = theme({ size: props.size });
+      const styles = theme();
 
       return h("span", { class: styles.root() }, [
         h(
@@ -57,13 +21,13 @@ const Input = defineComponent({
           {
             "aria-hidden": "true",
             "data-ui-slot": "glass",
-            class: cn(styles.glass(), props.ui?.glass),
+            class: styles.glass(),
           },
           [
             h("span", {
               "aria-hidden": "true",
               "data-ui-slot": "overlay",
-              class: cn(styles.overlay(), props.ui?.overlay),
+              class: styles.overlay(),
             }),
           ],
         ),
@@ -78,50 +42,15 @@ const Input = defineComponent({
       ]);
     };
   },
-}) as unknown as StyledComponent<
-  typeof UIInput,
-  { size?: InputSize; ui?: InputUI }
->;
+});
 
-const InputGroup = defineComponent({
+const InputGroup = defineComponent<typeof UIInputGroup>({
   name: "InputGroup",
   inheritAttrs: false,
-  props: {
-    size: {
-      type: String as PropType<InputSize>,
-      default: undefined,
-    },
-    ui: {
-      type: Object as PropType<InputUI>,
-      default: undefined,
-    },
-  },
-  setup(props, { attrs, slots }) {
+  setup(_, { attrs, slots }) {
     return () => {
-      const styles = theme({ size: props.size });
+      const styles = theme();
       const { default: defaultSlot, ...otherSlots } = slots;
-
-      const mergedSlots = {
-        ...otherSlots,
-        default: (slotProps: SlotProps): VNode[] => [
-          h(
-            "span",
-            {
-              "aria-hidden": "true",
-              "data-ui-slot": "glass",
-              class: cn(styles.groupGlass(), props.ui?.glass),
-            },
-            [
-              h("span", {
-                "aria-hidden": "true",
-                "data-ui-slot": "overlay",
-                class: cn(styles.groupOverlay(), props.ui?.overlay),
-              }),
-            ],
-          ),
-          ...(defaultSlot?.(slotProps) ?? []),
-        ],
-      };
 
       return h(
         UIInputGroup,
@@ -129,16 +58,33 @@ const InputGroup = defineComponent({
           ...attrs,
           class: cn(styles.group(), normalizeClass(attrs.class)),
         },
-        mergedSlots,
+        {
+          ...otherSlots,
+          default: (slotProps: Record<string, unknown>) => [
+            h(
+              "span",
+              {
+                "aria-hidden": "true",
+                "data-ui-slot": "glass",
+                class: styles.groupGlass(),
+              },
+              [
+                h("span", {
+                  "aria-hidden": "true",
+                  "data-ui-slot": "overlay",
+                  class: styles.groupOverlay(),
+                }),
+              ],
+            ),
+            defaultSlot?.(slotProps),
+          ],
+        },
       );
     };
   },
-}) as unknown as StyledComponent<
-  typeof UIInputGroup,
-  { size?: InputSize; ui?: InputUI }
->;
+});
 
-const InputClear = defineComponent({
+const InputClear = defineComponent<typeof UIInputClear>({
   name: "InputClear",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
@@ -155,7 +101,7 @@ const InputClear = defineComponent({
       );
     };
   },
-}) as unknown as StyledComponent<typeof UIInputClear, {}>;
+});
 
-export { Input, InputClear, InputGroup, createInputController };
-export type { InputSize, InputUI };
+export { Input, InputClear, InputGroup };
+export * from "@ui-sdk/vue/input";

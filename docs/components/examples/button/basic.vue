@@ -10,7 +10,7 @@ const count = ref(0);
   <div class="flex w-full flex-col items-center gap-4">
     <div class="flex flex-wrap items-center justify-center gap-3">
       <Button @click="count += 1">Add one</Button>
-      <Button size="sm" :disabled="count === 0" @click="count = 0">
+      <Button :disabled="count === 0" @click="count = 0">
         Reset
       </Button>
     </div>

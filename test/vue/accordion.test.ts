@@ -1,6 +1,6 @@
 import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it } from "vitest";
-import { h, nextTick, type VNodeChild } from "vue";
+import { h, nextTick } from "vue";
 
 import {
   Accordion,
@@ -12,29 +12,15 @@ import {
 
 enableAutoUnmount(afterEach);
 
-function renderAccordion(
-  options: {
-    size?: "sm" | "md";
-    indicator?: VNodeChild;
-    triggerUI?: { indicator?: string; indicatorIcon?: string };
-  } = {},
-) {
+function renderAccordion() {
   return mount(Accordion, {
-    props: { defaultValue: ["shipping"], size: options.size },
+    props: { defaultValue: ["shipping"] },
     slots: {
       default: () => [
         h(AccordionItem, { value: "shipping" }, {
           default: () => [
             h(AccordionHeader, null, {
-              default: () =>
-                h(
-                  AccordionTrigger,
-                  {
-                    indicator: options.indicator,
-                    ui: options.triggerUI,
-                  },
-                  { default: () => "Shipping" },
-                ),
+              default: () => h(AccordionTrigger, null, { default: () => "Shipping" }),
             }),
             h(AccordionPanel, null, {
               default: () => "Arrives in five days.",
@@ -58,13 +44,14 @@ function renderAccordion(
 
 describe("v2 Vue Accordion", () => {
   it("renders UI SDK accordion parts with theme classes and decoration", () => {
-    const wrapper = renderAccordion({ size: "sm" });
+    const wrapper = renderAccordion();
     const root = wrapper.element;
 
     expect(root).toHaveAttribute("data-slot", "accordion");
-    expect(root).toHaveClass("rounded-[1.5rem]");
-    expect(root).toHaveClass("[--ui-accordion-trigger-height:40px]");
-    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass("ui-glass");
+    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "ui-glass",
+      "ui-glass-highlight",
+    );
     expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
       "ui-glass-rim",
     );
@@ -77,7 +64,6 @@ describe("v2 Vue Accordion", () => {
 
     const panel = wrapper.get('[data-slot="accordion-panel"]');
     expect(panel.text()).toContain("Arrives in five days.");
-    expect(panel.classes()).toContain("h-[var(--accordion-panel-height)]");
   });
 
   it("toggles panels through the SDK behavior", async () => {
@@ -90,24 +76,6 @@ describe("v2 Vue Accordion", () => {
     await nextTick();
     expect(returns.attributes("data-open")).toBeDefined();
     expect(shipping.attributes("data-open")).toBeUndefined();
-  });
-
-  it("supports indicator overrides and ui decoration", () => {
-    const hidden = renderAccordion({ indicator: false });
-    expect(
-      hidden
-        .get("button")
-        .find('[data-ui-slot="indicator"]')
-        .exists(),
-    ).toBe(false);
-
-    const custom = renderAccordion({
-      indicator: "!",
-      triggerUI: { indicator: "indicator-class" },
-    });
-    const indicator = custom.get('[data-ui-slot="indicator"]');
-    expect(indicator.classes()).toContain("indicator-class");
-    expect(indicator.text()).toBe("!");
   });
 
   it("merges class attrs into the accordion root", () => {

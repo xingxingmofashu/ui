@@ -50,25 +50,26 @@ describe("v2 Vue Field", () => {
     const label = wrapper.find("label");
     expect(label.attributes("data-slot")).toBe("field-label");
     expect(label.classes()).toContain("label-class");
-    expect(label.classes()).toContain("data-invalid:text-ui-danger");
 
     const input = wrapper.find("input");
     expect(input.attributes("aria-invalid")).toBe("true");
     const describedBy = input.attributes("aria-describedby") ?? "";
     const describedText = describedBy
       .split(" ")
-      .map((id) => wrapper.element.ownerDocument.getElementById(id)?.textContent ?? "")
+      .map(
+        (id) =>
+          wrapper.element.ownerDocument.getElementById(id)?.textContent ?? "",
+      )
       .join(" ");
     expect(describedText).toContain("Help text");
     expect(describedText).toContain("Invalid email");
 
     const description = wrapper.find('[data-slot="field-description"]');
+    expect(description.attributes("data-slot")).toBe("field-description");
     expect(description.classes()).toContain("desc-class");
-    expect(description.classes()).toContain("text-ui-ink/65");
 
     const error = wrapper.find('[data-slot="field-error"]');
     expect(error.classes()).toContain("error-class");
-    expect(error.classes()).toContain("text-ui-danger");
   });
 
   it("marks disabled fields and disables the control", () => {
@@ -89,7 +90,6 @@ describe("v2 Vue Field", () => {
 
     const label = wrapper.find("label");
     expect(label.attributes("data-disabled")).toBe("");
-    expect(label.classes()).toContain("data-disabled:opacity-60");
 
     const input = wrapper.find("input");
     expect((input.element as HTMLInputElement).disabled).toBe(true);
@@ -106,7 +106,9 @@ describe("v2 Vue Field", () => {
         attrs: { class: "set-class", "data-testid": "set" },
         slots: {
           default: () => [
-            h(FieldLegend, { class: "legend-class" }, { default: () => "Address" }),
+            h(FieldLegend, { class: "legend-class" }, {
+              default: () => "Address",
+            }),
             h(FieldDescription, null, { default: () => "Set description" }),
             h(
               FieldGroup,
@@ -139,7 +141,6 @@ describe("v2 Vue Field", () => {
     const legend = wrapper.find("legend");
     expect(legend.attributes("data-slot")).toBe("field-legend");
     expect(legend.classes()).toContain("legend-class");
-    expect(legend.classes()).toContain("text-base");
 
     const group = wrapper.find('[data-testid="group"]');
     expect(group.attributes("data-slot")).toBe("field-group");
@@ -148,12 +149,7 @@ describe("v2 Vue Field", () => {
     const control = wrapper.find('[data-testid="control"]');
     expect(control.element.tagName).toBe("INPUT");
     expect(control.classes()).toContain("control-class");
-    const controlRoot = control.element.parentElement as HTMLElement;
-    expect(controlRoot.className).toContain("--ui-field-control-height:36px");
-    expect(controlRoot.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "ui-glass",
-      "ui-glass-highlight",
-    );
+    expect(control.attributes("class")).toContain("backdrop-blur");
     expect(control.element).toBeDisabled();
   });
 
@@ -179,7 +175,6 @@ describe("v2 Vue Field", () => {
 
     const label = wrapper.find('[data-testid="render-label"]');
     expect(label.attributes("data-slot")).toBe("field-label");
-    expect(label.classes()).toContain("text-ui-ink");
     expect(label.text()).toBe("Off");
     expect(typeof useFieldControl).toBe("function");
   });

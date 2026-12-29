@@ -15,7 +15,7 @@ import {
   <Dialog>
     <DialogTrigger>
       <template #render="{ props }">
-        <Button v-bind="props" size="sm">Open settings</Button>
+        <Button v-bind="props">Open settings</Button>
       </template>
     </DialogTrigger>
     <DialogBackdrop />

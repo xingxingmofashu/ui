@@ -1,4 +1,4 @@
-import { mount, enableAutoUnmount } from "@vue/test-utils";
+import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { h, nextTick } from "vue";
 
@@ -25,47 +25,43 @@ describe("v2 Vue Button", () => {
     expect(button.tagName).toBe("BUTTON");
     expect(button).toHaveAttribute("data-slot", "button");
     expect(button).toHaveAttribute("aria-label", "Save");
-    expect(button).toHaveClass("rounded-full");
+    expect(button).not.toHaveClass("rounded-full", "bg-transparent");
     expect(slot(button, "glass")).toHaveClass("ui-glass");
     expect(slot(button, "overlay")).toHaveClass("ui-glass-rim");
-    expect(slot(button, "label")).toHaveTextContent("Save");
+    expect(button).toHaveTextContent("Save");
   });
 
-  it("supports size, named icon slots, and ui overrides", () => {
+  it("forwards SDK props and renders children directly", () => {
     const wrapper = mount(Button, {
-      props: {
-        size: "sm",
-        ui: { glass: "custom-glass", overlay: "custom-overlay" },
+      attrs: {
+        "aria-label": "Next",
+        disabled: true,
+        focusableWhenDisabled: true,
       },
       slots: {
-        default: () => "Next",
-        leading: () => h("svg", { "data-testid": "leading" }),
-        trailing: () => h("svg", { "data-testid": "trailing" }),
+        default: () => [h("svg", { "data-testid": "icon" }), "Next"],
       },
     });
 
     const button = wrapper.element;
-    expect(slot(button, "base")).toHaveClass("h-7");
-    expect(slot(button, "glass")).toHaveClass("custom-glass");
-    expect(slot(button, "overlay")).toHaveClass("custom-overlay");
-    expect(slot(button, "leading-icon")).toHaveAttribute("aria-hidden", "true");
-    expect(slot(button, "trailing-icon")).toHaveAttribute("aria-hidden", "true");
-    expect(
-      button.querySelector('[data-testid="leading"]'),
-    ).toBeTruthy();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveAttribute("data-disabled");
+    expect(button).toHaveTextContent("Next");
+    expect(button.querySelector('[data-testid="icon"]')).toBeTruthy();
   });
 
-  it("merges class and style attrs reactively", async () => {
+  it("merges class and style attrs reactively", () => {
     const wrapper = mount(Button, {
       attrs: { class: "consumer-class", style: "color: red" },
       slots: { default: () => "Save" },
     });
 
-    expect(wrapper.element).toHaveClass("consumer-class");
+    expect(wrapper.element).toHaveClass(
+      "consumer-class",
+      "relative",
+      "isolate",
+    );
     expect(wrapper.element).toHaveStyle({ color: "rgb(255, 0, 0)" });
-
-    await wrapper.setProps({ size: "lg" });
-    expect(slot(wrapper.element, "base")).toHaveClass("h-9");
   });
 
   it("handles clicks and asynchronous pending state", async () => {
@@ -102,6 +98,7 @@ describe("v2 Vue Button", () => {
 
     expect(wrapper.element.tagName).toBe("A");
     expect(wrapper.element).toHaveAttribute("href", "/next");
-    expect(slot(wrapper.element, "label")).toHaveTextContent("Next");
+    expect(wrapper.element).toHaveTextContent("Next");
+    expect(slot(wrapper.element, "glass")).toHaveClass("ui-glass");
   });
 });

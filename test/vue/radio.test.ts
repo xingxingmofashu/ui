@@ -32,7 +32,7 @@ describe("v2 Vue Radio", () => {
               default: () =>
                 ["standard", "express"].map((speed) =>
                   h("label", { key: speed }, [
-                    h(Radio, { value: speed, size: "sm" }, {
+                    h(Radio, { value: speed }, {
                       default: () => h(RadioIndicator),
                     }),
                     speed,
@@ -49,11 +49,12 @@ describe("v2 Vue Radio", () => {
     expect(group.classes()).toContain("group-class");
 
     const radios = wrapper.findAll('[data-slot="radio"]');
-    expect(radios[0].classes()).toContain("ui-glass");
-    expect(radios[0].attributes("class")).toContain("--ui-radio-size:18px");
+    expect(radios[0].find('[data-ui-slot="glass"]').classes()).toContain(
+      "ui-glass",
+    );
     expect(radios[0].attributes("data-checked")).toBe("");
     const indicator = radios[0].find('[data-slot="radio-indicator"]');
-    expect(indicator.classes()).toContain("bg-ui-ink");
+    expect(indicator.exists()).toBe(true);
 
     await radios[1].trigger("click");
     await nextTick();

@@ -655,13 +655,11 @@ onBeforeUnmount(() => {
             />
             Auto-run
           </label>
-          <Button size="sm" @click="runCurrent">
-            <template #leading>
-              <ReplIcon
-                :name="status === 'running' ? 'loader' : 'play'"
-                :class="status === 'running' ? 'animate-spin' : ''"
-              />
-            </template>
+          <Button @click="runCurrent">
+            <ReplIcon
+              :name="status === 'running' ? 'loader' : 'play'"
+              :class="status === 'running' ? 'animate-spin' : ''"
+            />
             {{ status === "running" ? "Running" : "Run" }}
           </Button>
         </div>

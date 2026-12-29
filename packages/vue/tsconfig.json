@@ -9,7 +9,13 @@
     "noEmit": true,
     "isolatedModules": true,
     "esModuleInterop": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "paths": {
+      "@xingxingmofashu/ui/theme/*": ["../core/src/theme/*"],
+      "@xingxingmofashu/ui/utils/tv": ["../core/src/utils/tv.ts"],
+      "@xingxingmofashu/ui/vue": ["./src/index.ts"],
+      "@xingxingmofashu/ui/vue/*": ["./src/components/*"]
+    }
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]

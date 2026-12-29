@@ -32,22 +32,18 @@ describe("v2 Vue Popover", () => {
           h(Popover, { defaultOpen: true }, {
             default: () => [
               h(PopoverTrigger, null, { default: () => "Share" }),
-              h(
-                PopoverContent,
-                { class: "content-class", ui: { glass: "glass-class" } },
-                {
-                  default: () => [
-                    h(PopoverArrow, { "data-testid": "arrow" }),
-                    h(PopoverTitle, null, {
-                      default: () => "Share this document",
-                    }),
-                    h(PopoverDescription, null, {
-                      default: () => "Anyone with the link can view it.",
-                    }),
-                    h(PopoverClose, null, { default: () => "Done" }),
-                  ],
-                },
-              ),
+              h(PopoverContent, { class: "content-class" }, {
+                default: () => [
+                  h(PopoverArrow, { "data-testid": "arrow" }),
+                  h(PopoverTitle, null, {
+                    default: () => "Share this document",
+                  }),
+                  h(PopoverDescription, null, {
+                    default: () => "Anyone with the link can view it.",
+                  }),
+                  h(PopoverClose, null, { default: () => "Done" }),
+                ],
+              }),
             ],
           }),
       },
@@ -65,25 +61,24 @@ describe("v2 Vue Popover", () => {
     const close = findSlot(dialog, "popover-close")!;
 
     expect(dialog).toHaveAttribute("data-slot", "popover-content");
-    expect(dialog).toHaveClass("rounded-[1.25rem]", "content-class");
+    expect(dialog).toHaveClass("content-class");
     expect(dialog.querySelector('[data-ui-slot="glass"]')).toHaveClass(
       "ui-glass",
-      "glass-class",
     );
     expect(dialog.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
       "ui-glass-rim",
     );
-    expect(dialog.querySelector('[data-ui-slot="content"]')).toHaveClass("p-4");
     expect(dialog).toHaveAttribute("aria-labelledby", title.id);
     expect(dialog).toHaveAttribute("aria-describedby", description.id);
-    expect(title).toHaveClass("font-semibold", "text-base");
-    expect(description).toHaveClass("opacity-85");
-    expect(
-      document.body.querySelector('[data-testid="arrow"]'),
-    ).toHaveClass("rotate-45");
-    expect(close).toHaveClass("rounded-full");
-    expect(close.querySelector('[data-ui-slot="label"]')).toHaveTextContent(
-      "Done",
+    expect(description).toHaveAttribute("data-slot", "popover-description");
+    const arrow = document.body.querySelector('[data-testid="arrow"]')!;
+    expect(arrow).toHaveClass(
+      "before:border-t-ui-glass-border",
+      "after:border-t-ui-glass-overlay-surface",
+    );
+    expect(close).toHaveTextContent("Done");
+    expect(close.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "ui-glass",
     );
     expect(typeof createPopoverController).toBe("function");
   });

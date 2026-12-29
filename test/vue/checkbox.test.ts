@@ -13,47 +13,54 @@ import {
 enableAutoUnmount(afterEach);
 
 describe("v2 Vue Checkbox", () => {
-  it("renders a styled checkbox, default indicator, and toggles", async () => {
+  it("renders a styled checkbox, merges attrs, and toggles", async () => {
     const wrapper = mount(
       {
         render: () =>
-          h(Checkbox, {
-            "aria-label": "Accept terms",
-            size: "sm",
-            class: "consumer-class",
-            defaultChecked: true,
-          }, {
-            default: () => h(CheckboxIndicator),
-          }),
+          h(
+            Checkbox,
+            {
+              "aria-label": "Accept terms",
+              class: "consumer-class",
+              defaultChecked: true,
+            },
+            {
+              default: () => h(CheckboxIndicator),
+            },
+          ),
       },
       { attachTo: document.body },
     );
 
     const checkbox = wrapper.find('[data-slot="checkbox"]');
     expect(checkbox.attributes("data-slot")).toBe("checkbox");
-    expect(checkbox.classes()).toContain("ui-glass");
     expect(checkbox.classes()).toContain("consumer-class");
-    expect(checkbox.attributes("class")).toContain("--ui-checkbox-size:18px");
+    expect(checkbox.find('[data-ui-slot="glass"]').classes()).toContain(
+      "ui-glass",
+    );
     expect(checkbox.attributes("data-checked")).toBe("");
     const indicator = wrapper.find('[data-slot="checkbox-indicator"]');
     expect(indicator.exists()).toBe(true);
-    expect(indicator.find("svg").exists()).toBe(true);
 
     await checkbox.trigger("click");
     await nextTick();
     expect(checkbox.attributes("data-unchecked")).toBe("");
   });
 
-  it("renders the indeterminate icon and custom indicator content", () => {
+  it("renders indeterminate state and custom indicator content", () => {
     const mixed = mount(
       {
         render: () =>
-          h(Checkbox, {
-            "aria-label": "Mixed",
-            defaultChecked: "indeterminate",
-          }, {
-            default: () => h(CheckboxIndicator, { "data-testid": "indicator" }),
-          }),
+          h(
+            Checkbox,
+            {
+              "aria-label": "Mixed",
+              defaultChecked: "indeterminate",
+            },
+            {
+              default: () => h(CheckboxIndicator, { "data-testid": "indicator" }),
+            },
+          ),
       },
       { attachTo: document.body },
     );
@@ -61,17 +68,16 @@ describe("v2 Vue Checkbox", () => {
     const checkbox = mixed.find('[role="checkbox"]');
     expect(checkbox.attributes("data-indeterminate")).toBe("");
     expect(checkbox.attributes("aria-checked")).toBe("mixed");
-    expect(
-      mixed.find('[data-testid="indicator"] svg.lucide-minus').exists(),
-    ).toBe(true);
+    expect(mixed.find('[data-testid="indicator"]').exists()).toBe(true);
 
     const custom = mount(
       {
         render: () =>
           h(Checkbox, { "aria-label": "Custom", defaultChecked: true }, {
-            default: () => h(CheckboxIndicator, null, {
-              default: () => h("span", { "data-testid": "custom-icon" }, "✓"),
-            }),
+            default: () =>
+              h(CheckboxIndicator, null, {
+                default: () => h("span", { "data-testid": "custom-icon" }, "✓"),
+              }),
           }),
       },
       { attachTo: document.body },
@@ -127,7 +133,6 @@ describe("v2 Vue Checkbox", () => {
     expect(group.attributes("data-slot")).toBe("checkbox-group");
     expect(group.classes()).toContain("group-class");
 
-    const parent = wrapper.find('[role="checkbox"][aria-label], [role="checkbox"]');
     const checkboxes = wrapper.findAll('[role="checkbox"]');
     expect(checkboxes[0].attributes("aria-checked")).toBe("mixed");
 
@@ -139,7 +144,6 @@ describe("v2 Vue Checkbox", () => {
     await nextTick();
     expect(checkboxes[0].attributes("aria-checked")).toBe("false");
     expect(value.value).toEqual([]);
-    expect(parent).toBeTruthy();
   });
 
   it("supports disabled, readOnly, and exports controllers", () => {
@@ -158,7 +162,8 @@ describe("v2 Vue Checkbox", () => {
       { attachTo: document.body },
     );
 
-    const checkboxes = wrapper.findAll('[role="checkbox"]');
+    const checkboxes = wrapper.findAll('[data-slot="checkbox"]');
+    expect(checkboxes[0].attributes("aria-disabled")).toBe("true");
     expect(checkboxes[0].attributes("data-disabled")).toBe("");
     expect((checkboxes[0].element as HTMLButtonElement).disabled).toBe(true);
     expect(checkboxes[1].attributes("data-readonly")).toBe("");
