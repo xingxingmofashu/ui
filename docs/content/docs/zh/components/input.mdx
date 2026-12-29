@@ -54,14 +54,4 @@ import { Input, InputClear, InputGroup } from "@xingxingmofashu/ui/vue/input";
 </Tab>
 </Tabs>
 
-## 尺寸
-
-| 尺寸 | 高度 | 说明 |
-| --- | --- | --- |
-| `xs` | 28px | 紧凑的行内输入。 |
-| `sm` | 32px | 密集工具栏与筛选。 |
-| `md` | 36px | 默认表单输入。 |
-| `lg` | 40px | 强调的表单输入。 |
-| `xl` | 44px | 大尺寸输入。 |
-
-单独使用 `Input` 时传入 `size`；组合输入组时传给 `InputGroup`。原生输入属性以及 `value` / `defaultValue` / `onValueChange` 会透传给底层 UI SDK Input。
+尺寸来自 UI SDK `web.css` 默认值和 `--ui-*` tokens，不新增自定义 `size` prop。原生输入属性以及 `value` / `defaultValue` / `onValueChange` 会透传给底层 UI SDK Input。

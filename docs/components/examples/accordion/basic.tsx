@@ -7,6 +7,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@xingxingmofashu/ui/react/accordion";
+import { ChevronDownIcon } from "lucide-react";
 
 const items = [
   {
@@ -27,7 +28,10 @@ export default function AccordionBasicDemo() {
       {items.map((item) => (
         <AccordionItem key={item.value} value={item.value}>
           <AccordionHeader>
-            <AccordionTrigger>{item.title}</AccordionTrigger>
+            <AccordionTrigger>
+              {item.title}
+              <ChevronDownIcon aria-hidden="true" />
+            </AccordionTrigger>
           </AccordionHeader>
           <AccordionPanel>{item.content}</AccordionPanel>
         </AccordionItem>

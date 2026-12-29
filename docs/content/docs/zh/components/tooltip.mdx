@@ -8,9 +8,9 @@ description: "在悬停或键盘聚焦时显示的高对比度简短提示，可
 ## 部件
 
 - `Tooltip` — 根部件，管理打开状态、延迟与分组。
-- `TooltipTrigger` — 触发按钮，使用 Button 主题与 `size` 尺寸。
+- `TooltipTrigger` — 触发按钮，使用 Button 主题。
 - `TooltipContent` — 高对比度提示面板，带 tooltip 语义。
-- `TooltipArrow` — 可选的菱形指向箭头，跟随触发器对齐。
+- `TooltipArrow` — 可选的玻璃三角形指向箭头，跟随触发器对齐。
 - `TooltipShortcut` — 按平台格式化的快捷键提示。
 - `createTooltipController` — 命令式打开与关闭控制器。
 
@@ -69,4 +69,4 @@ import {
 
 ## 行为
 
-提示在指针悬停或键盘聚焦时打开；`delay` 与 `closeDelay` 控制延迟，`disabled` 可禁用，`side`、`align` 与 `sideOffset` 控制位置。提示内容应保持简短纯文本。触发器使用 Button 主题，支持其 `size` 尺寸、`ui` 覆盖与 `render` 属性；原生行为属性、状态属性以及 Vue 插槽都会透传给底层 UI SDK tooltip 部件。
+提示在指针悬停或键盘聚焦时打开；`delay` 与 `closeDelay` 控制延迟，`disabled` 可禁用，`side`、`align` 与 `sideOffset` 控制位置。提示内容应保持简短纯文本。触发器使用 Button 主题与 `render` 属性；原生行为属性、状态属性以及 Vue 插槽都会透传给底层 UI SDK tooltip 部件。

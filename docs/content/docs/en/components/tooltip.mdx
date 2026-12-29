@@ -8,9 +8,9 @@ description: "Short high-contrast hints shown on hover or keyboard focus, with o
 ## Parts
 
 - `Tooltip` — root that manages open state, delay, and grouping.
-- `TooltipTrigger` — trigger button (uses the Button theme and `size` variants).
+- `TooltipTrigger` — trigger button (uses the Button theme).
 - `TooltipContent` — high-contrast hint panel with the tooltip role.
-- `TooltipArrow` — optional diamond pointer aligned with the trigger.
+- `TooltipArrow` — optional glass triangle pointer aligned with the trigger.
 - `TooltipShortcut` — platform-formatted shortcut hint.
 - `createTooltipController` — imperative open/close control.
 
@@ -69,4 +69,4 @@ import {
 
 ## Behavior
 
-Tooltips open on hover and keyboard focus; `delay` and `closeDelay` tune timing, `disabled` turns them off, and `side`, `align`, and `sideOffset` control placement. Keep tooltip content to short plain text. The trigger uses the Button theme and accepts its `size` variants, `ui` overrides, and `render` prop; native behavior props, state attributes, and Vue slots are forwarded to the UI SDK tooltip parts.
+Tooltips open on hover and keyboard focus; `delay` and `closeDelay` tune timing, `disabled` turns them off, and `side`, `align`, and `sideOffset` control placement. Keep tooltip content to short plain text. The trigger uses the Button theme and `render` prop; native behavior props, state attributes, and Vue slots are forwarded to the UI SDK tooltip parts.

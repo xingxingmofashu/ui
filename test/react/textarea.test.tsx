@@ -36,7 +36,6 @@ describe("v2 React Textarea", () => {
     render(
       <Textarea
         aria-label="Message"
-        size="sm"
         placeholder="Write a message"
         className="consumer-class"
         style={{ color: "red" }}
@@ -45,18 +44,18 @@ describe("v2 React Textarea", () => {
     );
 
     const textarea = screen.getByRole("textbox", { name: "Message" });
-    const root = textarea.parentElement!;
     expect(textarea.tagName).toBe("TEXTAREA");
     expect(textarea).toHaveAttribute("data-slot", "textarea");
     expect(textarea).toHaveClass("consumer-class");
-    expect(root.className).toContain("--ui-textarea-min-height:72px");
-    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "ui-glass",
-      "ui-glass-highlight",
-    );
-    expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "ui-glass-rim",
-    );
+    expect(textarea.className).toContain("--ui-background:transparent");
+    expect(
+      textarea.parentElement?.querySelector(':scope > [data-ui-slot="glass"]'),
+    ).toHaveClass("ui-glass", "ui-glass-highlight");
+    expect(
+      textarea.parentElement?.querySelector(
+        ':scope > [data-ui-slot="glass"] > [data-ui-slot="overlay"]',
+      ),
+    ).toHaveClass("ui-glass-rim");
     expect(textarea).toHaveAttribute("placeholder", "Write a message");
     expect(textarea).toHaveAttribute("rows", "4");
     expect(textarea).toHaveStyle({ color: "rgb(255, 0, 0)" });
@@ -72,15 +71,10 @@ describe("v2 React Textarea", () => {
     expect(textarea).toHaveValue("hello!");
   });
 
-  it("supports disabled, readOnly, decoration overrides, and default values", () => {
+  it("supports disabled, readOnly, and default values", () => {
     render(
       <>
-        <Textarea
-          aria-label="Disabled"
-          defaultValue="Draft"
-          disabled
-          ui={{ glass: "custom-glass", overlay: "custom-overlay" }}
-        />
+        <Textarea aria-label="Disabled" defaultValue="Draft" disabled />
         <Textarea aria-label="Read only" defaultValue="Fixed" readOnly />
       </>,
     );
@@ -89,13 +83,7 @@ describe("v2 React Textarea", () => {
     expect(disabled).toHaveValue("Draft");
     expect(disabled).toBeDisabled();
     expect(disabled).toHaveAttribute("data-disabled");
-    const root = disabled.parentElement!;
-    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "custom-glass",
-    );
-    expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "custom-overlay",
-    );
+    expect(disabled.className).toContain("--ui-background:transparent");
 
     const readOnly = screen.getByRole("textbox", { name: "Read only" });
     expect(readOnly).toHaveValue("Fixed");

@@ -22,10 +22,7 @@ describe("v2 React AlertDialog", () => {
     render(
       <AlertDialog defaultOpen>
         <AlertDialogBackdrop className="backdrop-class" />
-        <AlertDialogContent
-          className="content-class"
-          ui={{ glass: "glass-class" }}
-        >
+        <AlertDialogContent className="content-class">
           <AlertDialogTitle>Delete this project?</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes the project.
@@ -51,22 +48,19 @@ describe("v2 React AlertDialog", () => {
     expect(dialog).toHaveAttribute("data-slot", "alert-dialog-content");
     expect(dialog).toHaveAttribute("aria-labelledby", title.id);
     expect(dialog).toHaveAttribute("aria-describedby", description.id);
-    expect(dialog).toHaveClass("max-w-md", "content-class");
-    expect(dialog.querySelector('[data-ui-slot="content"]')).toHaveClass("p-5");
+    expect(dialog).toHaveClass("content-class");
     expect(dialog.querySelector('[data-ui-slot="glass"]')).toHaveClass(
       "ui-glass",
-      "glass-class",
     );
     expect(dialog.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
       "ui-glass-rim",
     );
     expect(backdrop).toHaveClass("backdrop-class");
-    expect(title).toHaveClass("font-semibold", "text-lg");
-    expect(description).toHaveClass("opacity-85");
-    expect(cancel).toHaveClass("rounded-full");
-    expect(cancel.querySelector('[data-ui-slot="label"]')).toHaveTextContent(
-      "Cancel",
+    expect(description).toHaveAttribute(
+      "data-slot",
+      "alert-dialog-description",
     );
+    expect(cancel).toHaveTextContent("Cancel");
   });
 
   it("opens from a trigger and closes from a close button", async () => {

@@ -63,14 +63,4 @@ import { Textarea } from "@xingxingmofashu/ui/vue/textarea";
 <Textarea autoResize className="max-h-48 resize-none" placeholder="Add notes" />
 ```
 
-## 尺寸
-
-| 尺寸 | 最小高度 | 说明 |
-| --- | --- | --- |
-| `xs` | 64px | 紧凑备注。 |
-| `sm` | 72px | 密集表单。 |
-| `md` | 92px | 默认多行输入。 |
-| `lg` | 104px | 强调内容。 |
-| `xl` | 116px | 大文本区域。 |
-
-原生 textarea 属性、`value` / `defaultValue` / `onValueChange`、`autoResize`、`submitShortcut`、`onSubmit` 与控制器都会透传给底层 UI SDK textarea。
+原生 textarea 属性、`value` / `defaultValue` / `onValueChange`、`autoResize`、`submitShortcut`、`onSubmit` 与控制器都会透传给底层 UI SDK textarea。尺寸来自 UI SDK `web.css` 默认值和 `--ui-*` tokens，不新增自定义 `size` prop。

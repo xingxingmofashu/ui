@@ -20,36 +20,53 @@ describe("v2 Button", () => {
     const button = screen.getByRole("button", { name: "Save" });
 
     expect(button).toHaveAttribute("data-slot", "button");
-    expect(button).toHaveClass("rounded-full");
+    expect(button).not.toHaveClass("rounded-full", "bg-transparent");
     expect(slot(button, "glass")).toHaveClass("ui-glass");
     expect(slot(button, "overlay")).toHaveClass("ui-glass-rim");
-    expect(slot(button, "label")).toHaveTextContent("Save");
+    expect(button).toHaveTextContent("Save");
   });
 
-  it("supports sizes, icons, and ui overrides", () => {
+  it("forwards SDK props and renders children directly", () => {
     render(
-      <Button
-        size="sm"
-        leadingIcon={<svg data-testid="leading" />}
-        trailingIcon={<svg data-testid="trailing" />}
-        ui={{ glass: "custom-glass", overlay: "custom-overlay" }}
-      >
+      <Button aria-label="Next" disabled focusableWhenDisabled>
+        <svg data-testid="icon" />
         Next
       </Button>,
     );
 
     const button = screen.getByRole("button", { name: "Next" });
-    expect(slot(button, "glass")).toHaveClass("custom-glass");
-    expect(slot(button, "overlay")).toHaveClass("custom-overlay");
-    expect(slot(button, "leading-icon")).toHaveAttribute("aria-hidden", "true");
-    expect(slot(button, "trailing-icon")).toHaveAttribute("aria-hidden", "true");
-    expect(button.querySelector(".h-7")).toBeInTheDocument();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveAttribute("data-disabled");
+    expect(button).toHaveTextContent("Next");
+    expect(button.querySelector('[data-testid="icon"]')).toBeTruthy();
   });
 
-  it("merges className strings", () => {
-    render(<Button className="static-class">Save</Button>);
+  it("merges className strings and state functions", () => {
+    render(
+      <Button
+        className={(state) => (state.pending ? "pending-class" : "idle-class")}
+      >
+        Save
+      </Button>,
+    );
 
-    expect(screen.getByRole("button")).toHaveClass("static-class");
+    expect(screen.getByRole("button", { name: "Save" })).toHaveClass(
+      "idle-class",
+      "relative",
+      "isolate",
+    );
+  });
+
+  it("supports render elements", () => {
+    render(
+      <Button render={<a href="/next" />}>
+        Next
+      </Button>,
+    );
+
+    const link = screen.getByRole("link", { name: "Next" });
+    expect(link).toHaveAttribute("href", "/next");
+    expect(link).toHaveTextContent("Next");
   });
 
   it("tracks pending async actions", async () => {
@@ -79,20 +96,12 @@ describe("v2 Button", () => {
     expect(ref.current).toBe(screen.getByRole("button", { name: "Save" }));
   });
 
-  it("supports render elements", () => {
-    render(
-      <Button render={<a href="/next" />}>
-        Next
-      </Button>,
-    );
-
-    const link = screen.getByRole("link", { name: "Next" });
-    expect(link).toHaveAttribute("href", "/next");
-    expect(link.querySelector('[data-ui-slot="label"]')).toHaveTextContent("Next");
-  });
-
   it("keeps SDK props visible in its public type", () => {
-    const props: ButtonProps = { disabled: true, focusableWhenDisabled: true };
+    const props: ButtonProps = {
+      disabled: true,
+      focusableWhenDisabled: true,
+      pendingAnnouncement: "Saving",
+    };
     expect(props.disabled).toBe(true);
   });
 });

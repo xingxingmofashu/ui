@@ -36,11 +36,6 @@ import { Button } from "@xingxingmofashu/ui/vue/button";
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Button size and typography scale. |
-| `leadingIcon` | `ReactNode` | — | React: decorative icon before the label. Vue uses the `leading` slot. |
-| `trailingIcon` | `ReactNode` | — | React: decorative icon after the label. Vue uses the `trailing` slot. |
-| `ui` | `{ glass?: ClassValue; overlay?: ClassValue }` | — | Tailwind overrides for internal decoration slots. |
+`Button` accepts the same props as `@ui-sdk/react/button` / `@ui-sdk/vue/button`: native button props plus UI SDK options such as `disabled`, `focusableWhenDisabled`, `type`, `pendingAnnouncement`, `onClick`, `render`, `children`, `className`, and `style`. `children`, `className`, and `style` can be functions of the button state.
 
-Behavior props (`disabled`, `type`, `onClick`, etc.) are forwarded to the underlying UI SDK button part.
+No extra visual props are added: Liquid Glass styling is applied through the shared theme.

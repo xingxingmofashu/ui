@@ -15,7 +15,7 @@ function GroupedInput() {
   const onValueChange = vi.fn((next: string) => setValue(next));
 
   return (
-    <InputGroup size="lg" className="group-class" data-testid="group">
+    <InputGroup className="group-class" data-testid="group">
       <span>https://</span>
       <Input
         aria-label="Website"
@@ -40,24 +40,24 @@ describe("v2 Input", () => {
     );
 
     const input = screen.getByRole("textbox", { name: "Email" });
-    const root = input.parentElement!;
-    expect(root).toHaveClass("relative", "block", "w-full");
-    expect(root.className).toContain("--ui-input-height:36px");
-    const glass = root.querySelector('[data-ui-slot="glass"]');
-    expect(glass).toHaveClass("ui-glass", "ui-glass-highlight");
-    expect(glass?.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "ui-glass-rim",
-    );
     expect(input).toHaveAttribute("data-slot", "input");
     expect(input).toHaveClass("consumer-class");
+    expect(input.className).toContain("--ui-background:transparent");
     expect(input).toHaveAttribute("placeholder", "you@example.com");
+    expect(
+      input.parentElement?.querySelector(':scope > [data-ui-slot="glass"]'),
+    ).toHaveClass("ui-glass", "ui-glass-highlight");
+    expect(
+      input.parentElement?.querySelector(
+        ':scope > [data-ui-slot="glass"] > [data-ui-slot="overlay"]',
+      ),
+    ).toHaveClass("ui-glass-rim");
   });
 
-  it("supports sizes, defaultValue, disabled, and style", () => {
+  it("supports defaultValue, disabled, and style", () => {
     render(
       <Input
         aria-label="Name"
-        size="sm"
         defaultValue="Ada"
         disabled
         style={{ color: "red" }}
@@ -68,7 +68,6 @@ describe("v2 Input", () => {
     expect(input).toHaveValue("Ada");
     expect(input).toBeDisabled();
     expect(input).toHaveAttribute("data-disabled");
-    expect(input.parentElement?.className).toContain("--ui-input-height:32px");
     expect(input).toHaveStyle({ color: "rgb(255, 0, 0)" });
   });
 
@@ -79,12 +78,9 @@ describe("v2 Input", () => {
     const group = screen.getByTestId("group");
     expect(group).toHaveAttribute("data-slot", "input-group");
     expect(group).toHaveClass("group-class");
-    expect(group.className).toContain("--ui-input-height:40px");
-    const glass = group.querySelector(':scope > [data-ui-slot="glass"]');
-    expect(glass).toHaveClass("ui-glass", "ui-glass-highlight");
-    expect(glass?.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "ui-glass-rim",
-    );
+    expect(
+      group.querySelector(':scope > [data-ui-slot="glass"]'),
+    ).toHaveClass("ui-glass", "ui-glass-highlight");
 
     const input = screen.getByRole("textbox", { name: "Website" });
     expect(input).toHaveValue("hello");
@@ -93,25 +89,13 @@ describe("v2 Input", () => {
     await waitFor(() => expect(input).toHaveValue(""));
   });
 
-  it("forwards refs, decoration overrides, and supports controllers", () => {
+  it("forwards refs and supports controllers", () => {
     const ref = createRef<HTMLInputElement>();
-    render(
-      <Input
-        ref={ref}
-        aria-label="Email"
-        ui={{ glass: "custom-glass", overlay: "custom-overlay" }}
-      />,
-    );
+    render(<Input ref={ref} aria-label="Email" />);
 
     const input = screen.getByRole("textbox", { name: "Email" });
-    const root = input.parentElement!;
     expect(ref.current).toBe(input);
-    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "custom-glass",
-    );
-    expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "custom-overlay",
-    );
+    expect(input.className).toContain("--ui-background:transparent");
     expect(typeof createInputController).toBe("function");
   });
 });

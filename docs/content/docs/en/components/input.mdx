@@ -54,14 +54,4 @@ import { Input, InputClear, InputGroup } from "@xingxingmofashu/ui/vue/input";
 </Tab>
 </Tabs>
 
-## Size
-
-| Size | Height | Description |
-| --- | --- | --- |
-| `xs` | 28px | Compact inline fields. |
-| `sm` | 32px | Dense toolbars and filters. |
-| `md` | 36px | Default form fields. |
-| `lg` | 40px | Emphasized form fields. |
-| `xl` | 44px | Large hero inputs. |
-
-Pass `size` to `Input` when used alone, or to `InputGroup` when composing grouped controls. Native input props and `value` / `defaultValue` / `onValueChange` are forwarded to the underlying UI SDK input.
+Sizing comes from the UI SDK `web.css` defaults and `--ui-*` tokens; no custom `size` prop is added. Native input props and `value` / `defaultValue` / `onValueChange` are forwarded to the underlying UI SDK input.

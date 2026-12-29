@@ -50,7 +50,7 @@ describe("v2 React Checkbox", () => {
     const user = userEvent.setup();
     render(
       <label>
-        <Checkbox aria-label="Accept terms" size="sm" className="consumer-class">
+        <Checkbox aria-label="Accept terms" className="consumer-class">
           <CheckboxIndicator />
         </Checkbox>
         Accept terms
@@ -59,14 +59,14 @@ describe("v2 React Checkbox", () => {
 
     const checkbox = screen.getByRole("checkbox", { name: "Accept terms" });
     expect(checkbox).toHaveAttribute("data-slot", "checkbox");
-    expect(checkbox).toHaveClass("ui-glass", "consumer-class");
-    expect(checkbox.className).toContain("--ui-checkbox-size:18px");
+    expect(checkbox).toHaveClass("consumer-class");
+    expect(checkbox.querySelector('[data-ui-slot="glass"]')).toHaveClass("ui-glass");
     expect(checkbox).toHaveAttribute("data-unchecked");
 
     await user.click(checkbox);
     expect(checkbox).toHaveAttribute("data-checked");
     expect(
-      checkbox.querySelector('[data-slot="checkbox-indicator"] svg'),
+      checkbox.querySelector('[data-slot="checkbox-indicator"]'),
     ).toBeTruthy();
   });
 
@@ -91,11 +91,7 @@ describe("v2 React Checkbox", () => {
     const mixed = screen.getByRole("checkbox", { name: "Mixed" });
     expect(mixed).toHaveAttribute("data-indeterminate");
     expect(mixed).toHaveAttribute("aria-checked", "mixed");
-    expect(
-      screen
-        .getByTestId("mixed-indicator")
-        .querySelector("svg.lucide-minus"),
-    ).toBeTruthy();
+    expect(screen.getByTestId("mixed-indicator")).toBeTruthy();
   });
 
   it("supports groups, parent checkboxes, and controllers", async () => {

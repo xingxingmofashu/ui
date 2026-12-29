@@ -11,18 +11,12 @@ export default function ButtonBasicDemo() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button
-          leadingIcon={<Plus />}
-          onClick={() => setCount((value) => value + 1)}
-        >
+        <Button onClick={() => setCount((value) => value + 1)}>
+          <Plus />
           Add one
         </Button>
-        <Button
-          size="sm"
-          leadingIcon={<RotateCcw />}
-          onClick={() => setCount(0)}
-          disabled={count === 0}
-        >
+        <Button onClick={() => setCount(0)} disabled={count === 0}>
+          <RotateCcw />
           Reset
         </Button>
       </div>

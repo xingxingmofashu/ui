@@ -69,14 +69,4 @@ import { Switch, SwitchThumb } from "@xingxingmofashu/ui/vue/switch";
 
 `SwitchThumb` 在两种状态下都保持挂载，可放置加载动画等自定义内容。
 
-## 尺寸
-
-| 尺寸 | 轨道 | 说明 |
-| --- | --- | --- |
-| `xs` | 32 × 18px | 紧凑行内设置。 |
-| `sm` | 36 × 22px | 密集表单与工具栏。 |
-| `md` | 44 × 26px | 默认开关尺寸。 |
-| `lg` | 52 × 30px | 强调设置。 |
-| `xl` | 60 × 34px | 大尺寸触控目标。 |
-
-原生表单属性、`render` 属性以及 Vue 状态/渲染插槽都会透传给底层 UI SDK 开关部件。
+原生表单属性、`render` 属性以及 Vue 状态/渲染插槽都会透传给底层 UI SDK 开关部件。尺寸来自 UI SDK `web.css` 默认值和 `--ui-*` tokens，不新增自定义 `size` prop。

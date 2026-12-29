@@ -799,18 +799,15 @@ function Repl({ adapter }: { adapter: ReplAdapter }) {
               Auto-run
             </label>
             <Button
-              size="sm"
-              leadingIcon={
-                status === "running" ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  <Play />
-                )
-              }
               onClick={() => {
                 void runCode(codeRef.current);
               }}
             >
+              {status === "running" ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <Play />
+              )}
               {status === "running" ? "Running" : "Run"}
             </Button>
           </div>

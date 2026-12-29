@@ -4,106 +4,80 @@ import {
   Radio as UIRadio,
   RadioGroup as UIRadioGroup,
   RadioIndicator as UIRadioIndicator,
-  createRadioGroupController,
 } from "@ui-sdk/react/radio";
-import { type RadioGroupOptions } from "@ui-sdk/core/radio";
 import { cn, type ClassValue } from "cn";
 import * as React from "react";
-import { type VariantProps } from "tailwind-variants";
 
 import theme from "@xingxingmofashu/ui/theme/radio";
 
-type RadioSize = NonNullable<VariantProps<typeof theme>["size"]>;
+function mergeClassName<State>(
+  themeClass: string,
+  className: ClassValue | ((state: State) => string | undefined) | undefined,
+) {
+  return (state: State) =>
+    cn(
+      themeClass,
+      typeof className === "function"
+        ? (className as (state: State) => string | undefined)(state)
+        : className,
+    );
+}
 
-type UIRadioGroupProps = React.ComponentProps<typeof UIRadioGroup>;
-type RadioGroupProps<T extends string = string> = Omit<
-  UIRadioGroupProps,
-  "defaultValue" | "onValueChange" | "value" | "className" | "style"
-> & {
-  /** Controlled checked value. */
-  value?: RadioGroupOptions<T>["value"];
-  /** Checked value at first, when uncontrolled. */
-  defaultValue?: RadioGroupOptions<T>["defaultValue"];
-  /** Called when the checked value wants to change. */
-  onValueChange?: RadioGroupOptions<T>["onValueChange"];
-  /** Tailwind classes merged into the radio group. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the radio group. */
-  style?: UIRadioGroupProps["style"];
-};
-
-function RadioGroup<T extends string = string>({
+function RadioGroup({
   className,
-  style,
   ...props
-}: RadioGroupProps<T>) {
+}: React.ComponentProps<typeof UIRadioGroup>) {
+  const styles = theme();
+
   return (
     <UIRadioGroup
-      {...(props as React.ComponentProps<typeof UIRadioGroup>)}
-      style={style}
-      className={cn(theme().group(), className)}
+      {...props}
+      className={mergeClassName(styles.group(), className)}
     />
   );
 }
 
-type UIRadioProps = React.ComponentProps<typeof UIRadio>;
-type RadioProps = Omit<UIRadioProps, "className" | "size" | "style"> & {
-  /** Tailwind classes merged into the radio. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the radio. */
-  style?: UIRadioProps["style"];
-  /** Visual size variant. */
-  size?: RadioSize;
-};
-
-function Radio({ className, size, style, ...props }: RadioProps) {
-  const styles = theme({ size });
+function Radio({ children, className, ...props }: React.ComponentProps<typeof UIRadio>) {
+  const styles = theme();
 
   return (
     <UIRadio
       {...props}
-      style={style}
-      className={cn(styles.root(), className)}
-    />
+      className={mergeClassName(styles.root(), className)}
+    >
+      {(state) => (
+        <>
+          <span
+            aria-hidden="true"
+            data-ui-slot="glass"
+            className={styles.glass()}
+          >
+            <span
+              aria-hidden="true"
+              data-ui-slot="overlay"
+              className={styles.overlay()}
+            />
+          </span>
+          {typeof children === "function" ? children(state) : children}
+        </>
+      )}
+    </UIRadio>
   );
 }
 
-type UIRadioIndicatorProps = React.ComponentProps<typeof UIRadioIndicator>;
-type RadioIndicatorProps = Omit<
-  UIRadioIndicatorProps,
-  "className" | "style"
-> & {
-  /** Tailwind classes merged into the indicator. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the indicator. */
-  style?: UIRadioIndicatorProps["style"];
-};
+function RadioIndicator({
+  className,
+  ...props
+}: React.ComponentProps<typeof UIRadioIndicator>) {
+  const styles = theme();
 
-function RadioIndicator({ className, style, ...props }: RadioIndicatorProps) {
   return (
     <UIRadioIndicator
       {...props}
-      style={style}
-      className={cn(theme().indicator(), className)}
+      className={mergeClassName(styles.indicator(), className)}
     />
   );
 }
 
-export { Radio, RadioGroup, RadioIndicator, createRadioGroupController };
-export type {
-  RadioGroupProps,
-  RadioIndicatorProps,
-  RadioProps,
-  RadioSize,
-};
-export type {
-  RadioGroupApi,
-  RadioGroupChangeOptions,
-  RadioGroupController,
-  RadioGroupOptions,
-  RadioGroupPrimitive,
-  RadioGroupState,
-  RadioGroupValueChangeReason,
-  RadioIndicatorState,
-  RadioState,
-} from "@ui-sdk/core/radio";
+export { Radio, RadioGroup, RadioIndicator };
+export * from "@ui-sdk/react/radio";

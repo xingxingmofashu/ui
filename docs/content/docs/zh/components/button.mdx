@@ -36,11 +36,6 @@ import { Button } from "@xingxingmofashu/ui/vue/button";
 
 ## 属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 按钮尺寸与字体大小。 |
-| `leadingIcon` | `ReactNode` | — | React：标签前的装饰图标；Vue 使用 `leading` 插槽。 |
-| `trailingIcon` | `ReactNode` | — | React：标签后的装饰图标；Vue 使用 `trailing` 插槽。 |
-| `ui` | `{ glass?: ClassValue; overlay?: ClassValue }` | — | 内部装饰槽的 Tailwind 覆盖类。 |
+`Button` 接受与 `@ui-sdk/react/button` / `@ui-sdk/vue/button` 相同的 props：原生按钮属性以及 UI SDK 选项，例如 `disabled`、`focusableWhenDisabled`、`type`、`pendingAnnouncement`、`onClick`、`render`、`children`、`className` 和 `style`。`children`、`className` 与 `style` 都支持按钮状态函数。
 
-行为属性（`disabled`、`type`、`onClick` 等）会透传给底层 UI SDK Button 部件。
+不新增任何额外视觉 props：Liquid Glass 样式通过共享 theme 应用。

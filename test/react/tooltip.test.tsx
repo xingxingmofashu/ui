@@ -15,9 +15,7 @@ describe("v2 React Tooltip", () => {
   it("renders styled trigger, content, arrow, and shortcut", () => {
     render(
       <Tooltip defaultOpen shortcut="mod+k">
-        <TooltipTrigger size="sm">
-          Add to library
-        </TooltipTrigger>
+        <TooltipTrigger>Add to library</TooltipTrigger>
         <TooltipContent className="content-class">
           <TooltipArrow data-testid="arrow" />
           Add to library
@@ -29,19 +27,20 @@ describe("v2 React Tooltip", () => {
     const tooltip = screen.getByRole("tooltip");
     const trigger = screen.getByRole("button", { name: /Add to library/ });
     expect(tooltip).toHaveAttribute("data-slot", "tooltip-content");
-    expect(tooltip).toHaveClass(
-      "rounded-full",
-      "bg-ui-ink",
-      "text-ui-surface",
-      "content-class",
+    expect(tooltip).toHaveClass("text-ui-ink", "content-class");
+    expect(tooltip.querySelector('[data-ui-slot="glass"]')).toHaveClass(
+      "ui-glass",
+      "ui-glass-overlay",
     );
-    expect(tooltip.querySelector('[data-ui-slot="content"]')).toBeNull();
-    expect(screen.getByTestId("arrow")).toHaveClass("rotate-45", "bg-ui-ink");
+    expect(tooltip.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
+      "ui-glass-rim",
+    );
+    expect(screen.getByTestId("arrow")).toHaveClass(
+      "border-ui-glass-border",
+      "bg-ui-glass-overlay-surface",
+    );
     expect(trigger).toHaveAttribute("data-slot", "tooltip-trigger");
-    expect(trigger).toHaveClass("rounded-full");
-    expect(
-      trigger.querySelector('[data-ui-slot="label"]'),
-    ).toHaveTextContent("Add to library");
+    expect(trigger).toHaveTextContent("Add to library");
     expect(tooltip).toHaveTextContent("Add to library");
     expect(
       tooltip.querySelector('[data-slot="tooltip-shortcut"]'),

@@ -58,7 +58,7 @@ describe("v2 React SSR", () => {
     );
 
     expect(html).toContain('data-slot="input"');
-    expect(html).toContain("ui-glass");
+    expect(html).toContain("ui-glass-highlight");
     expect(html).toContain("hello@example.com");
   });
 
@@ -76,7 +76,7 @@ describe("v2 React SSR", () => {
     expect(html).toContain('data-slot="field-label"');
     expect(html).toContain('data-slot="textarea"');
     expect(html).toContain('data-slot="field-error"');
-    expect(html).toContain("ui-glass");
+    expect(html).toContain("ui-glass-highlight");
     expect(html).toContain("Hello");
     expect(html).toContain("Write a longer bio.");
   });

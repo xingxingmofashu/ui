@@ -22,7 +22,7 @@ describe("v2 Dialog", () => {
       <Dialog defaultOpen>
         <DialogBackdrop className="backdrop-class" />
         <DialogViewport className="viewport-class">
-          <DialogContent className="content-class" ui={{ glass: "glass-class" }}>
+          <DialogContent className="content-class">
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>Update your public details.</DialogDescription>
             <DialogClose>Done</DialogClose>
@@ -41,12 +41,9 @@ describe("v2 Dialog", () => {
     expect(dialog).toHaveAttribute("data-slot", "dialog-content");
     expect(dialog).toHaveAttribute("aria-labelledby", title.id);
     expect(dialog).toHaveAttribute("aria-describedby", description.id);
-    expect(dialog).toHaveClass("max-w-md");
-    expect(dialog.querySelector('[data-ui-slot="content"]')).toHaveClass("p-5");
     expect(dialog).toHaveClass("content-class");
     expect(dialog.querySelector('[data-ui-slot="glass"]')).toHaveClass(
       "ui-glass",
-      "glass-class",
     );
     expect(dialog.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
       "ui-glass-rim",
@@ -54,10 +51,8 @@ describe("v2 Dialog", () => {
     expect(backdrop).toHaveClass("backdrop-class");
     expect(viewport).toContainElement(dialog);
     expect(viewport).toHaveClass("viewport-class");
-    expect(title).toHaveClass("font-semibold", "text-lg");
-    expect(description).toHaveClass("opacity-85");
-    expect(close).toHaveClass("rounded-full");
-    expect(close.querySelector('[data-ui-slot="label"]')).toHaveTextContent("Done");
+    expect(description).toHaveAttribute("data-slot", "dialog-description");
+    expect(close).toHaveTextContent("Done");
   });
 
   it("opens from a trigger and closes from Escape and close", async () => {
@@ -90,11 +85,7 @@ describe("v2 Dialog", () => {
     const user = userEvent.setup();
     render(
       <Dialog>
-        <DialogTrigger
-          render={<Button trailingIcon={<svg data-testid="trailing" />} />}
-        >
-          Open dialog
-        </DialogTrigger>
+        <DialogTrigger render={<Button />}>Open dialog</DialogTrigger>
         <DialogBackdrop />
         <DialogContent>
           <DialogTitle>Custom trigger</DialogTitle>
@@ -104,22 +95,16 @@ describe("v2 Dialog", () => {
 
     const trigger = screen.getByRole("button", { name: "Open dialog" });
     expect(trigger).toHaveAttribute("data-slot", "button");
-    expect(trigger.querySelectorAll('[data-ui-slot="base"]')).toHaveLength(1);
-    expect(
-      trigger.querySelector('[data-ui-slot="trailing-icon"]'),
-    ).toContainElement(screen.getByTestId("trailing"));
+    expect(trigger).toHaveTextContent("Open dialog");
 
     await user.click(trigger);
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 
-  it("merges className strings and ui overrides", () => {
+  it("merges className strings into the dialog content", () => {
     render(
       <Dialog defaultOpen>
-        <DialogContent
-          className="content-class"
-          ui={{ overlay: "overlay-class" }}
-        >
+        <DialogContent className="content-class">
           <DialogTitle>Hello</DialogTitle>
         </DialogContent>
       </Dialog>,
@@ -128,7 +113,7 @@ describe("v2 Dialog", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveClass("content-class");
     expect(dialog.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "overlay-class",
+      "ui-glass-rim",
     );
   });
 });

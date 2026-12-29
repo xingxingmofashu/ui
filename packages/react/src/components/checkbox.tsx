@@ -4,139 +4,84 @@ import {
   Checkbox as UICheckbox,
   CheckboxGroup as UICheckboxGroup,
   CheckboxIndicator as UICheckboxIndicator,
-  createCheckboxController,
-  createCheckboxGroupController,
 } from "@ui-sdk/react/checkbox";
-import { type CheckboxGroupOptions } from "@ui-sdk/core/checkbox";
 import { cn, type ClassValue } from "cn";
-import { Check, Minus } from "lucide-react";
 import * as React from "react";
-import { type VariantProps } from "tailwind-variants";
 
 import theme from "@xingxingmofashu/ui/theme/checkbox";
 
-type CheckboxSize = NonNullable<VariantProps<typeof theme>["size"]>;
+function mergeClassName<State>(
+  themeClass: string,
+  className: ClassValue | ((state: State) => string | undefined) | undefined,
+) {
+  return (state: State) =>
+    cn(
+      themeClass,
+      typeof className === "function"
+        ? (className as (state: State) => string | undefined)(state)
+        : className,
+    );
+}
 
-type UICheckboxProps = React.ComponentProps<typeof UICheckbox>;
-type CheckboxProps = Omit<UICheckboxProps, "className" | "size" | "style"> & {
-  /** Tailwind classes merged into the checkbox. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the checkbox. */
-  style?: UICheckboxProps["style"];
-  /** Visual size variant. */
-  size?: CheckboxSize;
-};
-
-function Checkbox({ className, size, style, ...props }: CheckboxProps) {
-  const styles = theme({ size });
+function Checkbox({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<typeof UICheckbox>) {
+  const styles = theme();
 
   return (
     <UICheckbox
       {...props}
-      style={style}
-      className={cn(styles.root(), className)}
-    />
+      className={mergeClassName(styles.root(), className)}
+    >
+      {(state) => (
+        <>
+          <span
+            aria-hidden="true"
+            data-ui-slot="glass"
+            className={styles.glass()}
+          >
+            <span
+              aria-hidden="true"
+              data-ui-slot="overlay"
+              className={styles.overlay()}
+            />
+          </span>
+          {typeof children === "function" ? children(state) : children}
+        </>
+      )}
+    </UICheckbox>
   );
 }
 
-type UICheckboxGroupProps = React.ComponentProps<typeof UICheckboxGroup>;
-type CheckboxGroupProps<T extends string = string> = Omit<
-  UICheckboxGroupProps,
-  "defaultValue" | "onValueChange" | "value" | "className" | "style"
-> & {
-  /** Controlled checked values. */
-  value?: CheckboxGroupOptions<T>["value"];
-  /** Checked values at first, when uncontrolled. */
-  defaultValue?: CheckboxGroupOptions<T>["defaultValue"];
-  /** Called when the checked values want to change. */
-  onValueChange?: CheckboxGroupOptions<T>["onValueChange"];
-  /** Tailwind classes merged into the group. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the group. */
-  style?: UICheckboxGroupProps["style"];
-};
-
-function CheckboxGroup<T extends string = string>({
+function CheckboxGroup({
   className,
-  style,
   ...props
-}: CheckboxGroupProps<T>) {
+}: React.ComponentProps<typeof UICheckboxGroup>) {
+  const styles = theme();
+
   return (
     <UICheckboxGroup
-      {...(props as React.ComponentProps<typeof UICheckboxGroup>)}
-      style={style}
-      className={cn(theme().group(), className)}
+      {...props}
+      className={mergeClassName(styles.group(), className)}
     />
   );
 }
 
-type UICheckboxIndicatorProps = React.ComponentProps<typeof UICheckboxIndicator>;
-type CheckboxIndicatorProps = Omit<
-  UICheckboxIndicatorProps,
-  "children" | "className" | "style"
-> & {
-  /** Indicator content, or a function of the checkbox state. */
-  children?: UICheckboxIndicatorProps["children"];
-  /** Tailwind classes merged into the indicator. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the indicator. */
-  style?: UICheckboxIndicatorProps["style"];
-};
-
 function CheckboxIndicator({
-  children,
   className,
-  style,
   ...props
-}: CheckboxIndicatorProps) {
+}: React.ComponentProps<typeof UICheckboxIndicator>) {
   const styles = theme();
 
   return (
     <UICheckboxIndicator
       {...props}
-      style={style}
-      className={cn(styles.indicator(), className)}
-    >
-      {children === undefined
-        ? (state) =>
-            state.indeterminate ? (
-              <Minus aria-hidden="true" />
-            ) : (
-              <Check aria-hidden="true" />
-            )
-        : children}
-    </UICheckboxIndicator>
+      className={mergeClassName(styles.indicator(), className)}
+    />
   );
 }
 
-export {
-  Checkbox,
-  CheckboxGroup,
-  CheckboxIndicator,
-  createCheckboxController,
-  createCheckboxGroupController,
-};
-export type {
-  CheckboxGroupProps,
-  CheckboxIndicatorProps,
-  CheckboxProps,
-  CheckboxSize,
-};
-export type {
-  CheckboxApi,
-  CheckboxChangeOptions,
-  CheckboxCheckedChangeReason,
-  CheckboxController,
-  CheckboxGroupApi,
-  CheckboxGroupChangeOptions,
-  CheckboxGroupController,
-  CheckboxGroupOptions,
-  CheckboxGroupPrimitive,
-  CheckboxGroupState,
-  CheckboxGroupValueChangeReason,
-  CheckboxIndicatorState,
-  CheckboxOptions,
-  CheckboxPrimitive,
-  CheckboxState,
-  CheckedState,
-} from "@ui-sdk/core/checkbox";
+export { Checkbox, CheckboxGroup, CheckboxIndicator };
+export * from "@ui-sdk/react/checkbox";

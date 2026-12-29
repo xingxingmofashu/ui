@@ -29,15 +29,17 @@ export default function App() {
       className="flex w-full max-w-2xl flex-col gap-6 rounded-[2rem] border border-ui-glass-border bg-ui-surface p-6 text-ui-ink shadow-2xl"
     >
       <div className="flex flex-wrap items-center gap-3">
-        <Button leadingIcon={<Plus />} onClick={() => setCount((value) => value + 1)}>
+        <Button onClick={() => setCount((value) => value + 1)}>
+          <Plus />
           Add one
         </Button>
         <span aria-live="polite" className="text-sm text-ui-ink/70">
           Clicked {count} {count === 1 ? "time" : "times"}
         </span>
         <Dialog>
-          <DialogTrigger render={<Button trailingIcon={<ArrowRight />} />}>
+          <DialogTrigger render={<Button />}>
             Open dialog
+            <ArrowRight />
           </DialogTrigger>
           <DialogBackdrop />
           <DialogContent>

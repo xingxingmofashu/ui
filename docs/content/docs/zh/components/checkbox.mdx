@@ -80,14 +80,6 @@ import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/vue/fie
 
 需要自定义图标时，可向 `CheckboxIndicator` 传入子内容或渲染函数；它会接收包含 `checked` 与 `indeterminate` 的状态。
 
-## 尺寸
-
-| 尺寸 | 大小 | 说明 |
-| --- | --- | --- |
-| `xs` | 16px | 紧凑筛选与密集列表。 |
-| `sm` | 18px | 密集表单与工具栏。 |
-| `md` | 20px | 默认复选框尺寸。 |
-| `lg` | 24px | 强调选项。 |
-| `xl` | 28px | 大尺寸触控目标。 |
+尺寸来自 UI SDK `web.css` 默认值和 `--ui-*` tokens，不新增自定义 `size` prop。
 
 原生表单属性、`checked` / `defaultChecked` / `onCheckedChange`、`disabled`、`readOnly`、`parent`、控制器与 `render` 属性都会透传给底层 UI SDK 复选框部件。

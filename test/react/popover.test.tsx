@@ -20,10 +20,7 @@ describe("v2 React Popover", () => {
     render(
       <Popover defaultOpen>
         <PopoverTrigger>Share</PopoverTrigger>
-        <PopoverContent
-          className="content-class"
-          ui={{ glass: "glass-class" }}
-        >
+        <PopoverContent className="content-class">
           <PopoverArrow data-testid="arrow" />
           <PopoverTitle>Share this document</PopoverTitle>
           <PopoverDescription>
@@ -42,24 +39,21 @@ describe("v2 React Popover", () => {
     const close = screen.getByRole("button", { name: "Done" });
 
     expect(dialog).toHaveAttribute("data-slot", "popover-content");
-    expect(dialog).toHaveClass("rounded-[1.25rem]", "content-class");
+    expect(dialog).toHaveClass("content-class");
     expect(dialog).toHaveAttribute("aria-labelledby", title.id);
     expect(dialog).toHaveAttribute("aria-describedby", description.id);
     expect(dialog.querySelector('[data-ui-slot="glass"]')).toHaveClass(
       "ui-glass",
-      "glass-class",
     );
     expect(dialog.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
       "ui-glass-rim",
     );
-    expect(dialog.querySelector('[data-ui-slot="content"]')).toHaveClass("p-4");
-    expect(title).toHaveClass("font-semibold", "text-base");
-    expect(description).toHaveClass("opacity-85");
-    expect(screen.getByTestId("arrow")).toHaveClass("rotate-45");
-    expect(close).toHaveClass("rounded-full");
-    expect(close.querySelector('[data-ui-slot="label"]')).toHaveTextContent(
-      "Done",
+    expect(description).toHaveAttribute("data-slot", "popover-description");
+    expect(screen.getByTestId("arrow")).toHaveClass(
+      "before:border-t-ui-glass-border",
+      "after:border-t-ui-glass-overlay-surface",
     );
+    expect(close).toHaveTextContent("Done");
   });
 
   it("opens from a trigger and closes from a close button", async () => {

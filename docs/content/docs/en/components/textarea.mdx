@@ -63,14 +63,4 @@ Set `autoResize` to grow and shrink with the text. Bound the height with `min-h-
 <Textarea autoResize className="max-h-48 resize-none" placeholder="Add notes" />
 ```
 
-## Size
-
-| Size | Min height | Description |
-| --- | --- | --- |
-| `xs` | 64px | Compact notes. |
-| `sm` | 72px | Dense forms. |
-| `md` | 92px | Default textarea. |
-| `lg` | 104px | Emphasized content. |
-| `xl` | 116px | Large writing areas. |
-
-Native textarea props, `value` / `defaultValue` / `onValueChange`, `autoResize`, `submitShortcut`, `onSubmit`, and controllers are forwarded to the underlying UI SDK textarea.
+Native textarea props, `value` / `defaultValue` / `onValueChange`, `autoResize`, `submitShortcut`, `onSubmit`, and controllers are forwarded to the underlying UI SDK textarea. Sizing comes from the UI SDK `web.css` defaults and `--ui-*` tokens.

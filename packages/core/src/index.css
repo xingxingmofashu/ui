@@ -1,3 +1,5 @@
+@import "@ui-sdk/core/web.css" layer(components);
+
 /* Scan the shipped component files so consumers only need to import this stylesheet. */
 @source "./**/*.mjs";
 @source "../react/**/*.mjs";
@@ -31,6 +33,16 @@
     --ui-surface: #141414;
     --ui-danger: oklch(70.4% 0.191 22.216);
     --ui-glass-surface: rgb(20 20 20 / 0.62);
+    --ui-glass-surface-hover: color-mix(
+      in srgb,
+      var(--ui-ink) 8%,
+      var(--ui-glass-surface)
+    );
+    --ui-glass-surface-active: color-mix(
+      in srgb,
+      var(--ui-ink) 20%,
+      var(--ui-glass-surface)
+    );
     --ui-glass-overlay-surface: rgb(20 20 20 / 0.76);
     --ui-glass-border: rgb(255 255 255 / 0.2);
     --ui-glass-focus: rgb(255 255 255 / 0.7);
@@ -65,6 +77,16 @@
     --ui-surface: #fff;
     --ui-danger: oklch(50.5% 0.213 27.518);
     --ui-glass-surface: rgb(255 255 255 / 0.2);
+    --ui-glass-surface-hover: color-mix(
+      in srgb,
+      var(--ui-ink) 6%,
+      var(--ui-glass-surface)
+    );
+    --ui-glass-surface-active: color-mix(
+      in srgb,
+      var(--ui-ink) 18%,
+      var(--ui-glass-surface)
+    );
     --ui-glass-overlay-surface: rgb(255 255 255 / 0.64);
     --ui-glass-border: rgb(31 31 31 / 0.16);
     --ui-glass-focus: rgb(0 0 0 / 0.6);
@@ -107,6 +129,41 @@
     --ui-glass-rim-inset: 9px;
     --ui-glass-rim-blur: 1px;
   }
+}
+
+/*
+ * Bridge Liquid Glass tokens to UI SDK base styles (`@ui-sdk/core/web.css`).
+ * Unlayered so these win over the base stylesheet's component-layer defaults.
+ */
+.dark,
+[data-theme="dark"] {
+  --ui-background: var(--ui-surface);
+  --ui-foreground: var(--ui-ink);
+  --ui-muted: color-mix(in srgb, var(--ui-ink) 6%, var(--ui-surface));
+  --ui-muted-foreground: color-mix(in srgb, var(--ui-ink) 65%, transparent);
+  --ui-border: color-mix(in srgb, var(--ui-ink) 14%, transparent);
+  --ui-input: color-mix(in srgb, var(--ui-ink) 18%, transparent);
+  --ui-primary: var(--ui-ink);
+  --ui-primary-foreground: var(--ui-surface);
+  --ui-destructive: var(--ui-danger);
+  --ui-overlay: rgb(0 0 0 / 0.25);
+  --ui-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35);
+}
+
+:where(:root, :host),
+.light,
+[data-theme="light"] {
+  --ui-background: var(--ui-surface);
+  --ui-foreground: var(--ui-ink);
+  --ui-muted: color-mix(in srgb, var(--ui-ink) 6%, var(--ui-surface));
+  --ui-muted-foreground: color-mix(in srgb, var(--ui-ink) 65%, transparent);
+  --ui-border: color-mix(in srgb, var(--ui-ink) 14%, transparent);
+  --ui-input: color-mix(in srgb, var(--ui-ink) 18%, transparent);
+  --ui-primary: var(--ui-ink);
+  --ui-primary-foreground: var(--ui-surface);
+  --ui-destructive: var(--ui-danger);
+  --ui-overlay: rgb(0 0 0 / 0.25);
+  --ui-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.2);
 }
 
 /* Tailwind aliases. `inline` keeps utilities tied to the active --ui-* values. */

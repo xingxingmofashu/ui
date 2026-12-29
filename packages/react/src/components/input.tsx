@@ -4,103 +4,68 @@ import {
   Input as UIInput,
   InputClear as UIInputClear,
   InputGroup as UIInputGroup,
-  createInputController,
 } from "@ui-sdk/react/input";
 import { cn, type ClassValue } from "cn";
 import * as React from "react";
-import { type VariantProps } from "tailwind-variants";
 
 import theme from "@xingxingmofashu/ui/theme/input";
 
-type InputSize = NonNullable<VariantProps<typeof theme>["size"]>;
-type InputUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
+function mergeClassName<State>(
+  themeClass: string,
+  className: ClassValue | ((state: State) => string | undefined) | undefined,
+) {
+  return (state: State) =>
+    cn(
+      themeClass,
+      typeof className === "function"
+        ? (className as (state: State) => string | undefined)(state)
+        : className,
+    );
+}
 
-type UIInputProps = React.ComponentProps<typeof UIInput>;
-type UIInputGroupProps = React.ComponentProps<typeof UIInputGroup>;
-type UIInputClearProps = React.ComponentProps<typeof UIInputClear>;
-
-type InputProps = Omit<UIInputProps, "className" | "size" | "style"> & {
-  /** Tailwind classes merged into the input. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the input. */
-  style?: UIInputProps["style"];
-  /** Tailwind classes for internal decoration slots. */
-  ui?: InputUI;
-  /** Visual size variant. */
-  size?: InputSize;
-};
-
-function Input({ className, size, style, ui, ...props }: InputProps) {
-  const styles = theme({ size });
+function Input({ className, ...props }: React.ComponentProps<typeof UIInput>) {
+  const styles = theme();
 
   return (
     <span className={styles.root()}>
-      <span
-        aria-hidden="true"
-        data-ui-slot="glass"
-        className={cn(styles.glass(), ui?.glass)}
-      >
+      <span aria-hidden="true" data-ui-slot="glass" className={styles.glass()}>
         <span
           aria-hidden="true"
           data-ui-slot="overlay"
-          className={cn(styles.overlay(), ui?.overlay)}
+          className={styles.overlay()}
         />
       </span>
       <UIInput
         {...props}
-        style={style}
-        className={cn(styles.input(), className)}
+        className={mergeClassName(styles.input(), className)}
       />
     </span>
   );
 }
 
-type InputGroupProps = Omit<
-  UIInputGroupProps,
-  "children" | "className" | "style"
-> & {
-  /** Group content, or a function of the input group state. */
-  children?: UIInputGroupProps["children"];
-  /** Tailwind classes merged into the input group. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the input group. */
-  style?: UIInputGroupProps["style"];
-  /** Tailwind classes for internal decoration slots. */
-  ui?: InputUI;
-  /** Visual size variant. */
-  size?: InputSize;
-};
-
 function InputGroup({
   children,
   className,
-  size,
-  style,
-  ui,
   ...props
-}: InputGroupProps) {
-  const styles = theme({ size });
+}: React.ComponentProps<typeof UIInputGroup>) {
+  const styles = theme();
 
   return (
     <UIInputGroup
       {...props}
-      style={style}
-      className={cn(styles.group(), className)}
+      className={mergeClassName(styles.group(), className)}
     >
       {(state) => (
         <>
           <span
             aria-hidden="true"
             data-ui-slot="glass"
-            className={cn(styles.groupGlass(), ui?.glass)}
+            className={styles.groupGlass()}
           >
             <span
               aria-hidden="true"
               data-ui-slot="overlay"
-              className={cn(styles.groupOverlay(), ui?.overlay)}
+              className={styles.groupOverlay()}
             />
           </span>
           {typeof children === "function" ? children(state) : children}
@@ -110,34 +75,19 @@ function InputGroup({
   );
 }
 
-type InputClearProps = Omit<UIInputClearProps, "className" | "style"> & {
-  /** Tailwind classes merged into the clear button. */
-  className?: ClassValue;
-  /** Inline styles forwarded to the clear button. */
-  style?: UIInputClearProps["style"];
-};
-
-function InputClear({ className, style, ...props }: InputClearProps) {
+function InputClear({
+  className,
+  ...props
+}: React.ComponentProps<typeof UIInputClear>) {
   const styles = theme();
 
   return (
     <UIInputClear
       {...props}
-      style={style}
-      className={cn(styles.clear(), className)}
+      className={mergeClassName(styles.clear(), className)}
     />
   );
 }
 
-export { Input, InputClear, InputGroup, createInputController };
-export type { InputClearProps, InputGroupProps, InputProps, InputSize, InputUI };
-export type {
-  InputController,
-  InputGroupOptions,
-  InputGroupPrimitive,
-  InputGroupState,
-  InputOptions,
-  InputPrimitive,
-  InputState,
-  InputValueChangeReason,
-} from "@ui-sdk/core/input";
+export { Input, InputClear, InputGroup };
+export * from "@ui-sdk/react/input";

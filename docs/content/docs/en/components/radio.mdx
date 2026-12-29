@@ -80,14 +80,4 @@ import { Radio, RadioGroup, RadioIndicator } from "@xingxingmofashu/ui/vue/radio
 - `required` enables form validation with `FieldError`; `loop={false}` stops arrow navigation at the ends.
 - Pass `keepMounted` to `RadioIndicator` to animate or hover-preview the dot while unchecked.
 
-## Size
-
-| Size | Circle | Description |
-| --- | --- | --- |
-| `xs` | 16px | Compact filters and dense lists. |
-| `sm` | 18px | Dense forms and toolbars. |
-| `md` | 20px | Default radio size. |
-| `lg` | 24px | Emphasized choices. |
-| `xl` | 28px | Large touch targets. |
-
-Native form props, controllers, `render` props, and Vue state/render slots are forwarded to the UI SDK radio parts.
+Native form props, controllers, `render` props, and Vue state/render slots are forwarded to the UI SDK radio parts. Sizing comes from the UI SDK `web.css` defaults and `--ui-*` tokens.

@@ -37,8 +37,7 @@ describe("v2 React Field", () => {
 
     const label = screen.getByText("Email");
     expect(label).toHaveAttribute("data-slot", "field-label");
-    expect(label).toHaveClass("label-class", "data-invalid:text-ui-danger");
-    expect(label.className).toContain("data-required:after:content");
+    expect(label).toHaveClass("label-class");
 
     const input = screen.getByRole("textbox", { name: "Email" });
     expect(input).toHaveAttribute("aria-invalid", "true");
@@ -53,11 +52,11 @@ describe("v2 React Field", () => {
 
     const description = screen.getByText("Help text");
     expect(description).toHaveAttribute("data-slot", "field-description");
-    expect(description).toHaveClass("desc-class", "text-ui-ink/65");
+    expect(description).toHaveClass("desc-class");
 
     const error = screen.getByText("Invalid email");
     expect(error).toHaveAttribute("data-slot", "field-error");
-    expect(error).toHaveClass("error-class", "text-ui-danger");
+    expect(error).toHaveClass("error-class");
   });
 
   it("marks disabled fields and disables the control", () => {
@@ -71,7 +70,6 @@ describe("v2 React Field", () => {
 
     const label = screen.getByText("Name");
     expect(label).toHaveAttribute("data-disabled");
-    expect(label).toHaveClass("data-disabled:opacity-60");
 
     const input = screen.getByRole("textbox", { name: "Name" });
     expect(input).toBeDisabled();
@@ -103,20 +101,16 @@ describe("v2 React Field", () => {
     const legend = screen.getByText("Address");
     expect(legend.tagName).toBe("LEGEND");
     expect(legend).toHaveAttribute("data-slot", "field-legend");
-    expect(legend).toHaveClass("legend-class", "text-base");
-    expect(legend.className).toContain("--ui-drop-shadow-label");
+    expect(legend).toHaveClass("legend-class");
 
     const group = screen.getByTestId("group");
     expect(group).toHaveAttribute("data-slot", "field-group");
-    expect(group).toHaveClass("group-class", "flex-col");
+    expect(group).toHaveClass("group-class");
 
     const control = screen.getByTestId("control");
     expect(control.tagName).toBe("INPUT");
     expect(control).toHaveClass("control-class");
-    expect(control.parentElement?.className).toContain("--ui-field-control-height:36px");
-    expect(
-      control.parentElement?.querySelector('[data-ui-slot="glass"]'),
-    ).toHaveClass("ui-glass", "ui-glass-highlight");
+    expect(control.className).toContain("backdrop-blur");
     expect(control).toBeDisabled();
   });
 
@@ -135,7 +129,6 @@ describe("v2 React Field", () => {
 
     const label = screen.getByTestId("render-label");
     expect(label).toHaveAttribute("data-slot", "field-label");
-    expect(label).toHaveClass("text-ui-ink");
     expect(label).toHaveTextContent("Off");
     expect(typeof useFieldControl).toBe("function");
   });

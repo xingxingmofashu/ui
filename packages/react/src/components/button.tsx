@@ -1,113 +1,43 @@
 "use client";
 
-import { Button as UIButton } from "@ui-sdk/react/button";
-import * as React from "react";
-import { cn, type ClassValue } from "cn";
-import { type VariantProps } from "tailwind-variants";
+import { Button as UIButton, type ButtonProps } from "@ui-sdk/react/button";
+import { cn } from "cn";
 
 import theme from "@xingxingmofashu/ui/theme/button";
 
-type UIButtonProps = React.ComponentProps<typeof UIButton>;
-
-type GlassUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
-
-type ButtonProps = Omit<
-  UIButtonProps,
-  "children" | "className" | "style"
-> &
-  VariantProps<typeof theme> & {
-    /** Visible content, or a function of the button state. */
-    children?: UIButtonProps["children"];
-    /** Decorative icon rendered before the label. */
-    leadingIcon?: React.ReactNode;
-    /** Decorative icon rendered after the label. */
-    trailingIcon?: React.ReactNode;
-    /** Tailwind classes merged into the button. */
-    className?: ClassValue;
-    /** Inline styles forwarded to the button. */
-    style?: UIButtonProps["style"];
-    /** Tailwind classes for internal decoration slots. */
-    ui?: GlassUI;
-    size?: VariantProps<typeof theme>["size"];
-  };
-
-function Button({
-  children,
-  className,
-  leadingIcon,
-  size,
-  style,
-  trailingIcon,
-  ui,
-  ...props
-}: ButtonProps) {
-  const styles = theme({ size });
+function Button({ children, className, style, ...props }: ButtonProps) {
+  const styles = theme();
 
   return (
     <UIButton
       {...props}
       style={style}
-      className={cn(styles.root(), className)}
+      className={(state) =>
+        cn(
+          styles.root(),
+          typeof className === "function" ? className(state) : className,
+        )
+      }
     >
-      {(state) => {
-        const content =
-          typeof children === "function" ? children(state) : children;
-
-        return (
-          <span data-ui-slot="base" className={styles.base()}>
+      {(state) => (
+        <>
+          <span
+            aria-hidden="true"
+            data-ui-slot="glass"
+            className={styles.glass()}
+          >
             <span
               aria-hidden="true"
-              data-ui-slot="glass"
-              className={cn(styles.glass(), ui?.glass)}
-            >
-              <span
-                aria-hidden="true"
-                data-ui-slot="overlay"
-                className={cn(styles.overlay(), ui?.overlay)}
-              />
-            </span>
-
-            {leadingIcon ? (
-              <span
-                aria-hidden="true"
-                data-ui-slot="leading-icon"
-                className={styles.leadingIcon()}
-              >
-                {leadingIcon}
-              </span>
-            ) : null}
-
-            {content !== undefined && content !== null && content !== false ? (
-              <span data-ui-slot="label" className={styles.label()}>
-                {content}
-              </span>
-            ) : null}
-
-            {trailingIcon ? (
-              <span
-                aria-hidden="true"
-                data-ui-slot="trailing-icon"
-                className={styles.trailingIcon()}
-              >
-                {trailingIcon}
-              </span>
-            ) : null}
+              data-ui-slot="overlay"
+              className={styles.overlay()}
+            />
           </span>
-        );
-      }}
+          {typeof children === "function" ? children(state) : children}
+        </>
+      )}
     </UIButton>
   );
 }
 
 export { Button };
-export type { ButtonProps };
-export type {
-  ButtonActionDetails,
-  ButtonApi,
-  ButtonOptions,
-  ButtonPrimitive,
-  ButtonState,
-} from "@ui-sdk/core/button";
+export * from "@ui-sdk/react/button";

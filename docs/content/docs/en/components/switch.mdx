@@ -69,14 +69,4 @@ import { Switch, SwitchThumb } from "@xingxingmofashu/ui/vue/switch";
 
 `SwitchThumb` stays mounted in both states and accepts custom children such as a loading spinner.
 
-## Size
-
-| Size | Track | Description |
-| --- | --- | --- |
-| `xs` | 32 × 18px | Compact inline settings. |
-| `sm` | 36 × 22px | Dense forms and toolbars. |
-| `md` | 44 × 26px | Default switch size. |
-| `lg` | 52 × 30px | Emphasized settings. |
-| `xl` | 60 × 34px | Large touch targets. |
-
-Native form props, `render` props, and Vue state/render slots are forwarded to the UI SDK switch parts.
+Native form props, `render` props, and Vue state/render slots are forwarded to the UI SDK switch parts. Sizing comes from the UI SDK `web.css` defaults and `--ui-*` tokens.

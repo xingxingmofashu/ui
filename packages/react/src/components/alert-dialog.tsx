@@ -9,237 +9,125 @@ import {
   AlertDialogShortcut as UIAlertDialogShortcut,
   AlertDialogTitle as UIAlertDialogTitle,
   AlertDialogTrigger as UIAlertDialogTrigger,
-  confirm,
-  createAlertDialogController,
-  createConfirm,
 } from "@ui-sdk/react/alert-dialog";
 import { cn, type ClassValue } from "cn";
 import * as React from "react";
-import { type VariantProps } from "tailwind-variants";
 
 import buttonTheme from "@xingxingmofashu/ui/theme/button";
 import theme from "@xingxingmofashu/ui/theme/alert-dialog";
 
-type GlassUI = {
-  glass?: ClassValue;
-  overlay?: ClassValue;
-};
-
-type ButtonSize = NonNullable<VariantProps<typeof buttonTheme>["size"]>;
-type AlertDialogProps = React.ComponentProps<typeof UIAlertDialog>;
-
-type UIAlertDialogBackdropProps = React.ComponentProps<
-  typeof UIAlertDialogBackdrop
->;
-type AlertDialogBackdropProps = Omit<
-  UIAlertDialogBackdropProps,
-  "className" | "style"
-> & {
-  className?: ClassValue;
-  style?: UIAlertDialogBackdropProps["style"];
-};
+function mergeClassName<State>(
+  themeClass: string,
+  className: ClassValue | ((state: State) => string | undefined) | undefined,
+) {
+  return (state: State) =>
+    cn(
+      themeClass,
+      typeof className === "function"
+        ? (className as (state: State) => string | undefined)(state)
+        : className,
+    );
+}
 
 function AlertDialogBackdrop({
   className,
-  style,
   ...props
-}: AlertDialogBackdropProps) {
+}: React.ComponentProps<typeof UIAlertDialogBackdrop>) {
+  const styles = theme();
+
   return (
     <UIAlertDialogBackdrop
       {...props}
-      style={style}
-      className={cn(theme().backdrop(), className)}
+      className={mergeClassName(styles.backdrop(), className)}
     />
   );
 }
 
-type UIAlertDialogContentProps = React.ComponentProps<
-  typeof UIAlertDialogContent
->;
-type AlertDialogContentProps = Omit<
-  UIAlertDialogContentProps,
-  "children" | "className" | "style"
-> & {
-  children?: UIAlertDialogContentProps["children"];
-  className?: ClassValue;
-  style?: UIAlertDialogContentProps["style"];
-  ui?: GlassUI;
-};
-
 function AlertDialogContent({
   children,
   className,
-  style,
-  ui,
   ...props
-}: AlertDialogContentProps) {
+}: React.ComponentProps<typeof UIAlertDialogContent>) {
   const styles = theme();
 
   return (
     <UIAlertDialogContent
       {...props}
-      style={style}
-      className={cn(styles.popup(), className)}
+      className={mergeClassName(styles.popup(), className)}
     >
       {(state) => (
         <>
           <span
             aria-hidden="true"
             data-ui-slot="glass"
-            className={cn(styles.glass(), ui?.glass)}
+            className={styles.glass()}
           >
             <span
               aria-hidden="true"
               data-ui-slot="overlay"
-              className={cn(styles.overlay(), ui?.overlay)}
+              className={styles.overlay()}
             />
           </span>
-          <div data-ui-slot="content" className={styles.content()}>
-            {typeof children === "function" ? children(state) : children}
-          </div>
+          {typeof children === "function" ? children(state) : children}
         </>
       )}
     </UIAlertDialogContent>
   );
 }
 
-type UIAlertDialogTitleProps = React.ComponentProps<typeof UIAlertDialogTitle>;
-type AlertDialogTitleProps = Omit<
-  UIAlertDialogTitleProps,
-  "className" | "style"
-> & {
-  className?: ClassValue;
-  style?: UIAlertDialogTitleProps["style"];
-};
-
 function AlertDialogTitle({
   className,
-  style,
   ...props
-}: AlertDialogTitleProps) {
+}: React.ComponentProps<typeof UIAlertDialogTitle>) {
+  const styles = theme();
+
   return (
     <UIAlertDialogTitle
       {...props}
-      style={style}
-      className={cn(theme().title(), className)}
+      className={mergeClassName(styles.title(), className)}
     />
   );
 }
-
-type UIAlertDialogDescriptionProps = React.ComponentProps<
-  typeof UIAlertDialogDescription
->;
-type AlertDialogDescriptionProps = Omit<
-  UIAlertDialogDescriptionProps,
-  "className" | "style"
-> & {
-  className?: ClassValue;
-  style?: UIAlertDialogDescriptionProps["style"];
-};
 
 function AlertDialogDescription({
   className,
-  style,
   ...props
-}: AlertDialogDescriptionProps) {
+}: React.ComponentProps<typeof UIAlertDialogDescription>) {
+  const styles = theme();
+
   return (
     <UIAlertDialogDescription
       {...props}
-      style={style}
-      className={cn(theme().description(), className)}
+      className={mergeClassName(styles.description(), className)}
     />
   );
 }
-
-type UIAlertDialogShortcutProps = React.ComponentProps<
-  typeof UIAlertDialogShortcut
->;
-type AlertDialogShortcutProps = Omit<
-  UIAlertDialogShortcutProps,
-  "className" | "style"
-> & {
-  className?: ClassValue;
-  style?: UIAlertDialogShortcutProps["style"];
-};
 
 function AlertDialogShortcut({
   className,
-  style,
   ...props
-}: AlertDialogShortcutProps) {
+}: React.ComponentProps<typeof UIAlertDialogShortcut>) {
+  const styles = theme();
+
   return (
     <UIAlertDialogShortcut
       {...props}
-      style={style}
-      className={cn(theme().shortcut(), className)}
+      className={mergeClassName(styles.shortcut(), className)}
     />
   );
 }
-
-function ButtonSurface({
-  children,
-  styles,
-  ui,
-}: {
-  children?: React.ReactNode;
-  styles: ReturnType<typeof buttonTheme>;
-  ui?: GlassUI;
-}) {
-  return (
-    <span data-ui-slot="base" className={styles.base()}>
-      <span
-        aria-hidden="true"
-        data-ui-slot="glass"
-        className={cn(styles.glass(), ui?.glass)}
-      >
-        <span
-          aria-hidden="true"
-          data-ui-slot="overlay"
-          className={cn(styles.overlay(), ui?.overlay)}
-        />
-      </span>
-      {children !== undefined && children !== null && children !== false ? (
-        <span data-ui-slot="label" className={styles.label()}>
-          {children}
-        </span>
-      ) : null}
-    </span>
-  );
-}
-
-type UIAlertDialogTriggerProps = React.ComponentProps<
-  typeof UIAlertDialogTrigger
->;
-type AlertDialogTriggerProps = Omit<
-  UIAlertDialogTriggerProps,
-  "children" | "className" | "style"
-> & {
-  children?: UIAlertDialogTriggerProps["children"];
-  className?: ClassValue;
-  style?: UIAlertDialogTriggerProps["style"];
-  size?: ButtonSize;
-  ui?: GlassUI;
-};
 
 function AlertDialogTrigger({
   children,
   className,
   render,
-  size,
-  style,
-  ui,
   ...props
-}: AlertDialogTriggerProps) {
-  const styles = buttonTheme({ size });
+}: React.ComponentProps<typeof UIAlertDialogTrigger>) {
+  const styles = buttonTheme();
 
   if (render) {
     return (
-      <UIAlertDialogTrigger
-        {...props}
-        render={render}
-        style={style}
-        className={className ? cn(className) : undefined}
-      >
+      <UIAlertDialogTrigger {...props} render={render} className={className}>
         {children}
       </UIAlertDialogTrigger>
     );
@@ -248,49 +136,39 @@ function AlertDialogTrigger({
   return (
     <UIAlertDialogTrigger
       {...props}
-      style={style}
-      className={cn(styles.root(), className)}
+      className={mergeClassName(styles.root(), className)}
     >
       {(state) => (
-        <ButtonSurface styles={styles} ui={ui}>
+        <>
+          <span
+            aria-hidden="true"
+            data-ui-slot="glass"
+            className={styles.glass()}
+          >
+            <span
+              aria-hidden="true"
+              data-ui-slot="overlay"
+              className={styles.overlay()}
+            />
+          </span>
           {typeof children === "function" ? children(state) : children}
-        </ButtonSurface>
+        </>
       )}
     </UIAlertDialogTrigger>
   );
 }
 
-type UIAlertDialogCloseProps = React.ComponentProps<typeof UIAlertDialogClose>;
-type AlertDialogCloseProps = Omit<
-  UIAlertDialogCloseProps,
-  "children" | "className" | "style"
-> & {
-  children?: UIAlertDialogCloseProps["children"];
-  className?: ClassValue;
-  style?: UIAlertDialogCloseProps["style"];
-  size?: ButtonSize;
-  ui?: GlassUI;
-};
-
 function AlertDialogClose({
   children,
   className,
   render,
-  size,
-  style,
-  ui,
   ...props
-}: AlertDialogCloseProps) {
-  const styles = buttonTheme({ size });
+}: React.ComponentProps<typeof UIAlertDialogClose>) {
+  const styles = buttonTheme();
 
   if (render) {
     return (
-      <UIAlertDialogClose
-        {...props}
-        render={render}
-        style={style}
-        className={className ? cn(className) : undefined}
-      >
+      <UIAlertDialogClose {...props} render={render} className={className}>
         {children}
       </UIAlertDialogClose>
     );
@@ -299,19 +177,29 @@ function AlertDialogClose({
   return (
     <UIAlertDialogClose
       {...props}
-      style={style}
-      className={cn(styles.root(), className)}
+      className={mergeClassName(styles.root(), className)}
     >
       {(state) => (
-        <ButtonSurface styles={styles} ui={ui}>
+        <>
+          <span
+            aria-hidden="true"
+            data-ui-slot="glass"
+            className={styles.glass()}
+          >
+            <span
+              aria-hidden="true"
+              data-ui-slot="overlay"
+              className={styles.overlay()}
+            />
+          </span>
           {typeof children === "function" ? children(state) : children}
-        </ButtonSurface>
+        </>
       )}
     </UIAlertDialogClose>
   );
 }
 
-function AlertDialog(props: AlertDialogProps) {
+function AlertDialog(props: React.ComponentProps<typeof UIAlertDialog>) {
   return <UIAlertDialog {...props} />;
 }
 
@@ -324,32 +212,5 @@ export {
   AlertDialogShortcut,
   AlertDialogTitle,
   AlertDialogTrigger,
-  confirm,
-  createAlertDialogController,
-  createConfirm,
 };
-export type {
-  AlertDialogBackdropProps,
-  AlertDialogCloseProps,
-  AlertDialogContentProps,
-  AlertDialogDescriptionProps,
-  AlertDialogProps,
-  AlertDialogShortcutProps,
-  AlertDialogTitleProps,
-  AlertDialogTriggerProps,
-};
-export type {
-  AlertDialogBackdropState,
-  AlertDialogCloseActionDetails,
-  AlertDialogCloseState,
-  AlertDialogContentState,
-  AlertDialogController,
-  AlertDialogOpenChangeReason,
-  AlertDialogOptions,
-  AlertDialogPayloadChangeReason,
-  AlertDialogPrimitive,
-  AlertDialogShortcutState,
-  AlertDialogTriggerState,
-  ConfirmEntry,
-  ConfirmOptions,
-} from "@ui-sdk/core/alert-dialog";
+export * from "@ui-sdk/react/alert-dialog";

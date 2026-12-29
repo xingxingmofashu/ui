@@ -80,14 +80,4 @@ import { Field, FieldDescription, FieldLabel } from "@xingxingmofashu/ui/vue/fie
 
 For a custom icon, pass children or a render function to `CheckboxIndicator`; it receives the checkbox state, including `checked` and `indeterminate`.
 
-## Size
-
-| Size | Box | Description |
-| --- | --- | --- |
-| `xs` | 16px | Compact filters and dense lists. |
-| `sm` | 18px | Dense forms and toolbars. |
-| `md` | 20px | Default checkbox size. |
-| `lg` | 24px | Emphasized choices. |
-| `xl` | 28px | Large touch targets. |
-
-Native form props, `checked` / `defaultChecked` / `onCheckedChange`, `disabled`, `readOnly`, `parent`, controllers, and `render` props are forwarded to the UI SDK checkbox parts.
+Native form props, `checked` / `defaultChecked` / `onCheckedChange`, `disabled`, `readOnly`, `parent`, controllers, and `render` props are forwarded to the UI SDK checkbox parts. Sizing comes from the UI SDK `web.css` defaults and `--ui-*` tokens.

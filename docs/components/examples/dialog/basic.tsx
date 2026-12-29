@@ -16,7 +16,8 @@ import {
 export default function DialogBasicDemo() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button leadingIcon={<Settings />} />}>
+      <DialogTrigger render={<Button />}>
+        <Settings />
         Open settings
       </DialogTrigger>
       <DialogBackdrop />

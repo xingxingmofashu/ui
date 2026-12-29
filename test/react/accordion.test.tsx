@@ -10,29 +10,12 @@ import {
   AccordionTrigger,
 } from "@xingxingmofashu/ui/react/accordion";
 
-function BasicAccordion({
-  multiple,
-  size,
-  indicator,
-  ui,
-}: {
-  multiple?: boolean;
-  size?: "sm" | "md";
-  indicator?: React.ReactNode | false;
-  ui?: { indicator?: string; indicatorIcon?: string };
-}) {
+function BasicAccordion({ multiple }: { multiple?: boolean }) {
   return (
-    <Accordion
-      defaultValue={["shipping"]}
-      multiple={multiple}
-      size={size}
-      ui={{ glass: "custom-glass", overlay: "custom-overlay" }}
-    >
+    <Accordion defaultValue={["shipping"]} multiple={multiple}>
       <AccordionItem value="shipping">
         <AccordionHeader>
-          <AccordionTrigger indicator={indicator} ui={ui}>
-            Shipping
-          </AccordionTrigger>
+          <AccordionTrigger>Shipping</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>Arrives in five days.</AccordionPanel>
       </AccordionItem>
@@ -48,22 +31,17 @@ function BasicAccordion({
 
 describe("v2 Accordion", () => {
   it("renders UI SDK accordion parts with theme classes and decoration", () => {
-    const { container } = render(<BasicAccordion size="sm" />);
+    const { container } = render(<BasicAccordion />);
 
     const root = container.querySelector('[data-slot="accordion"]')!;
-    expect(root).toHaveClass("rounded-[1.5rem]");
-    expect(root).toHaveClass("[--ui-accordion-trigger-height:40px]");
-    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass(
-      "custom-glass",
-    );
+    expect(root.querySelector('[data-ui-slot="glass"]')).toHaveClass("ui-glass");
     expect(root.querySelector('[data-ui-slot="overlay"]')).toHaveClass(
-      "custom-overlay",
+      "ui-glass-rim",
     );
 
     const trigger = screen.getByRole("button", { name: "Shipping" });
     expect(trigger).toHaveAttribute("data-slot", "accordion-trigger");
     expect(trigger).toHaveAttribute("data-open");
-    expect(trigger).toHaveClass("data-open:text-ui-ink-active");
 
     const heading = screen.getByRole("heading", { name: "Shipping" });
     expect(heading.tagName).toBe("H3");
@@ -71,7 +49,6 @@ describe("v2 Accordion", () => {
 
     const panel = container.querySelector('[data-slot="accordion-panel"]')!;
     expect(panel).toHaveTextContent("Arrives in five days.");
-    expect(panel).toHaveClass("h-[var(--accordion-panel-height)]");
   });
 
   it("opens and closes through the SDK behavior", async () => {
@@ -87,31 +64,6 @@ describe("v2 Accordion", () => {
 
     await user.click(returns);
     expect(returns).not.toHaveAttribute("data-open");
-  });
-
-  it("renders the default indicator and supports indicator/ui overrides", () => {
-    const { rerender } = render(<BasicAccordion />);
-    const trigger = screen.getByRole("button", { name: "Shipping" });
-    expect(trigger.querySelector('[data-ui-slot="indicator"]')).toBeTruthy();
-
-    rerender(<BasicAccordion indicator={false} />);
-    expect(
-      screen
-        .getByRole("button", { name: "Shipping" })
-        .querySelector('[data-ui-slot="indicator"]'),
-    ).toBeNull();
-
-    rerender(
-      <BasicAccordion
-        indicator={<span data-testid="custom-indicator">!</span>}
-        ui={{ indicator: "indicator-class", indicatorIcon: "icon-class" }}
-      />,
-    );
-    const custom = screen.getByRole("button", { name: "Shipping" });
-    expect(custom.querySelector('[data-ui-slot="indicator"]')).toHaveClass(
-      "indicator-class",
-    );
-    expect(custom.querySelector('[data-testid="custom-indicator"]')).toBeTruthy();
   });
 
   it("merges className strings into the accordion root", () => {

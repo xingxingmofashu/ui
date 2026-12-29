@@ -8,7 +8,7 @@ description: "Modal confirmation dialog with Liquid Glass surfaces, focus trappi
 ## Parts
 
 - `AlertDialog` — modal alert dialog root; always modal and never closes on an outside press.
-- `AlertDialogTrigger` — button that opens the dialog (uses the Button theme and `size` variants).
+- `AlertDialogTrigger` — button that opens the dialog (uses the Button theme).
 - `AlertDialogBackdrop` — dim layer behind the dialog.
 - `AlertDialogContent` — centered Liquid Glass panel with the alertdialog role.
 - `AlertDialogTitle` / `AlertDialogDescription` — accessible name and supporting copy.
@@ -85,4 +85,4 @@ import {
 
 Return a Promise from `AlertDialogClose`'s `action` prop to keep the dialog open with a pending state until the action settles. Use `confirm()` or `createConfirm()` to ask the same question from anywhere in the app.
 
-`AlertDialogTrigger` and `AlertDialogClose` use the Button theme and accept its `size` variants (`xs` / `sm` / `md` / `lg` / `xl`), `ui` decoration overrides, and `render` prop. All other behavior props and state attributes are forwarded to the UI SDK alert dialog parts.
+`AlertDialogTrigger` and `AlertDialogClose` use the Button theme and `render` prop. All other behavior props and state attributes are forwarded to the UI SDK alert dialog parts.

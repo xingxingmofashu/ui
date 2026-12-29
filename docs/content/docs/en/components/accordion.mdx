@@ -13,12 +13,4 @@ description: "Composable accordion parts with Liquid Glass styling and animated 
 - `AccordionTrigger` — button that toggles the panel.
 - `AccordionPanel` — collapsible content panel.
 
-## Props
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Controls trigger height, indicator size, and panel typography. |
-| `indicator` | `ReactNode \| false` | plus icon | Replaces the default trigger icon on `AccordionTrigger`; `false` hides it. |
-| `ui` | `{ indicator?: ClassValue; indicatorIcon?: ClassValue }` | — | Tailwind overrides for trigger indicator decoration. |
-
-`Accordion` accepts UI SDK accordion props such as `defaultValue`, and `createAccordionController` is exported for controlled usage.
+All parts accept the same props as `@ui-sdk/react/accordion` / `@ui-sdk/vue/accordion`, such as `defaultValue`, `multiple`, `render`, and controller props. No extra visual props are added; Liquid Glass styling comes from the shared theme.

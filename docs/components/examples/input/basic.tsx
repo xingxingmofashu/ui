@@ -34,10 +34,6 @@ export default function InputBasicDemo() {
         </InputGroup>
         <FieldDescription>We only use it for sign-in.</FieldDescription>
       </Field>
-      <Field>
-        <FieldLabel>Small input</FieldLabel>
-        <Input size="sm" placeholder="Small input" />
-      </Field>
       <p aria-live="polite" className="text-sm text-ui-ink/70">
         Value: {value || "empty"}
       </p>

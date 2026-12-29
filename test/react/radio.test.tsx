@@ -23,7 +23,7 @@ function ControlledRadioGroup() {
     >
       {["standard", "express"].map((speed) => (
         <label key={speed}>
-          <Radio value={speed} size="sm">
+          <Radio value={speed}>
             <RadioIndicator />
           </Radio>
           {speed}
@@ -45,12 +45,11 @@ describe("v2 React Radio", () => {
     const standard = screen.getByRole("radio", { name: "standard" });
     const express = screen.getByRole("radio", { name: "express" });
     expect(standard).toHaveAttribute("data-slot", "radio");
-    expect(standard).toHaveClass("ui-glass");
-    expect(standard.className).toContain("--ui-radio-size:18px");
+    expect(standard.querySelector('[data-ui-slot="glass"]')).toHaveClass("ui-glass");
     expect(standard).toHaveAttribute("data-checked");
     expect(
       standard.querySelector('[data-slot="radio-indicator"]'),
-    ).toHaveClass("bg-ui-ink");
+    ).toBeTruthy();
 
     await user.click(express);
     expect(express).toHaveAttribute("data-checked");

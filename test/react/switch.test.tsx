@@ -30,7 +30,7 @@ describe("v2 React Switch", () => {
     const user = userEvent.setup();
     render(
       <label>
-        <Switch aria-label="Airplane mode" size="lg" className="consumer-class">
+        <Switch aria-label="Airplane mode" className="consumer-class">
           <SwitchThumb />
         </Switch>
         Airplane mode
@@ -39,11 +39,11 @@ describe("v2 React Switch", () => {
 
     const control = screen.getByRole("switch", { name: "Airplane mode" });
     expect(control).toHaveAttribute("data-slot", "switch");
-    expect(control).toHaveClass("ui-glass", "consumer-class");
-    expect(control.className).toContain("--ui-switch-width:52px");
+    expect(control).toHaveClass("consumer-class");
+    expect(control.className).toContain("--ui-input:transparent");
 
     const thumb = control.querySelector('[data-slot="switch-thumb"]')!;
-    expect(thumb).toHaveClass("bg-ui-surface");
+    expect(thumb.className).toContain("bg-ui-surface");
     expect(thumb).not.toHaveAttribute("data-checked");
 
     await user.click(control);
