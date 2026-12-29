@@ -16,7 +16,7 @@ const reactPlayground: ReplAdapter = {
   fileName: "App.tsx",
   languageLabel: "TSX",
   editorLanguage: "typescript",
-  storageKey: "ui-playground-repl-v1",
+  storageKey: "ui-playground-repl-v2",
   modules: reactModules,
   globals: reactGlobals,
   examples,

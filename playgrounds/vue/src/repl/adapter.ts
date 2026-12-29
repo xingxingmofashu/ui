@@ -17,7 +17,7 @@ const vuePlayground: ReplAdapter = {
   fileName: "App.vue",
   languageLabel: "Vue SFC",
   editorLanguage: "html",
-  storageKey: "ui-playground-repl-v1-vue",
+  storageKey: "ui-playground-repl-v2-vue",
   modules: vueModules,
   globals: vueGlobals,
   transformSource: compileVueSfc,
