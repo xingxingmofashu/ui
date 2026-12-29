@@ -21,10 +21,9 @@ pnpm add @xingxingmofashu/ui @ui-sdk/core@0.1.0-beta.26 @ui-sdk/vue@0.1.0-beta.2
 
 ## 样式
 
-先导入 UI SDK 的 layer，再导入 Tailwind 与主包样式：
+先导入 Tailwind，再导入主包样式（已包含 UI SDK 基础样式与 layer）：
 
 ```css [app.css]
-@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "@xingxingmofashu/ui";
 ```

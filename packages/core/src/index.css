@@ -1,3 +1,4 @@
+@import "@ui-sdk/core/layer.css";
 @import "@ui-sdk/core/web.css" layer(components);
 
 /* Scan the shipped component files so consumers only need to import this stylesheet. */
