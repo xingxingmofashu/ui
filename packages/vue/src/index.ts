@@ -6,6 +6,19 @@ export {
   AccordionTrigger,
   createAccordionController,
 } from "./components/accordion";
+export {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogShortcut,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  confirm,
+  createAlertDialogController,
+  createConfirm,
+} from "./components/alert-dialog";
 export { Button } from "./components/button";
 export {
   Checkbox,
@@ -45,6 +58,17 @@ export {
   createInputController,
 } from "./components/input";
 export {
+  Popover,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverShortcut,
+  PopoverTitle,
+  PopoverTrigger,
+  createPopoverController,
+} from "./components/popover";
+export {
   Radio,
   RadioGroup,
   RadioIndicator,
@@ -52,3 +76,11 @@ export {
 } from "./components/radio";
 export { Switch, SwitchThumb, createSwitchController } from "./components/switch";
 export { Textarea } from "./components/textarea";
+export {
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipShortcut,
+  TooltipTrigger,
+  createTooltipController,
+} from "./components/tooltip";

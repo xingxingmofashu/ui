@@ -1,9 +1,12 @@
 export { default as accordion } from "./accordion";
+export { default as alertDialog } from "./alert-dialog";
 export { default as button } from "./button";
 export { default as checkbox } from "./checkbox";
 export { default as dialog } from "./dialog";
 export { default as field } from "./field";
 export { default as input } from "./input";
+export { default as popover } from "./popover";
 export { default as radio } from "./radio";
 export { default as switch } from "./switch";
 export { default as textarea } from "./textarea";
+export { default as tooltip } from "./tooltip";

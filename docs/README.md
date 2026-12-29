@@ -16,7 +16,7 @@ From the repository root:
 - Chinese: `content/docs/zh/get-started/*.mdx`
 - Navigation: per-locale `meta.json`.
 
-The v2 docs cover installation and the parts-based API for Button, Input, Textarea, Field, Checkbox, Switch, Radio, Dialog, and Accordion. More component pages will be added as components migrate from `main`.
+The v2 docs cover installation and the parts-based API for Button, Input, Textarea, Field, Checkbox, Switch, Radio, Dialog, Alert Dialog, Popover, Tooltip, and Accordion. More component pages will be added as components migrate from `main`.
 
 ## Examples
 

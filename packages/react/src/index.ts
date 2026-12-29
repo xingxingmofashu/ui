@@ -11,6 +11,27 @@ export {
   type AccordionProps,
   type AccordionTriggerProps,
 } from "./components/accordion";
+export {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogShortcut,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  confirm,
+  createAlertDialogController,
+  createConfirm,
+  type AlertDialogBackdropProps,
+  type AlertDialogCloseProps,
+  type AlertDialogContentProps,
+  type AlertDialogDescriptionProps,
+  type AlertDialogProps,
+  type AlertDialogShortcutProps,
+  type AlertDialogTitleProps,
+  type AlertDialogTriggerProps,
+} from "./components/alert-dialog";
 export { Button, type ButtonProps } from "./components/button";
 export {
   Checkbox,
@@ -75,6 +96,25 @@ export {
   type InputUI,
 } from "./components/input";
 export {
+  Popover,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverShortcut,
+  PopoverTitle,
+  PopoverTrigger,
+  createPopoverController,
+  type PopoverArrowProps,
+  type PopoverCloseProps,
+  type PopoverContentProps,
+  type PopoverDescriptionProps,
+  type PopoverProps,
+  type PopoverShortcutProps,
+  type PopoverTitleProps,
+  type PopoverTriggerProps,
+} from "./components/popover";
+export {
   Radio,
   RadioGroup,
   RadioIndicator,
@@ -98,3 +138,16 @@ export {
   type TextareaSize,
   type TextareaUI,
 } from "./components/textarea";
+export {
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipShortcut,
+  TooltipTrigger,
+  createTooltipController,
+  type TooltipArrowProps,
+  type TooltipContentProps,
+  type TooltipProps,
+  type TooltipShortcutProps,
+  type TooltipTriggerProps,
+} from "./components/tooltip";

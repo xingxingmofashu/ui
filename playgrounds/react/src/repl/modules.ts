@@ -27,14 +27,17 @@ const replModules = {
   "@xingxingmofashu/ui": utilsModule,
   "@xingxingmofashu/ui/react": reactUIModule,
   "@xingxingmofashu/ui/react/accordion": reactUIModule,
+  "@xingxingmofashu/ui/react/alert-dialog": reactUIModule,
   "@xingxingmofashu/ui/react/button": reactUIModule,
   "@xingxingmofashu/ui/react/checkbox": reactUIModule,
   "@xingxingmofashu/ui/react/dialog": reactUIModule,
   "@xingxingmofashu/ui/react/field": reactUIModule,
   "@xingxingmofashu/ui/react/input": reactUIModule,
+  "@xingxingmofashu/ui/react/popover": reactUIModule,
   "@xingxingmofashu/ui/react/radio": reactUIModule,
   "@xingxingmofashu/ui/react/switch": reactUIModule,
   "@xingxingmofashu/ui/react/textarea": reactUIModule,
+  "@xingxingmofashu/ui/react/tooltip": reactUIModule,
   "lucide-react": createIconModule(),
 };
 

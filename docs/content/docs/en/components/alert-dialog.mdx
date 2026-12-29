@@ -1,0 +1,88 @@
+---
+title: "Alert Dialog"
+description: "Modal confirmation dialog with Liquid Glass surfaces, focus trapping, and async close actions."
+---
+
+<Example name="alert-dialog/basic" />
+
+## Parts
+
+- `AlertDialog` — modal alert dialog root; always modal and never closes on an outside press.
+- `AlertDialogTrigger` — button that opens the dialog (uses the Button theme and `size` variants).
+- `AlertDialogBackdrop` — dim layer behind the dialog.
+- `AlertDialogContent` — centered Liquid Glass panel with the alertdialog role.
+- `AlertDialogTitle` / `AlertDialogDescription` — accessible name and supporting copy.
+- `AlertDialogClose` — response button; pass `value="confirm"` for the agreeing answer and `action` for async work.
+- `AlertDialogShortcut` — platform shortcut hint inside a trigger.
+- `confirm` / `createConfirm` / `createAlertDialogController` — imperative confirmation helpers.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@xingxingmofashu/ui/react/alert-dialog";
+
+<AlertDialog>
+  <AlertDialogTrigger>Delete project</AlertDialogTrigger>
+  <AlertDialogBackdrop />
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+    <AlertDialogDescription>
+      This permanently deletes the project and its deployment history.
+    </AlertDialogDescription>
+    <AlertDialogClose>Cancel</AlertDialogClose>
+    <AlertDialogClose value="confirm">Delete</AlertDialogClose>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@xingxingmofashu/ui/vue/alert-dialog";
+</script>
+
+<template>
+  <AlertDialog>
+    <AlertDialogTrigger>Delete project</AlertDialogTrigger>
+    <AlertDialogBackdrop />
+    <AlertDialogContent>
+      <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This permanently deletes the project and its deployment history.
+      </AlertDialogDescription>
+      <AlertDialogClose>Cancel</AlertDialogClose>
+      <AlertDialogClose value="confirm">Delete</AlertDialogClose>
+    </AlertDialogContent>
+  </AlertDialog>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Async actions
+
+Return a Promise from `AlertDialogClose`'s `action` prop to keep the dialog open with a pending state until the action settles. Use `confirm()` or `createConfirm()` to ask the same question from anywhere in the app.
+
+`AlertDialogTrigger` and `AlertDialogClose` use the Button theme and accept its `size` variants (`xs` / `sm` / `md` / `lg` / `xl`), `ui` decoration overrides, and `render` prop. All other behavior props and state attributes are forwarded to the UI SDK alert dialog parts.

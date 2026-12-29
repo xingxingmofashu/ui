@@ -1,0 +1,82 @@
+---
+title: "Popover"
+description: "Anchored Liquid Glass panel for short forms, filters, and contextual actions."
+---
+
+<Example name="popover/basic" />
+
+## Parts
+
+- `Popover` — root that manages open state, placement, focus, and dismissal.
+- `PopoverTrigger` — button that opens the panel (uses the Button theme and `size` variants).
+- `PopoverContent` — anchored Liquid Glass panel with the dialog role.
+- `PopoverTitle` / `PopoverDescription` — accessible name and description.
+- `PopoverClose` — button that closes the popover (uses the Button theme).
+- `PopoverArrow` — optional diamond pointer aligned with the trigger.
+- `PopoverShortcut` — shortcut hint inside a trigger.
+- `createPopoverController` — imperative open/close control.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  Popover,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@xingxingmofashu/ui/react/popover";
+
+<Popover>
+  <PopoverTrigger>Share</PopoverTrigger>
+  <PopoverContent side="bottom" align="center">
+    <PopoverArrow />
+    <PopoverTitle>Share this document</PopoverTitle>
+    <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+    <PopoverClose>Done</PopoverClose>
+  </PopoverContent>
+</Popover>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Popover,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@xingxingmofashu/ui/vue/popover";
+</script>
+
+<template>
+  <Popover>
+    <PopoverTrigger>Share</PopoverTrigger>
+    <PopoverContent side="bottom" align="center">
+      <PopoverArrow />
+      <PopoverTitle>Share this document</PopoverTitle>
+      <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+      <PopoverClose>Done</PopoverClose>
+    </PopoverContent>
+  </Popover>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Placement and behavior
+
+Use `side` (`top` / `right` / `bottom` / `left`) and `align` (`start` / `center` / `end`) to place the panel, with `sideOffset`, `alignOffset`, and `collisionPadding` for spacing and viewport flipping. `modal` accepts `false`, `"trap-focus"`, or `true`; `dismissible={false}` keeps the popover open and reports `onDismissAttempt` while there is unsaved work.
+
+`PopoverTrigger` and `PopoverClose` use the Button theme and accept its `size` variants, `ui` overrides, and `render` prop. Native popup props, state attributes, and Vue slots are forwarded to the UI SDK popover parts.

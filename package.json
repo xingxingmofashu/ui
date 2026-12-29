@@ -53,6 +53,11 @@
       "import": "./dist/react/accordion.mjs",
       "default": "./dist/react/accordion.mjs"
     },
+    "./react/alert-dialog": {
+      "types": "./dist/react/alert-dialog.d.ts",
+      "import": "./dist/react/alert-dialog.mjs",
+      "default": "./dist/react/alert-dialog.mjs"
+    },
     "./react/button": {
       "types": "./dist/react/button.d.ts",
       "import": "./dist/react/button.mjs",
@@ -78,6 +83,11 @@
       "import": "./dist/react/input.mjs",
       "default": "./dist/react/input.mjs"
     },
+    "./react/popover": {
+      "types": "./dist/react/popover.d.ts",
+      "import": "./dist/react/popover.mjs",
+      "default": "./dist/react/popover.mjs"
+    },
     "./react/radio": {
       "types": "./dist/react/radio.d.ts",
       "import": "./dist/react/radio.mjs",
@@ -93,6 +103,11 @@
       "import": "./dist/react/textarea.mjs",
       "default": "./dist/react/textarea.mjs"
     },
+    "./react/tooltip": {
+      "types": "./dist/react/tooltip.d.ts",
+      "import": "./dist/react/tooltip.mjs",
+      "default": "./dist/react/tooltip.mjs"
+    },
     "./vue": {
       "types": "./dist/vue/index.d.ts",
       "import": "./dist/vue/index.mjs",
@@ -102,6 +117,11 @@
       "types": "./dist/vue/accordion.d.ts",
       "import": "./dist/vue/accordion.mjs",
       "default": "./dist/vue/accordion.mjs"
+    },
+    "./vue/alert-dialog": {
+      "types": "./dist/vue/alert-dialog.d.ts",
+      "import": "./dist/vue/alert-dialog.mjs",
+      "default": "./dist/vue/alert-dialog.mjs"
     },
     "./vue/button": {
       "types": "./dist/vue/button.d.ts",
@@ -128,6 +148,11 @@
       "import": "./dist/vue/input.mjs",
       "default": "./dist/vue/input.mjs"
     },
+    "./vue/popover": {
+      "types": "./dist/vue/popover.d.ts",
+      "import": "./dist/vue/popover.mjs",
+      "default": "./dist/vue/popover.mjs"
+    },
     "./vue/radio": {
       "types": "./dist/vue/radio.d.ts",
       "import": "./dist/vue/radio.mjs",
@@ -142,6 +167,11 @@
       "types": "./dist/vue/textarea.d.ts",
       "import": "./dist/vue/textarea.mjs",
       "default": "./dist/vue/textarea.mjs"
+    },
+    "./vue/tooltip": {
+      "types": "./dist/vue/tooltip.d.ts",
+      "import": "./dist/vue/tooltip.mjs",
+      "default": "./dist/vue/tooltip.mjs"
     },
     "./package.json": "./package.json"
   },

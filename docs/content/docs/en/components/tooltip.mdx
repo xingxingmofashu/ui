@@ -1,0 +1,72 @@
+---
+title: "Tooltip"
+description: "Short Liquid Glass hints shown on hover or keyboard focus, with optional arrow and shortcut."
+---
+
+<Example name="tooltip/basic" />
+
+## Parts
+
+- `Tooltip` — root that manages open state, delay, and grouping.
+- `TooltipTrigger` — trigger button (uses the Button theme and `size` variants).
+- `TooltipContent` — Liquid Glass hint panel with the tooltip role.
+- `TooltipArrow` — optional diamond pointer aligned with the trigger.
+- `TooltipShortcut` — platform-formatted shortcut hint.
+- `createTooltipController` — imperative open/close control.
+
+## Usage
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipShortcut,
+  TooltipTrigger,
+} from "@xingxingmofashu/ui/react/tooltip";
+
+<Tooltip shortcut="mod+k">
+  <TooltipTrigger>Save changes</TooltipTrigger>
+  <TooltipContent>
+    <TooltipArrow />
+    Save changes
+    <TooltipShortcut />
+  </TooltipContent>
+</Tooltip>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipShortcut,
+  TooltipTrigger,
+} from "@xingxingmofashu/ui/vue/tooltip";
+</script>
+
+<template>
+  <Tooltip shortcut="mod+k">
+    <TooltipTrigger>保存更改</TooltipTrigger>
+    <TooltipContent>
+      <TooltipArrow />
+      保存更改
+      <TooltipShortcut />
+    </TooltipContent>
+  </Tooltip>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## Behavior
+
+Tooltips open on hover and keyboard focus; `delay` and `closeDelay` tune timing, `disabled` turns them off, and `side`, `align`, and `sideOffset` control placement. Keep tooltip content to short plain text. The trigger uses the Button theme and accepts its `size` variants, `ui` overrides, and `render` prop; native behavior props, state attributes, and Vue slots are forwarded to the UI SDK tooltip parts.

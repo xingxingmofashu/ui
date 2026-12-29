@@ -18,6 +18,10 @@ export default defineConfig({
         replacement: packagePath("./packages/core/src/theme/accordion.ts"),
       },
       {
+        find: /^@xingxingmofashu\/ui\/theme\/alert-dialog$/,
+        replacement: packagePath("./packages/core/src/theme/alert-dialog.ts"),
+      },
+      {
         find: /^@xingxingmofashu\/ui\/theme\/button$/,
         replacement: packagePath("./packages/core/src/theme/button.ts"),
       },
@@ -38,6 +42,10 @@ export default defineConfig({
         replacement: packagePath("./packages/core/src/theme/input.ts"),
       },
       {
+        find: /^@xingxingmofashu\/ui\/theme\/popover$/,
+        replacement: packagePath("./packages/core/src/theme/popover.ts"),
+      },
+      {
         find: /^@xingxingmofashu\/ui\/theme\/radio$/,
         replacement: packagePath("./packages/core/src/theme/radio.ts"),
       },
@@ -50,6 +58,10 @@ export default defineConfig({
         replacement: packagePath("./packages/core/src/theme/textarea.ts"),
       },
       {
+        find: /^@xingxingmofashu\/ui\/theme\/tooltip$/,
+        replacement: packagePath("./packages/core/src/theme/tooltip.ts"),
+      },
+      {
         find: /^@xingxingmofashu\/ui\/utils\/tv$/,
         replacement: packagePath("./packages/core/src/utils/tv.ts"),
       },
@@ -58,7 +70,7 @@ export default defineConfig({
         replacement: packagePath("./packages/react/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/react\/(accordion|button|checkbox|dialog|field|input|radio|switch|textarea)$/,
+        find: /^@xingxingmofashu\/ui\/react\/(accordion|alert-dialog|button|checkbox|dialog|field|input|popover|radio|switch|textarea|tooltip)$/,
         replacement: packagePath("./packages/react/src/index.ts"),
       },
       {
@@ -66,7 +78,7 @@ export default defineConfig({
         replacement: packagePath("./packages/vue/src/index.ts"),
       },
       {
-        find: /^@xingxingmofashu\/ui\/vue\/(accordion|button|checkbox|dialog|field|input|radio|switch|textarea)$/,
+        find: /^@xingxingmofashu\/ui\/vue\/(accordion|alert-dialog|button|checkbox|dialog|field|input|popover|radio|switch|textarea|tooltip)$/,
         replacement: packagePath("./packages/vue/src/index.ts"),
       },
     ],

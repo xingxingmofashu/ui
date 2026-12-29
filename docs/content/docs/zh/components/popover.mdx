@@ -1,0 +1,82 @@
+---
+title: "Popover"
+description: "锚定于触发器的 Liquid Glass 浮层面板，适用于简短表单、筛选和上下文操作。"
+---
+
+<Example name="popover/basic" />
+
+## 部件
+
+- `Popover` — 根部件，管理打开状态、定位、焦点与关闭行为。
+- `PopoverTrigger` — 打开面板的按钮，使用 Button 主题与 `size` 尺寸。
+- `PopoverContent` — 锚定于触发器的 Liquid Glass 面板，带 dialog 语义。
+- `PopoverTitle` / `PopoverDescription` — 无障碍名称与描述。
+- `PopoverClose` — 关闭浮层的按钮，使用 Button 主题。
+- `PopoverArrow` — 可选的菱形指向箭头，跟随触发器对齐。
+- `PopoverShortcut` — 触发器内的快捷键提示。
+- `createPopoverController` — 命令式打开与关闭控制器。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  Popover,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@xingxingmofashu/ui/react/popover";
+
+<Popover>
+  <PopoverTrigger>分享</PopoverTrigger>
+  <PopoverContent side="bottom" align="center">
+    <PopoverArrow />
+    <PopoverTitle>分享此文档</PopoverTitle>
+    <PopoverDescription>任何拿到链接的人都可以查看。</PopoverDescription>
+    <PopoverClose>完成</PopoverClose>
+  </PopoverContent>
+</Popover>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Popover,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@xingxingmofashu/ui/vue/popover";
+</script>
+
+<template>
+  <Popover>
+    <PopoverTrigger>分享</PopoverTrigger>
+    <PopoverContent side="bottom" align="center">
+      <PopoverArrow />
+      <PopoverTitle>分享此文档</PopoverTitle>
+      <PopoverDescription>任何拿到链接的人都可以查看。</PopoverDescription>
+      <PopoverClose>完成</PopoverClose>
+    </PopoverContent>
+  </Popover>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 定位与行为
+
+通过 `side`（`top` / `right` / `bottom` / `left`）与 `align`（`start` / `center` / `end`）控制面板位置，`sideOffset`、`alignOffset` 与 `collisionPadding` 用于控制间距与视口翻转。`modal` 支持 `false`、`"trap-focus"` 或 `true`；`dismissible={false}` 会在有未保存内容时保持浮层打开，并通过 `onDismissAttempt` 通知。
+
+`PopoverTrigger` 与 `PopoverClose` 使用 Button 主题，支持其 `size` 尺寸、`ui` 覆盖与 `render` 属性。原生浮层属性、状态属性以及 Vue 插槽都会透传给底层 UI SDK popover 部件。

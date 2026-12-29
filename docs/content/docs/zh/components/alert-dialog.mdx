@@ -1,0 +1,88 @@
+---
+title: "Alert Dialog"
+description: "带 Liquid Glass 表面、焦点陷阱与异步关闭操作的模态确认对话框。"
+---
+
+<Example name="alert-dialog/basic" />
+
+## 部件
+
+- `AlertDialog` — 模态确认对话框根部件，始终为模态且不会因点击外部关闭。
+- `AlertDialogTrigger` — 打开对话框的按钮，使用 Button 主题与 `size` 尺寸。
+- `AlertDialogBackdrop` — 对话框背后的遮罩层。
+- `AlertDialogContent` — 居中的 Liquid Glass 面板，带 alertdialog 语义。
+- `AlertDialogTitle` / `AlertDialogDescription` — 无障碍名称与补充说明。
+- `AlertDialogClose` — 响应按钮；传入 `value="confirm"` 表示确认，传入 `action` 可执行异步操作。
+- `AlertDialogShortcut` — 触发器内的平台快捷键提示。
+- `confirm` / `createConfirm` / `createAlertDialogController` — 命令式确认辅助函数。
+
+## 用法
+
+<Tabs items={["React", "Vue"]}>
+<Tab value="React">
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@xingxingmofashu/ui/react/alert-dialog";
+
+<AlertDialog>
+  <AlertDialogTrigger>删除项目</AlertDialogTrigger>
+  <AlertDialogBackdrop />
+  <AlertDialogContent>
+    <AlertDialogTitle>删除这个项目？</AlertDialogTitle>
+    <AlertDialogDescription>
+      此操作会永久删除项目及其部署历史。
+    </AlertDialogDescription>
+    <AlertDialogClose>取消</AlertDialogClose>
+    <AlertDialogClose value="confirm">删除</AlertDialogClose>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+</Tab>
+<Tab value="Vue">
+
+```vue
+<script setup lang="ts">
+import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@xingxingmofashu/ui/vue/alert-dialog";
+</script>
+
+<template>
+  <AlertDialog>
+    <AlertDialogTrigger>删除项目</AlertDialogTrigger>
+    <AlertDialogBackdrop />
+    <AlertDialogContent>
+      <AlertDialogTitle>删除这个项目？</AlertDialogTitle>
+      <AlertDialogDescription>
+        此操作会永久删除项目及其部署历史。
+      </AlertDialogDescription>
+      <AlertDialogClose>取消</AlertDialogClose>
+      <AlertDialogClose value="confirm">删除</AlertDialogClose>
+    </AlertDialogContent>
+  </AlertDialog>
+</template>
+```
+
+</Tab>
+</Tabs>
+
+## 异步操作
+
+让 `AlertDialogClose` 的 `action` 返回 Promise，可在操作完成前保持对话框打开并显示 pending 状态。需要在应用任意位置发起同样的确认时，可使用 `confirm()` 或 `createConfirm()`。
+
+`AlertDialogTrigger` 和 `AlertDialogClose` 使用 Button 主题，支持其 `size` 尺寸（`xs` / `sm` / `md` / `lg` / `xl`）、`ui` 装饰覆盖与 `render` 属性。其余行为属性和状态属性都会透传给底层 UI SDK alert dialog 部件。
