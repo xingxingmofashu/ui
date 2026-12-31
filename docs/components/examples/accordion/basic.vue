@@ -6,6 +6,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@xingxingmofashu/ui/vue/accordion";
+import { ChevronDownIcon } from "@lucide/vue";
 
 const items = [
   {
@@ -25,7 +26,10 @@ const items = [
   <Accordion class="w-full max-w-md" :default-value="['shipping']">
     <AccordionItem v-for="item in items" :key="item.value" :value="item.value">
       <AccordionHeader>
-        <AccordionTrigger>{{ item.title }}</AccordionTrigger>
+        <AccordionTrigger>
+          {{ item.title }}
+          <ChevronDownIcon aria-hidden="true" />
+        </AccordionTrigger>
       </AccordionHeader>
       <AccordionPanel>{{ item.content }}</AccordionPanel>
     </AccordionItem>

@@ -22,7 +22,6 @@ pnpm add @xingxingmofashu/ui @ui-sdk/core@0.1.0-beta.26 @ui-sdk/vue@0.1.0-beta.2
 ## Styles
 
 ```css
-@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "@xingxingmofashu/ui";
 ```

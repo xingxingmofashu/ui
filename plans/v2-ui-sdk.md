@@ -381,13 +381,12 @@ Vue 侧还保留 UI SDK 原生的 `v-model`、`v-model:open` 等绑定、`@value
   - 删除 Base UI 特有的 `data-[popup-open]` 等写法。
 - **`data-slot` 规则**：主元素保留 UI SDK 的 `data-slot`；装饰元素用 `data-ui-slot`；`ui` 只覆盖装饰槽位。测试与文档同步更新。
 - **自定义元素方式**：由 cloneElement 改为 SDK 的 `render` / `#render`，主题不得假设子元素 DOM 结构固定。
-- **弹层样式**：UI SDK 要求导入 `@ui-sdk/core/layer.css`（必须放在 Tailwind 之前），确保关闭弹层的隐藏与基础层行为；不导入 `@ui-sdk/core/web.css`，默认外观完全由我们的主题接管。
+- **弹层样式**：UI SDK 的 `@ui-sdk/core/layer.css` 与 `@ui-sdk/core/web.css` 已由 `packages/core/src/index.css` 统一导入，用户只需在 Tailwind 后导入 `@xingxingmofashu/ui`。
 - **SSR 细节**：UI SDK 的 `hiddenUntilFound` 在 React SSR 输出 `hidden=""`，Vue SSR 输出 `hidden="until-found"`，文档与 SSR 测试按框架分别覆盖。
 
 ### 6.3 消费者样式入口
 
 ```css
-@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "@xingxingmofashu/ui";
 ```
@@ -525,7 +524,7 @@ Vue 侧还保留 UI SDK 原生的 `v-model`、`v-model:open` 等绑定、`@value
 | 样式属性差异 | Base UI `data-*` 选择器不通用 | 阶段 2 全量主题审计 + 状态属性测试；同步覆盖状态函数形式的 `className` / `style` |
 | void / 替换元素装饰 | `Input`、`FieldControl` 等不能承载子装饰节点 | 直接用 CSS 玻璃材质应用在 SDK 元素上，不提供 `glass` / `overlay` 子槽；需要装饰容器时使用 `InputGroup`，确需额外外壳的组件单独评审 |
 | `data-slot` 约定变化 | UI SDK 强制保留自己的 `data-slot` | 文档/测试明确：主元素 data-slot 归 SDK，装饰层 data-ui-slot |
-| CSS layer / CSP | UI SDK 需先导入 `layer.css`；无 `unsafe-inline` 时需 nonce | 文档写清 CSS 入口顺序；补充 CSP nonce 指南 |
+| CSS layer / CSP | `layer.css` 已内置在包样式入口；无 `unsafe-inline` 时需 nonce | 文档写清 CSS 入口顺序；补充 CSP nonce 指南 |
 | SSR 差异 | React/Vue 对 `hiddenUntilFound` 输出不同 | 分别写 SSR 测试并写入文档 |
 | 体积与 tree-shaking | 根入口不得带入 React/Vue；双入口不能互相污染 | 根入口零框架依赖；exports smoke + 打包体积检查 |
 | 发布与双框架 peer | 同包同时支持 React/Vue；`@ui-sdk/react` / `@ui-sdk/vue` 强制依赖会带入另一框架的必选 peer | 三个 `@ui-sdk/*` 包都作为可选 peer 并精确锁版本；文档按框架给安装命令；npm/pnpm 双安装 smoke 校验不会自动带入另一框架、core 仅一份 |
@@ -541,6 +540,6 @@ Vue 侧还保留 UI SDK 原生的 `v-model`、`v-model:open` 等绑定、`@value
 - [ ] 自定义元素：改用 `render`（React）或 `#render`（Vue）插槽。
 - [ ] Toast：`ToastProvider` / `useToast` / `createToastManager` 替换为 UI SDK toaster API。
 - [ ] 插件入口：`./plugins/glass-preset` → `/react/plugins/glass-preset` 或 `/vue/plugins/glass-preset`。
-- [ ] CSS 入口：Tailwind 前新增 `@import "@ui-sdk/core/layer.css";`。
+- [ ] CSS 入口：Tailwind 后导入 `@import "@xingxingmofashu/ui";`（已内置 UI SDK 样式）。
 - [ ] 主题扩展：`data-slot` 主元素命名改为 UI SDK 规则；装饰槽使用 `data-ui-slot` 与 `ui`；`Input` 等 void / 替换元素直接应用 CSS 玻璃材质，不提供 `glass` / `overlay` 子槽。
 - [ ] 深导入：`./components/*`、`./composables/*` 替换为 `/react/<component>`、`/vue/<component>` 与共享 `./theme/*`。
